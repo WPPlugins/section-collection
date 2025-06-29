@@ -1,1 +1,3157 @@
-(()=>{"use strict";var t={338:(t,e,n)=>{var a=n(795);e.H=a.createRoot,a.hydrateRoot},795:t=>{t.exports=window.ReactDOM}},e={};const n=window.React;var a=function n(a){var o=e[a];if(void 0!==o)return o.exports;var r=e[a]={exports:{}};return t[a](r,r.exports,n),r.exports}(338);const o="@media only screen and (min-width: 641px) and (max-width: 1024px)",r="@media only screen and (max-width: 640px)";var c=Symbol.for("immer-nothing"),i=Symbol.for("immer-draftable"),l=Symbol.for("immer-state");function s(t,...e){throw new Error(`[Immer] minified error nr: ${t}. Full error at: https://bit.ly/3cXEKWf`)}var u=Object.getPrototypeOf;function d(t){return!!t&&!!t[l]}function m(t){return!!t&&(b(t)||Array.isArray(t)||!!t[i]||!!t.constructor?.[i]||M(t)||N(t))}var p=Object.prototype.constructor.toString();function b(t){if(!t||"object"!=typeof t)return!1;const e=u(t);if(null===e)return!0;const n=Object.hasOwnProperty.call(e,"constructor")&&e.constructor;return n===Object||"function"==typeof n&&Function.toString.call(n)===p}function y(t,e){0===g(t)?Reflect.ownKeys(t).forEach((n=>{e(n,t[n],t)})):t.forEach(((n,a)=>e(a,n,t)))}function g(t){const e=t[l];return e?e.type_:Array.isArray(t)?1:M(t)?2:N(t)?3:0}function h(t,e){return 2===g(t)?t.has(e):Object.prototype.hasOwnProperty.call(t,e)}function $(t,e,n){const a=g(t);2===a?t.set(e,n):3===a?t.add(n):t[e]=n}function M(t){return t instanceof Map}function N(t){return t instanceof Set}function w(t){return t.copy_||t.base_}function f(t,e){if(M(t))return new Map(t);if(N(t))return new Set(t);if(Array.isArray(t))return Array.prototype.slice.call(t);const n=b(t);if(!0===e||"class_only"===e&&!n){const e=Object.getOwnPropertyDescriptors(t);delete e[l];let n=Reflect.ownKeys(e);for(let a=0;a<n.length;a++){const o=n[a],r=e[o];!1===r.writable&&(r.writable=!0,r.configurable=!0),(r.get||r.set)&&(e[o]={configurable:!0,writable:!0,enumerable:r.enumerable,value:t[o]})}return Object.create(u(t),e)}{const e=u(t);if(null!==e&&n)return{...t};const a=Object.create(e);return Object.assign(a,t)}}function x(t,e=!1){return L(t)||d(t)||!m(t)||(g(t)>1&&(t.set=t.add=t.clear=t.delete=j),Object.freeze(t),e&&Object.entries(t).forEach((([t,e])=>x(e,!0)))),t}function j(){s(2)}function L(t){return Object.isFrozen(t)}var S,T={};function v(t){const e=T[t];return e||s(0),e}function D(){return S}function _(t,e){e&&(v("Patches"),t.patches_=[],t.inversePatches_=[],t.patchListener_=e)}function k(t){E(t),t.drafts_.forEach(I),t.drafts_=null}function E(t){t===S&&(S=t.parent_)}function z(t){return S={drafts_:[],parent_:S,immer_:t,canAutoFreeze_:!0,unfinalizedDrafts_:0}}function I(t){const e=t[l];0===e.type_||1===e.type_?e.revoke_():e.revoked_=!0}function O(t,e){e.unfinalizedDrafts_=e.drafts_.length;const n=e.drafts_[0];return void 0!==t&&t!==n?(n[l].modified_&&(k(e),s(4)),m(t)&&(t=C(e,t),e.parent_||P(e,t)),e.patches_&&v("Patches").generateReplacementPatches_(n[l].base_,t,e.patches_,e.inversePatches_)):t=C(e,n,[]),k(e),e.patches_&&e.patchListener_(e.patches_,e.inversePatches_),t!==c?t:void 0}function C(t,e,n){if(L(e))return e;const a=e[l];if(!a)return y(e,((o,r)=>A(t,a,e,o,r,n))),e;if(a.scope_!==t)return e;if(!a.modified_)return P(t,a.base_,!0),a.base_;if(!a.finalized_){a.finalized_=!0,a.scope_.unfinalizedDrafts_--;const e=a.copy_;let o=e,r=!1;3===a.type_&&(o=new Set(e),e.clear(),r=!0),y(o,((o,c)=>A(t,a,e,o,c,n,r))),P(t,e,!1),n&&t.patches_&&v("Patches").generatePatches_(a,n,t.patches_,t.inversePatches_)}return a.copy_}function A(t,e,n,a,o,r,c){if(d(o)){const c=C(t,o,r&&e&&3!==e.type_&&!h(e.assigned_,a)?r.concat(a):void 0);if($(n,a,c),!d(c))return;t.canAutoFreeze_=!1}else c&&n.add(o);if(m(o)&&!L(o)){if(!t.immer_.autoFreeze_&&t.unfinalizedDrafts_<1)return;C(t,o),e&&e.scope_.parent_||"symbol"==typeof a||!Object.prototype.propertyIsEnumerable.call(n,a)||P(t,o)}}function P(t,e,n=!1){!t.parent_&&t.immer_.autoFreeze_&&t.canAutoFreeze_&&x(e,n)}var Y={get(t,e){if(e===l)return t;const n=w(t);if(!h(n,e))return function(t,e,n){const a=H(e,n);return a?"value"in a?a.value:a.get?.call(t.draft_):void 0}(t,n,e);const a=n[e];return t.finalized_||!m(a)?a:a===U(t.base_,e)?(R(t),t.copy_[e]=Z(a,t)):a},has:(t,e)=>e in w(t),ownKeys:t=>Reflect.ownKeys(w(t)),set(t,e,n){const a=H(w(t),e);if(a?.set)return a.set.call(t.draft_,n),!0;if(!t.modified_){const a=U(w(t),e),c=a?.[l];if(c&&c.base_===n)return t.copy_[e]=n,t.assigned_[e]=!1,!0;if(((o=n)===(r=a)?0!==o||1/o==1/r:o!=o&&r!=r)&&(void 0!==n||h(t.base_,e)))return!0;R(t),F(t)}var o,r;return t.copy_[e]===n&&(void 0!==n||e in t.copy_)||Number.isNaN(n)&&Number.isNaN(t.copy_[e])||(t.copy_[e]=n,t.assigned_[e]=!0),!0},deleteProperty:(t,e)=>(void 0!==U(t.base_,e)||e in t.base_?(t.assigned_[e]=!1,R(t),F(t)):delete t.assigned_[e],t.copy_&&delete t.copy_[e],!0),getOwnPropertyDescriptor(t,e){const n=w(t),a=Reflect.getOwnPropertyDescriptor(n,e);return a?{writable:!0,configurable:1!==t.type_||"length"!==e,enumerable:a.enumerable,value:n[e]}:a},defineProperty(){s(11)},getPrototypeOf:t=>u(t.base_),setPrototypeOf(){s(12)}},Q={};function U(t,e){const n=t[l];return(n?w(n):t)[e]}function H(t,e){if(!(e in t))return;let n=u(t);for(;n;){const t=Object.getOwnPropertyDescriptor(n,e);if(t)return t;n=u(n)}}function F(t){t.modified_||(t.modified_=!0,t.parent_&&F(t.parent_))}function R(t){t.copy_||(t.copy_=f(t.base_,t.scope_.immer_.useStrictShallowCopy_))}function Z(t,e){const n=M(t)?v("MapSet").proxyMap_(t,e):N(t)?v("MapSet").proxySet_(t,e):function(t,e){const n=Array.isArray(t),a={type_:n?1:0,scope_:e?e.scope_:D(),modified_:!1,finalized_:!1,assigned_:{},parent_:e,base_:t,draft_:null,copy_:null,revoke_:null,isManual_:!1};let o=a,r=Y;n&&(o=[a],r=Q);const{revoke:c,proxy:i}=Proxy.revocable(o,r);return a.draft_=i,a.revoke_=c,i}(t,e);return(e?e.scope_:D()).drafts_.push(n),n}function W(t){if(!m(t)||L(t))return t;const e=t[l];let n;if(e){if(!e.modified_)return e.base_;e.finalized_=!0,n=f(t,e.scope_.immer_.useStrictShallowCopy_)}else n=f(t,!0);return y(n,((t,e)=>{$(n,t,W(e))})),e&&(e.finalized_=!1),n}y(Y,((t,e)=>{Q[t]=function(){return arguments[0]=arguments[0][0],e.apply(this,arguments)}})),Q.deleteProperty=function(t,e){return Q.set.call(this,t,e,void 0)},Q.set=function(t,e,n){return Y.set.call(this,t[0],e,n,t[0])};var B=new class{constructor(t){this.autoFreeze_=!0,this.useStrictShallowCopy_=!1,this.produce=(t,e,n)=>{if("function"==typeof t&&"function"!=typeof e){const n=e;e=t;const a=this;return function(t=n,...o){return a.produce(t,(t=>e.call(this,t,...o)))}}let a;if("function"!=typeof e&&s(6),void 0!==n&&"function"!=typeof n&&s(7),m(t)){const o=z(this),r=Z(t,void 0);let c=!0;try{a=e(r),c=!1}finally{c?k(o):E(o)}return _(o,n),O(a,o)}if(!t||"object"!=typeof t){if(a=e(t),void 0===a&&(a=t),a===c&&(a=void 0),this.autoFreeze_&&x(a,!0),n){const e=[],o=[];v("Patches").generateReplacementPatches_(t,a,e,o),n(e,o)}return a}s(1)},this.produceWithPatches=(t,e)=>{if("function"==typeof t)return(e,...n)=>this.produceWithPatches(e,(e=>t(e,...n)));let n,a;return[this.produce(t,e,((t,e)=>{n=t,a=e})),n,a]},"boolean"==typeof t?.autoFreeze&&this.setAutoFreeze(t.autoFreeze),"boolean"==typeof t?.useStrictShallowCopy&&this.setUseStrictShallowCopy(t.useStrictShallowCopy)}createDraft(t){var e;m(t)||s(8),d(t)&&(d(e=t)||s(10),t=W(e));const n=z(this),a=Z(t,void 0);return a[l].isManual_=!0,E(n),a}finishDraft(t,e){const n=t&&t[l];n&&n.isManual_||s(9);const{scope_:a}=n;return _(a,e),O(void 0,a)}setAutoFreeze(t){this.autoFreeze_=t}setUseStrictShallowCopy(t){this.useStrictShallowCopy_=t}applyPatches(t,e){let n;for(n=e.length-1;n>=0;n--){const a=e[n];if(0===a.path.length&&"replace"===a.op){t=a.value;break}}n>-1&&(e=e.slice(n+1));const a=v("Patches").applyPatches_;return d(t)?a(t,e):this.produce(t,(t=>a(t,e)))}},X=B.produce;B.produceWithPatches.bind(B),B.setAutoFreeze.bind(B),B.setUseStrictShallowCopy.bind(B),B.applyPatches.bind(B),B.createDraft.bind(B),B.finishDraft.bind(B);const G=(t,e,...n)=>{if(0===n.length)return e;const[a,...o]=n;return 0===o.length?X(t,(t=>{Array.isArray(t[a])&&null==t&&(t={}),t[a]=e})):X(t,(t=>{null==t&&(t={}),Object.prototype.hasOwnProperty.call(t,a)||(t[a]={}),t[a]=G(t[a],e,...o)}))},V=t=>!(null==t||""===t||Array.isArray(t)&&0===t.length||"object"==typeof t&&0===Object.keys(t).length||"string"==typeof t&&""===t.trim()||"number"==typeof t&&0===t),J=(t,e)=>V(e)?`${t}: ${e};`:"",K=(t,e=!0,n=!0,a=!0)=>{const{type:o="solid",color:r="",gradient:c="",image:i={},position:l="",attachment:s="",repeat:u="",size:d="",overlayColor:m=""}=t||{};return"gradient"===o&&n?J("background",c):"image"===o&&a?`background: url(${i?.url});\n\t\t\t\t${J("background-color",m)}\n\t\t\t\t${J("background-position",l)}\n\t\t\t\t${J("background-size",d)}\n\t\t\t\t${J("background-repeat",u)}\n\t\t\t\t${J("background-attachment",s)}\n\t\t\t\t${J("background-repeat",u)}\n\t\t\t\tbackground-blend-mode: overlay;`:e&&J("background",r)},q=(t,e,n=!0)=>{const{fontFamily:a="Default",fontCategory:c="sans-serif",fontVariant:i=400,fontWeight:l=400,isUploadFont:s=!0,fontSize:u={desktop:15,tablet:15,mobile:15},fontStyle:d="normal",textTransform:m="none",textDecoration:p="auto",lineHeight:b="135%",letterSpace:y="0px"}=e||{},g=!n||!a||"Default"===a,h=u?.desktop||u,$=u?.tablet||h,M=u?.mobile||$,N=`\n\t\t${g?"":`font-family: '${a}', ${c};`}\n\t\t${J("font-weight",l)}\n\t\t${J("font-size",h?`${h}px`:"")}\n\t\t${J("font-style",d)}\n\t\t${J("text-transform",m)}\n\t\t${J("text-decoration",p)}\n\t\t${J("line-height",b)}\n\t\t${J("letter-spacing",y)}\n\t`,w=i&&400!==i?"400i"===i?":ital@1":i?.includes("00i")?`: ital, wght@1, ${i?.replace("00i","00")} `:`: wght@${i} `:"",f=g?"":`https://fonts.googleapis.com/css2?family=${a?.split(" ").join("+")}${w.replace(/ /g,"")}&display=swap`;return{googleFontLink:!s||g?"":`@import url(${f});`,styles:`${t}{\n\t\t\t${N}\n\t\t}\n\t\t${o} {\n\t\t\t${t}{\n\t\t\t\t${J("font-size",$?`${$}px`:"")}\n\t\t\t}\n\t\t}\n\t\t${r} {\n\t\t\t${t}{\n\t\t\t\t${J("font-size",M?`${M}px`:"")}\n\t\t\t}\n\t\t}`.replace(/\s+/g," ").trim()}},tt=t=>{if(!t)return"";if("string"==typeof t)return t;if("object"==typeof t&&!Array.isArray(t)){const e=["top","right","bottom","left"];return e.map((e=>t[e]||"")).every((t=>!t))?"":e.map((e=>t[e]||"0")).join(" ")}return""},et=t=>{const{position:e="center center",xPosition:n=0,yPosition:a=0,attachment:o="",repeat:r="no-repeat",size:c="cover",customSize:i="0px"}=t||{},l=t=>"initial"!==t||V(t);return`\n\t\t${l(e)?`background-position: ${"custom"===e?`${n} ${a}`:e};`:""}\n\t\t${o&&l(o)?`background-attachment: ${o};`:""}\n\t\t${l(r)?`background-repeat: ${r};`:""}\n\t\t${l(c)?`background-size: ${"custom"===c?`${i} auto`:c};`:""}\n\t`},nt=(t={})=>t?{desktop:V(t.url)?`background-image: url(${t.url}); ${et(t?.desktop)}`:"",tablet:V(t.url)?et(t?.tablet):"",mobile:V(t.url)?et(t?.mobile):""}:"",at=(t,e,n=!1)=>{const{type:a="color",color:c,gradient:i,img:l,video:s}=t||{},u="color"===a?J("background",c):"gradient"===a?(t=>{const{type:e,radialType:n,colors:a,centerPositions:o,angel:r}=t||{};if(t){const t=a?.map((({color:t,position:e})=>`${t} ${e}%`));return J("background","linear"===e?`linear-gradient(${r}deg, ${t})`:`radial-gradient(${n} at ${o?.x}% ${o?.y}%,${t})`)}return""})(i):"image"===a?nt(l).desktop:"",d="image"===a?nt(l).tablet:"",m="image"===a?nt(l).mobile:"",p=n?`${e}:hover`:e;return`\n\t\t${"video"===a?((t,e)=>{const{url:n,loop:a}=t||{},o=document.querySelector(e),r=o?.querySelector(".bPlVideo"),c=document.createElement("video");return c.muted=!0,c.autoplay=!0,c.classList.add("bPlVideo"),r||o&&n&&(c.innerHTML=`<source src=${n}></source>`,o.appendChild(c)),c.loop=a,c.play(),`${e} .bPlVideo{\n\t\tleft: 0;\n\t\tmin-height: 100%;\n\t\tmin-width: 100%;\n\t\tposition: absolute;\n\t\twidth: -webkit-fill-available;\n\t\ttop: 0;\n\t\tz-index: 0;\n\t}`})(s,e):""}\n\n\t\t${u?`${p}{\n\t\t\t${u}\n\t\t}`:""}\n\n\t\t${d?`${o} {\n\t\t\t${p}{\n\t\t\t\t${d}\n\t\t\t}\n\t\t}`:""}\n\n\t\t${m?`${r} {\n\t\t\t${p}{\n\t\t\t\t${m}\n\t\t\t}\n\t\t}`:""}\n\t`.replace(/\s+/g," ").trim()},ot=(t,e,n=!1)=>{const{isEnabled:a,colors:o,opacity:r=1,blend:c,filter:i="",blur:l=0,brightness:s=100,contrast:u=100,saturation:d=100,hue:m=0}=t||{},p=`${100!==s?`brightness(${s}%)`:""} ${100!==u?`contrast(${u}%)`:""} ${100!==d?`saturate(${d}%)`:""} ${0!==l?`blur(${l}px)`:""} ${0!==m?`hue-rotate(${m}deg)`:""}`,b=`${i}: ${i?p:""}; -webkit-${i}: ${i?p:""};`,y=n?`${e}:hover::after`:`${e}::after`;return a?`\n\t\t${e}::after{\n\t\t\tcontent: '';\n\t\t\tposition: absolute;\n\t\t\tinset: 0;\n\t\t}\n\t\t${at(o,y,!1)}\n\t\t${y}{\n\t\t\t${J("opacity",r)}\n\t\t\t${J("mix-blend-mode",c)}\n\t\t\t${b}\n\t\t}\n\t`.replace(/\s+/g," ").trim():""},rt=(t,e,n=!1)=>{const a=(t,e="desktop")=>{if(!V(t))return"";const{skew:n,scale:a,rotate:o,offset:r,flipX:c,flipY:i}=t,{threeDRotate:l}=o||{},{isProportion:s}=a||{},u=[];return V(n)&&(V(n?.[e]?.x)&&u.push(`skewX(${n[e].x}deg)`),V(n?.[e]?.y)&&u.push(`skewY(${n[e].y}deg)`)),s?V(a?.[e]?.scale)&&u.push(`scale(${a[e].scale})`):(V(a?.[e]?.x)&&u.push(`scaleX(${a[e].x})`),V(a?.[e]?.y)&&u.push(`scaleY(${a[e].y})`)),V(o)&&(V(o?.[e]?.z)&&u.push(`rotateZ(${o[e].z}deg)`),l&&(V(o?.[e]?.x)&&u.push(`rotateX(${o[e].x}deg)`),V(o?.[e]?.y)&&u.push(`rotateY(${o[e].y}deg)`))),V(r)&&(V(r?.[e]?.x)&&u.push(`translateX(${r[e].x})`),V(r?.[e]?.y)&&u.push(`translateY(${r[e].y})`)),V(c)&&u.push(c?"scaleX(-1)":""),V(i)&&u.push(i?"scaleY(-1)":""),0===u.length?"":J("transform",u.join(" "))},c=n?`${e}:hover`:e;return`\n\t\t${c} {\n\t\t\t${a(t,"desktop")}\n\t\t}\n\t\t${o}{\n\t\t\t${c} {\n\t\t\t\t${a(t,"tablet")}\n\t\t\t}\n\t\t}\n\t\t${r}{\n\t\t\t${c} {\n\t\t\t\t${a(t,"mobile")}\n\t\t\t}\n\t\t}\n\t`},ct=t=>{const{padding:e,margin:n}=t||{},a=t=>J("padding",tt(t)),o=t=>J("margin",tt(t));return{desktop:a(e?.desktop)+o(n?.desktop),tablet:a(e?.tablet)+o(n?.tablet),mobile:a(e?.mobile)+o(n?.mobile)}},it=t=>{const{normal:e,hover:n}=t||{},a=t=>{const{border:e,radius:n,shadow:a}=t||{},o=n?J("border-radius",tt(n)):"",r=a?`box-shadow: ${((t,e="box")=>{let n="";return t?.map(((a,o)=>{const{hOffset:r="0px",vOffset:c="0px",blur:i="0px",spreed:l="0px",color:s="#7090b0",isInset:u=!1}=a||{},d=u?"inset":"",m=`${r} ${c} ${i}`,p=o+1>=t.length?"":", ";n+="text"===e?`${m} ${s}${p}`:`${m} ${l} ${s} ${d}${p}`})),n||"none"})(a)};`:"";return(t=>{if(!t)return"";const e=t=>{const{color:e="#000000",style:n="solid",width:a="0px"}=t;return`${a} ${n} ${e}`};return"object"!=typeof t||Array.isArray(t)?"":t.hasOwnProperty("top")||t.hasOwnProperty("right")||t.hasOwnProperty("bottom")||t.hasOwnProperty("left")?["top","right","bottom","left"].map((n=>t[n]?`border-${n}: ${e(t[n])};`:"")).join(" ").trim():J("border",e(t))})(e)+o+r};return{normal:a(e),hover:a(n)}},lt=t=>{const{zIndex:e,overflow:n}=t||{},a=n?`overflow: ${n};`:"",o=t=>e?.[t]?`z-index: ${e[t]};`:"";return{desktop:o("desktop")+a,tablet:o("tablet"),mobile:o("mobile")}},st=(t,e)=>{const{desktop:n=!1,tablet:a=!1,mobile:o=!1}=t||{},r=e?"opacity: 0.5;":"display: none;",c=t=>t?r:"";return{desktop:c(n),tablet:c(a),mobile:c(o)}},ut=({attributes:t,id:e})=>{const{advanced:a,style:c}=t,i=((t,e,n=!1)=>{const{dimension:a,transform:c,background:i,borderShadow:l,mask:s,animation:u,visibility:d,responsive:m,css:p=""}=e||{},b=n?`#${t} > div > div`:`#${t} > div`;((t,e,n)=>{const a=n?`#${e} > div`:`#${e}`,o=document.querySelector(a);o&&t&&t.type&&(o.setAttribute("data-aos",t.type),o.setAttribute("data-aos-duration",t.duration||.4),o.setAttribute("data-aos-delay",t.delay||0),o.classList.contains("aos-init")||(o.classList.add("aos-init"),window?.AOS?.init()),n)&&new IntersectionObserver((t=>{t.forEach((t=>{t.intersectionRatio>.5?o.classList.add("aos-animate"):o.classList.remove("aos-animate")}))}),{threshold:[.5]}).observe(o)})(u,t,n);const y=ct(a).desktop+lt(d).desktop+((t,e,n)=>{const{transition:a=.4}=t||{},{transition:o=.4}=e||{},{transition:r=200}=n||{};return`transition: background ${a}s, border ${o}s, border-radius ${o}s, box-shadow ${o}s, transform ${r}ms ease-in-out;`})(i,l,c)+(t=>{const{isMask:e=!1,shape:n={type:"circle"},size:a={type:"contain",scale:"100%"},position:o={type:"center center",x:50,y:50},repeat:r="no-repeat"}=t||{};return e?`-webkit-mask-image: url(${"custom"===n.type?n.url:(c=n.type,[{svg:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4OSIgaGVpZ2h0PSI4OSIgdmlld0JveD0iMCAwIDg5IDg5Ij48Y2lyY2xlIGN4PSI0NC41IiBjeT0iNDQuNSIgcj0iNDQuNSIvPjwvc3ZnPg==",type:"circle"},{svg:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4OSIgaGVpZ2h0PSI4OSIgdmlld0JveD0iMCAwIDg5IDg5Ij48cGF0aCBkPSJNNzYuMTMzMiw0NC40NzUybDYuMzI4OS02LjMyODVBMjIuMzQ4NiwyMi4zNDg2LDAsMCwwLDUwLjg1LDYuNTQ3NEw0NC41MzIsMTIuODY1MSwzOC4xNiw2LjU0NzRhMjIuMzUyNCwyMi4zNTI0LDAsMSwwLTMxLjYxMiwzMS42MWw2LjMxODEsNi4zMTc3TDYuNTQ3OCw1MC44NDdhMjIuMzUyNCwyMi4zNTI0LDAsMCwwLDMxLjYxMiwzMS42MWw2LjMxODEtNi4zMTc3TDUwLjg1LDgyLjM5MjJhMjIuMzQ4NiwyMi4zNDg2LDAsMCwwLDMxLjYxMi0zMS41OTkzWiIvPjwvc3ZnPg==",type:"flower"},{svg:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MS4xMTQzIiBoZWlnaHQ9Ijg4Ljk5OTkiIHZpZXdCb3g9IjAgMCA5MS4xMTQzIDg4Ljk5OTkiPjxwYXRoIGQ9Ik04Mi4xNzQ5LDM3LjUyNjZsMS42MTE5LTEuNjExOWMuOTQ4Ni0uOTQ4Ny02LjM3LTUuOTMwOS03LjA0OTItNi4zNzgyYTQ1LjE1MTYsNDUuMTUxNiwwLDAsMC01Ljc3NjYtMy4zMjQxYy0uMjQ2OC0uMTE1Ny0uNjAxNi0uMzAwOC0uOTg3Mi0uNDc4MnExLjc4MTYtMS44OTcyLDMuNTg2My0zLjc3MTNjLjk0ODYtLjk4LTYuMzYyOC01LjkyMzItNy4wNDkyLTYuMzcwNUE0NC4xNTc5LDQ0LjE1NzksMCwwLDAsNjAuNzUsMTIuMjYwNmwtLjI5My0uMTQ2NSwxLjM5NTktMS41NDI1Yy45NDA5LTEuMDQ4OS02LjMzMTktNS45LTcuMDQ5Mi02LjM3QTQ0LjIxMiw0NC4yMTIsMCwwLDAsNDkuMDQyMi44NjE2Yy0uNTQtLjI0NjctMi4zMTM3LTEuMjY0OC0yLjg0NTgtLjY4NjRRMzIuNzM4MSwxNS4xNjgyLDE4LjExNTQsMjkuMDY2Yy03Ljg0MzYsNy40NS0xNi41NjYzLDE1LjU3OTEtMTguMTA4OCwyNi44Ny0uMTE1Ny44MjUzLDEuMzI2NSwxLjk3NDQsMS43NDMsMi4zMTM4YTQwLjc5OSw0MC43OTksMCwwLDAsNS4zMTM5LDQuMDU2Nyw0NC4yMTc0LDQ0LjIxNzQsMCwwLDAsNS43NjExLDMuMzRjLjY0LjI5MzEsMi4xNzUsMS4yMDMxLDIuODQ1OS42ODY0bDIuMDc0Ny0xLjU1NzljMS40NSwxLjg1ODcsNS45Njk0LDQuNzIsNi42NzEyLDUuMTc1bDEuNDg4NS45NTY0QzI0LjQwMSw3Mi43NjQ3LDIyLjkyLDc0LjYzMTEsMjEuNDcsNzYuNTI4M2MtLjkxLDEuMTg3OCw2LjI2MjUsNS44NjE1LDcuMDQ5Miw2LjM3YTQ0LjE2MzMsNDQuMTYzMywwLDAsMCw1Ljc2MTEsMy4zMzE4Yy42MDE2LjI3NzYsMi4yMjg5LDEuMjM0LDIuODQ1OS42OTQxbDkuMjU1LTguMDk4Yy44MjUyLDIuNTY4MiwxNC41Njg3LDExLjYzLDE1LjY3MTYsOS45NzIxTDkxLjA2LDQ1LjM2MjRDOTEuNjkyLDQ0LjQxMzgsODYuNzI1Miw0MC4zMjYyLDgyLjE3NDksMzcuNTI2NloiLz48L3N2Zz4=",type:"sketch"},{svg:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDMiIGhlaWdodD0iODkiIHZpZXdCb3g9IjAgMCAxMDMgODkiPjxwb2x5Z29uIHBvaW50cz0iNzcuMjU1IDQ0LjUwNSA1MS41IDAgMjUuNzU1IDQ0LjUwNSAwIDg5IDUxLjUgODkgMTAzIDg5IDc3LjI1NSA0NC41MDUiLz48L3N2Zz4=",type:"triangle"},{svg:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjEuMDAwMiIgaGVpZ2h0PSI4OSIgdmlld0JveD0iMCAwIDEyMS4wMDAyIDg5Ij48cGF0aCBkPSJNMTAwLjAxNiw3LjM5NzJDOTAuMjQ1MiwxLjIyLDczLjMwODQtMy42NjYzLDY0LjQyNTUsMy43MTI2LDU2Ljk4MzYsOS44OSw2Mi4wNDY5LDE4LjkxNzQsNTUuMDEsMjUuMzAzMmMtMTAuNiw5LjYxMzQtMjguMTU4OS01LjQ0MjMtNDEuODU4NCwyLjYzMThDLjY3NTcsMzUuMjU0My00LjI3OTEsNTkuMTQ4OSw0LjI3ODEsNzMuNzk3NWMxMy4xMzY5LDIyLjUyNCw1My4xMywxMy44NTQxLDYxLjE5MzYsMTIuMTA2MSw0LjUwMDctLjk5MzEsNTMuNDk1My0xMi4yNjUsNTUuNDY5My00Mi43MDQzQzEyMS44OTgsMjguMjUyOCwxMTEuMSwxNC40MTg1LDEwMC4wMTYsNy4zOTcyWiIvPjwvc3ZnPg==",type:"blob"},{svg:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDMiIGhlaWdodD0iODkiIHZpZXdCb3g9IjAgMCAxMDMgODkiPjxwYXRoIGQ9Ik03Ny4yMTE0LDBIMjUuNzUyM0wwLDQ0LjUwNDUsMjUuNzUyMyw4OUg3Ny4yMTE0TDEwMyw0NC41MDQ1Wk02MS43NjkxLDYyLjI2MUg0MS4yMjE4TDMwLjkzOTEsNDQuNTA0NSw0MS4yMjE4LDI2LjczOUg2MS43NjkxTDcyLjA1MTksNDQuNTA0NVoiLz48L3N2Zz4=",type:"hexagon"}].find((t=>t.type===c))).svg});\n\t\t-webkit-mask-size: ${"custom"===a.type?a.scale:a.type};\n\t\t${"custom"===o.type?`${J("-webkit-mask-position-x",o.x)}\n\t\t\t${J("-webkit-mask-position-y",o.y)}`:`${J("-webkit-mask-position",o.type)}`}\n\t\t${"cover"!==a.type?`-webkit-mask-repeat: ${r};`:""}`:"";var c})(s),g=ct(a).tablet+lt(d).tablet+st(m,n).tablet,h=ct(a).mobile+lt(d).mobile+st(m,n).mobile,$=it(l).normal,M=it(l).hover,N=st(m,n).desktop;return`\n\t\t${y||$?`${b} {\n\t\t\t${y}\n\t\t\t${$}\n\t\t}`:""}\n\t\t${M?`${b}:hover {\n\t\t\t${M}\n\t\t}`:""}\n\n\t\t${N?`@media only screen and (min-width: 1025px) {\n\t\t\t${b}{\n\t\t\t\t${N}\n\t\t\t}\n\t\t}`:""}\n\n\t\t${g?`${o} {\n\t\t\t${b}{\n\t\t\t\t${g}\n\t\t\t}\n\t\t}`:""}\n\n\t\t${h?`${r} {\n\t\t\t${b}{\n\t\t\t\t${h}\n\t\t\t}\n\t\t}`:""}\n\n\t\t${at(i?.normal,b)}\n\t\t${at(i?.hover,b,!0)}\n\t\t${ot(i?.overlay,b)}\n\t\t${ot(i?.hoverOverlay,b,!0)}\n\t\t${V(c?.normal)?rt(c?.normal,b):""}\n\t\t${V(c?.hover)?rt(c?.hover,b,!0):""}\n\n\t\t${p}\n\t`.replace(/\s+/g," ")})(e,a,!1),l=`#${e} .bBlocksCallToActions .cta-main-container`,s=`${l} .cta-sub-container`,u=`${s} .cta-container-row`,d=`${u} .cta-col`,m=`${d} .cta-section`,p=`${m} .cta-row-section .cta-hero-section`,b=`${p} .cta-title`,y=`${b} .cta-highlight-text`,g=`${p} .cta-sub-title`,h=`${p} .cta-button`,$=`${h} .cta-button-text`,M=`${h} .cta-button-icon`,N=`${b} .cta-highlight-text-two`,w=`${d} .cta-section-two`,f=`${h} .cta-button-text-two`,x=`${p} .cta-button-two`,j=`${d} .cta-section-three`,L=`${p} .cta-button-three`,S=c?.ctaStyle?.title?.gradient,T=S?"linear"===S.type?`linear-gradient(to bottom,  ${S.colors?.map((t=>`${t.color} ${t.position}%`)).join(", ")})`:`${S.type}-gradient(${S.radialType||"ellipse"} at ${S.centerPositions?.x}% ${S.centerPositions?.y}%,${S.colors?.map((t=>`${t.color} ${t.position}%`)).join(", ")})`:"",v=c?.ctaStyle?.title?.gradientTwo,D=v?"linear"===v.type?`-webkit-linear-gradient(0deg,  ${v.colors?.map((t=>`${t.color} ${t.position}%`)).join(", ")})`:`${v.type}-gradient(${v.radialType||"ellipse"} at ${v.centerPositions?.x}% ${v.centerPositions?.y}%,${v.colors?.map((t=>`${t.color} ${t.position}%`)).join(", ")})`:"";return(0,n.createElement)("style",{dangerouslySetInnerHTML:{__html:`\n\t\t\n\t\t${q("",c?.ctaStyle?.title?.typo)?.googleFontLink}\n\t\t${q("",c?.ctaStyle?.des?.typo)?.googleFontLink}\n\t\t${q("",c?.ctaStyle?.button?.typo)?.googleFontLink}\n\n\t\t${q(b,c?.ctaStyle?.title?.typo)?.styles}\n\t\t${q(g,c?.ctaStyle?.des?.typo)?.styles}\n\t\t${q($,c?.ctaStyle?.button?.typo)?.styles}\n\n\n\t\t${l}{\n\t\t\t${K(c?.background)}\n\t\t\t${J("padding",tt(c?.padding?.desktop))}\n\t\t\t${J("margin",tt(c?.margin?.desktop))}\n\t\t\t${J("border-radius",tt(c?.radius))}\n\t\t}\n\t\t${s}{\n\t\t\tmax-width: ${c?.ctaStyle?.containerWidth?.desktop};\n\t\t}\n\t\t${u}{\n\t\t  ${J("margin",tt(c?.ctaStyle?.margin?.desktop))}\n\t\t}\n\t\t${m} {\n\t\t\t${K(c?.ctaStyle?.background)}\n\t\t\t${J("padding",tt(c?.ctaStyle?.padding?.desktop))}\n\t\t\t${J("border-radius",tt(c?.ctaStyle?.radius))}\n\t\t\tborder-top: ${c?.ctaStyle?.borderWidth} solid ${c?.ctaStyle?.borderColor};\n\t\t\tborder-bottom: ${c?.ctaStyle?.borderWidth} solid ${c?.ctaStyle?.borderColor};\n\t\t}\n\t\t${j}{\n\t\t\t${J("border-radius",tt(c?.ctaStyle?.radiusThree))}\n\t\t}\n\t    ${w}{\n\t\t   border-top: ${c?.ctaStyle?.borderWidth} solid ${c?.ctaStyle?.borderColorTwo};\n\t\t   border-left: ${c?.ctaStyle?.borderWidth} solid ${c?.ctaStyle?.borderColorTwo};\n\t\t   border-right: ${c?.ctaStyle?.borderWidth} solid ${c?.ctaStyle?.borderColorTwo};\n\t\t   ${J("border-radius",tt(c?.ctaStyle?.radius))};\n\t    }\n\t\t  \n\t\t${b} .textCta{\n\t\t    color: ${c?.ctaStyle?.title?.color} !important;\n\t\t}\n\t\t${y}{\n\t\t    background: ${T};\n\t\t}\n\t\t${N}{\n\t\t    background: ${D};\n\t\t}\n\n\t\t${g}{\n\t\t    color: ${c?.ctaStyle?.des?.color} !important;\n\t\t}\n\t\t${h}{\n\t\t\t${J("padding",tt(c?.ctaStyle?.button?.padding?.desktop))}\n\t\t\t${J("border-radius",tt(c?.ctaStyle?.button?.radius))}\n\t\t\tbackground: ${c?.ctaStyle?.button?.bg?.includes("gradient")?c?.ctaStyle?.button?.bg:`${c?.ctaStyle?.button?.bg}`};\n\t\t}\n\t\t${x}{\n\t\t    background: ${c?.ctaStyle?.button?.bgtwo?.includes("gradient")?c?.ctaStyle?.button?.bgtwo:`${c?.ctaStyle?.button?.bgtwo}`};\n\t\t}\n\t\t${L}{\n\t\t    background: ${c?.ctaStyle?.button?.bgThree?.includes("gradient")?c?.ctaStyle?.button?.bgThree:`${c?.ctaStyle?.button?.bgThree}`};\n\t\t}\n\t\t${h}:hover{\n\t\t    background-color:${c?.ctaStyle?.button?.bgHoverColor};\n\t\t}\n\t\t${x}:hover{\n\t\t    background-color:${c?.ctaStyle?.button?.bgHoverColorTwo};\n\t\t}\n\t\t${L}:hover{\n\t\t    background-color:${c?.ctaStyle?.button?.bgHoverColorThree};\n\t\t}\n\t\t${$}{\n\t\t    color: ${c?.ctaStyle?.button?.color} !important;\n\t\t}\n\t\t${f}{\n\t\t    color: ${c?.ctaStyle?.button?.colorTwo} !important;\n\t\t}\n\t\t${M}{\n\t\t    width:  ${c?.ctaStyle?.button?.width};\n            height: ${c?.ctaStyle?.button?.width};\n\t\t}\n\n        @media only screen and (min-width: 641px) and (max-width: 1024px) {\n            ${l}{\n\t\t      ${J("padding",tt(c?.padding?.tablet))}\n\t\t      ${J("margin",tt(c?.margin?.tablet))}\n\t\t    }\n\t\t\t${s}{\n\t\t\t  max-width: ${c?.ctaStyle?.containerWidth?.tablet};\n\t\t    }\n\t\t\t${u}{\n\t\t      ${J("margin",tt(c?.ctaStyle?.margin?.tablet))}\n\t\t    }\n            ${m} {\n\t          ${J("padding",tt(c?.ctaStyle?.padding?.tablet))}\n            }\n            ${h} {\n\t          ${J("padding",tt(c?.ctaStyle?.button?.padding?.tablet))}\n            }\n\t\t}\n\n\t\t@media only screen and (max-width: 641px) {\n            ${l}{\n              ${J("padding",tt(c?.padding?.mobile))}\n              ${J("margin",tt(c?.margin?.mobile))}\n            }\n\t\t\t${s}{\n\t\t\t  max-width: ${c?.ctaStyle?.containerWidth?.mobile};\n\t\t    }\n\t\t\t${u}{\n\t\t      ${J("margin",tt(c?.ctaStyle?.margin?.mobile))}\n\t\t    }\n\t\t\t${m} {\n\t          ${J("padding",tt(c?.ctaStyle?.padding?.mobile))}\n            }\n\t\t\t${h} {\n\t          ${J("padding",tt(c?.ctaStyle?.button?.padding?.mobile))}\n            }\n\t    }\n\t\t${i}\n\n\t`}})},dt=window.wp.blockEditor,mt=window.wp.data,pt=({attributes:t,setAttributes:e})=>{const a=(0,mt.useSelect)((t=>t("core/editor"))),{callToActions:o,showIcon:r}=t;return(0,n.createElement)("div",{className:"cta-main-container"},(0,n.createElement)("div",{className:"cta-sub-container"},(0,n.createElement)("div",{className:"cta-container-row "},(0,n.createElement)("div",{className:"cta-col"},(0,n.createElement)("div",{className:"cta-section "},(0,n.createElement)("div",{className:"cta-row-section "},o?.map(((t,c)=>(0,n.createElement)(n.Fragment,null,(0,n.createElement)("div",{className:"cta-hero-section ",key:c},a?(0,n.createElement)(n.Fragment,null,(0,n.createElement)("h2",{className:"cta-title"},(0,n.createElement)(dt.RichText,{className:"textCta",tagName:"span",value:t?.title,onChange:t=>e({callToActions:G(o,t,c,"title")}),allowedFormats:["core/bold","core/italic","core/link","core/text-color"]}),(0,n.createElement)("span",{className:"cta-highlight-text"},(0,n.createElement)(dt.RichText,{className:"cta-highlight-text",tagName:"span",value:t?.highlight,onChange:t=>e({callToActions:G(o,t,c,"highlight")}),allowedFormats:["core/bold","core/italic","core/link","core/text-color"],placeholder:"Enter Your Highlight Text"}))),(0,n.createElement)(dt.RichText,{className:"cta-sub-title",tagName:"p",value:t.description,onChange:t=>e({callToActions:G(o,t,c,"description")}),allowedFormats:["core/bold","core/italic","core/link","core/text-color"],placeholder:"Enter Your description"}),(0,n.createElement)("a",{href:t?.buttonLink||"#",className:"cta-button",target:t.buttonNewTab?"_blank":"_self",rel:t?.buttonNewTab?"noopener noreferrer":void 0,onClick:t=>t.preventDefault()},(0,n.createElement)(dt.RichText,{className:"cta-button-text",tagName:"span",value:t?.buttonName,onChange:t=>e({callToActions:G(o,t,c,"buttonName")}),placeholder:"Enter Button Text"}),r&&(0,n.createElement)("div",{className:"cta-button-icon",dangerouslySetInnerHTML:{__html:t?.icon}}))):(0,n.createElement)(n.Fragment,null,(0,n.createElement)("h2",{className:"cta-title"},(0,n.createElement)("span",{className:"textCta",dangerouslySetInnerHTML:{__html:t?.title}}),(0,n.createElement)("span",{className:"cta-highlight-text",dangerouslySetInnerHTML:{__html:t?.highlight}})),(0,n.createElement)("p",{className:"cta-sub-title",dangerouslySetInnerHTML:{__html:t.description}}),(0,n.createElement)("a",{href:t?.buttonLink||"#",className:"cta-button",target:t?.buttonNewTab?"_blank":"_self",rel:t?.buttonNewTab?"noopener noreferrer":void 0},(0,n.createElement)("span",{className:"cta-button-text"},t?.buttonName),r&&(0,n.createElement)("div",{className:"cta-button-icon",dangerouslySetInnerHTML:{__html:t?.icon}})))))))))))))},bt=({attributes:t,setAttributes:e})=>{const a=(0,mt.useSelect)((t=>t("core/editor"))),{callToActions:o,showIcon:r}=t;return(0,n.createElement)("div",{className:"cta-main-container"},(0,n.createElement)("div",{className:"cta-sub-container"},(0,n.createElement)("div",{className:"cta-container-row "},(0,n.createElement)("div",{className:"cta-col"},(0,n.createElement)("div",{className:"cta-section cta-section-three"},(0,n.createElement)("div",{className:"cta-row-section "},o?.map(((t,c)=>(0,n.createElement)(n.Fragment,null,(0,n.createElement)("div",{className:"cta-hero-section",key:c},a?(0,n.createElement)(n.Fragment,null,(0,n.createElement)("h2",{className:"cta-title"},(0,n.createElement)(dt.RichText,{className:"textCta",tagName:"span",value:t?.title,onChange:t=>e({callToActions:G(o,t,c,"title")}),allowedFormats:["core/bold","core/italic","core/link","core/text-color"]})),(0,n.createElement)(dt.RichText,{className:"cta-sub-title",tagName:"p",value:t.description,onChange:t=>e({callToActions:G(o,t,c,"description")}),allowedFormats:["core/bold","core/italic","core/link","core/text-color"],placeholder:"Enter Your description"}),(0,n.createElement)("a",{href:t?.buttonLink||"#",className:"cta-button cta-button-three",target:t.buttonNewTab?"_blank":"_self",rel:t?.buttonNewTab?"noopener noreferrer":void 0,onClick:t=>t.preventDefault()},(0,n.createElement)(dt.RichText,{className:"cta-button-text cta-button-text-two",tagName:"span",value:t?.buttonName,onChange:t=>e({callToActions:G(o,t,c,"buttonName")}),placeholder:"Enter Button Text"}),r&&(0,n.createElement)("div",{className:"cta-button-icon cta-button-icon-Three",dangerouslySetInnerHTML:{__html:t?.icon}}))):(0,n.createElement)(n.Fragment,null,(0,n.createElement)("h2",{className:"cta-title"},(0,n.createElement)("span",{className:"textCta",dangerouslySetInnerHTML:{__html:t?.title}})),(0,n.createElement)("p",{className:"cta-sub-title",dangerouslySetInnerHTML:{__html:t.description}}),(0,n.createElement)("a",{href:t?.buttonLink||"#",className:"cta-button",target:t?.buttonNewTab?"_blank":"_self",rel:t?.buttonNewTab?"noopener noreferrer":void 0},(0,n.createElement)("span",{className:"cta-button-text"},t?.buttonName),r&&(0,n.createElement)("div",{className:"cta-button-icon",dangerouslySetInnerHTML:{__html:t?.icon}})))))))))))))},yt=({attributes:t,setAttributes:e})=>{const a=(0,mt.useSelect)((t=>t("core/editor"))),{callToActions:o}=t;return(0,n.createElement)("div",{className:"cta-main-container"},(0,n.createElement)("div",{className:"cta-sub-container"},(0,n.createElement)("div",{className:"cta-container-row "},(0,n.createElement)("div",{className:"cta-col"},(0,n.createElement)("div",{className:"cta-section cta-section-two"},(0,n.createElement)("div",{className:"cta-row-section "},o?.map(((t,r)=>(0,n.createElement)(n.Fragment,null,(0,n.createElement)("div",{className:"cta-hero-section ",key:r},a?(0,n.createElement)(n.Fragment,null,(0,n.createElement)("h2",{className:"cta-title"},(0,n.createElement)(dt.RichText,{className:"textCta",tagName:"span",value:t?.title,onChange:t=>e({callToActions:G(o,t,r,"title")}),allowedFormats:["core/bold","core/italic","core/link","core/text-color"]}),(0,n.createElement)("br",null),(0,n.createElement)("span",{className:"cta-highlight-text cta-highlight-text-two"},(0,n.createElement)(dt.RichText,{className:"cta-highlight-text cta-highlight-text-two",tagName:"span",value:t?.highlight,onChange:t=>e({callToActions:G(o,t,r,"highlight")}),allowedFormats:["core/bold","core/italic","core/link","core/text-color"]}))),(0,n.createElement)(dt.RichText,{className:"cta-sub-title",tagName:"p",value:t.description,onChange:t=>e({callToActions:G(o,t,r,"description")}),allowedFormats:["core/bold","core/italic","core/link","core/text-color"],placeholder:"Enter Your description"}),(0,n.createElement)("a",{href:t?.buttonLink||"#",className:"cta-button cta-button-two",target:t.buttonNewTab?"_blank":"_self",rel:t?.buttonNewTab?"noopener noreferrer":void 0,onClick:t=>t.preventDefault()},(0,n.createElement)(dt.RichText,{className:"cta-button-text cta-button-text-two",tagName:"span",value:t?.buttonName,onChange:t=>e({callToActions:G(o,t,r,"buttonName")}),placeholder:"Enter Button Text"}))):(0,n.createElement)(n.Fragment,null,(0,n.createElement)("h2",{className:"cta-title"},(0,n.createElement)("span",{className:"textCta",dangerouslySetInnerHTML:{__html:t?.title}}),(0,n.createElement)("span",{className:"cta-highlight-text cta-highlight-text-two",dangerouslySetInnerHTML:{__html:t?.highlight}})),(0,n.createElement)("p",{className:"cta-sub-title",dangerouslySetInnerHTML:{__html:t.description}}),(0,n.createElement)("a",{href:t?.buttonLink||"#",className:"cta-button  cta-button-two",target:t?.buttonNewTab?"_blank":"_self",rel:t?.buttonNewTab?"noopener noreferrer":void 0},(0,n.createElement)("span",{className:"cta-button-text cta-button-text-two"},t?.buttonName)))))))))))))},gt=t=>{const{attributes:e}=t,{theme:a}=e?.layout||{};return(0,n.createElement)("div",null,"theme-1"===a?(0,n.createElement)(pt,{...t}):"theme-2"===a?(0,n.createElement)(yt,{...t}):"theme-3"===a?(0,n.createElement)(bt,{...t}):null)};document.addEventListener("DOMContentLoaded",(()=>{document.querySelectorAll(".wp-block-b-blocks-call-to-actions").forEach((t=>{const e=JSON.parse(t.dataset.attributes);(0,a.H)(t).render((0,n.createElement)(n.Fragment,null,(0,n.createElement)(ut,{attributes:e,id:t.id}),(0,n.createElement)("div",{className:"bBlocksCallToActions"},(0,n.createElement)(gt,{attributes:e})))),t?.removeAttribute("data-attributes")}))}))})();
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "../bpl-tools/Advanced/generateCSS.js":
+/*!********************************************!*\
+  !*** ../bpl-tools/Advanced/generateCSS.js ***!
+  \********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   animationFn: () => (/* binding */ animationFn),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   generateCSS: () => (/* binding */ generateCSS)
+/* harmony export */ });
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/common */ "../bpl-tools/utils/common.js");
+/* harmony import */ var _utils_data__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/data */ "../bpl-tools/utils/data.js");
+/* harmony import */ var _utils_getCSS__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/getCSS */ "../bpl-tools/utils/getCSS.js");
+
+
+
+const dimensionCSS = dimension => {
+  const {
+    padding,
+    margin
+  } = dimension || {};
+  const pCSS = p => (0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)('padding', (0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(p));
+  const mCSS = m => (0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)('margin', (0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(m));
+  return {
+    desktop: pCSS(padding?.desktop) + mCSS(margin?.desktop),
+    tablet: pCSS(padding?.tablet) + mCSS(margin?.tablet),
+    mobile: pCSS(padding?.mobile) + mCSS(margin?.mobile)
+  };
+};
+const borderShadowCSS = borderShadow => {
+  const {
+    normal,
+    hover
+  } = borderShadow || {};
+  const stateGenerate = state => {
+    const {
+      border,
+      radius,
+      shadow
+    } = state || {};
+    const radiusCSS = radius ? (0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)('border-radius', (0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(radius)) : '';
+    const shadowCSS = shadow ? `box-shadow: ${(0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getMultiShadowCSS)(shadow)};` : '';
+    return (0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBorderBoxCSS)(border) + radiusCSS + shadowCSS;
+  };
+  return {
+    normal: stateGenerate(normal),
+    hover: stateGenerate(hover)
+  };
+};
+const visibilityCSS = visibility => {
+  const {
+    zIndex,
+    overflow
+  } = visibility || {};
+  const overflowCSS = overflow ? `overflow: ${overflow};` : '';
+  const zIndexCSS = device => zIndex?.[device] ? `z-index: ${zIndex[device]};` : '';
+  return {
+    desktop: zIndexCSS('desktop') + overflowCSS,
+    tablet: zIndexCSS('tablet'),
+    mobile: zIndexCSS('mobile')
+  };
+};
+const responsiveCSS = (responsive, isBackend) => {
+  const {
+    desktop = false,
+    tablet = false,
+    mobile = false
+  } = responsive || {};
+  const css = isBackend ? 'opacity: 0.5;' : 'display: none;';
+  const resCSS = val => val ? css : '';
+  return {
+    desktop: resCSS(desktop),
+    tablet: resCSS(tablet),
+    mobile: resCSS(mobile)
+  };
+};
+const transitionCSS = (background, borderShadow, transform) => {
+  const {
+    transition: bgT = 0.4
+  } = background || {};
+  const {
+    transition: bsT = 0.4
+  } = borderShadow || {};
+  const {
+    transition: tfT = 200
+  } = transform || {};
+  return `transition: background ${bgT}s, border ${bsT}s, border-radius ${bsT}s, box-shadow ${bsT}s, transform ${tfT}ms ease-in-out;`;
+};
+
+// export const animationFn = (animation, id,isBackend) => {
+// 	const selector = isBackend?`#${id} > div`:`$#${id}`;
+// 	const element = document.querySelector(selector);
+// 	if (element && animation && animation?.type) {
+// 		element.setAttribute('data-aos', animation.type);
+// 		element.setAttribute('data-aos-duration', animation.duration || 0.4);
+// 		element.setAttribute('data-aos-delay', animation.delay || 0);
+// 	}
+// }
+const animationFn = (animation, id, isBackend) => {
+  const selector = isBackend ? `#${id} > div` : `#${id}`;
+  const element = document.querySelector(selector);
+  if (element && animation && animation.type) {
+    element.setAttribute('data-aos', animation.type);
+    element.setAttribute('data-aos-duration', animation.duration || 0.4);
+    element.setAttribute('data-aos-delay', animation.delay || 0);
+    if (!element.classList.contains('aos-init')) {
+      element.classList.add('aos-init');
+      window?.AOS?.init();
+    }
+    if (isBackend) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.intersectionRatio > 0.5) {
+            element.classList.add('aos-animate');
+          } else {
+            element.classList.remove('aos-animate');
+          }
+        });
+      }, {
+        threshold: [0.5]
+      });
+      observer.observe(element);
+    }
+  }
+};
+const generateCSS = (id, advanced, isBackend = false) => {
+  const {
+    dimension,
+    transform,
+    background,
+    borderShadow,
+    mask,
+    animation,
+    visibility,
+    responsive,
+    css = ''
+  } = advanced || {};
+  const selector = isBackend ? `#${id} > div > div` : `#${id} > div`;
+
+  // !isBackend && animationFn(animation, id);
+  animationFn(animation, id, isBackend);
+  const dCSS = dimensionCSS(dimension).desktop + visibilityCSS(visibility).desktop + transitionCSS(background, borderShadow, transform) + (0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getMaskCSS)(mask);
+  const tCSS = dimensionCSS(dimension).tablet + visibilityCSS(visibility).tablet + responsiveCSS(responsive, isBackend).tablet;
+  const mCSS = dimensionCSS(dimension).mobile + visibilityCSS(visibility).mobile + responsiveCSS(responsive, isBackend).mobile;
+  const nCSS = borderShadowCSS(borderShadow).normal;
+  const hCSS = borderShadowCSS(borderShadow).hover;
+  const resCSS = responsiveCSS(responsive, isBackend).desktop;
+  return `
+		${dCSS || nCSS ? `${selector} {
+			${dCSS}
+			${nCSS}
+		}` : ''}
+		${hCSS ? `${selector}:hover {
+			${hCSS}
+		}` : ''}
+
+		${resCSS ? `${_utils_data__WEBPACK_IMPORTED_MODULE_1__.deskBreakpoint} {
+			${selector}{
+				${resCSS}
+			}
+		}` : ''}
+
+		${tCSS ? `${_utils_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint} {
+			${selector}{
+				${tCSS}
+			}
+		}` : ''}
+
+		${mCSS ? `${_utils_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint} {
+			${selector}{
+				${mCSS}
+			}
+		}` : ''}
+
+		${(0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getAdvBGCSS)(background?.normal, selector)}
+		${(0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getAdvBGCSS)(background?.hover, selector, true)}
+		${(0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getOverlayCSS)(background?.overlay, selector)}
+		${(0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getOverlayCSS)(background?.hoverOverlay, selector, true)}
+		${(0,_utils_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(transform?.normal) ? (0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTransformCSS)(transform?.normal, selector) : ""}
+		${(0,_utils_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(transform?.hover) ? (0,_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTransformCSS)(transform?.hover, selector, true) : ""}
+
+		${css}
+	`.replace(/\s+/g, ' ');
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (generateCSS);
+
+/***/ }),
+
+/***/ "../bpl-tools/Components/Mask/assets/shapes/blob.svg":
+/*!***********************************************************!*\
+  !*** ../bpl-tools/Components/Mask/assets/shapes/blob.svg ***!
+  \***********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ReactComponent: () => (/* binding */ SvgBlob),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+var _path;
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+
+var SvgBlob = function SvgBlob(props) {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 121,
+    height: 89
+  }, props), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
+    d: "M100.016 7.397c-9.77-6.177-26.708-11.063-35.59-3.684-7.442 6.177-2.38 15.204-9.416 21.59-10.6 9.614-28.159-5.442-41.858 2.632C.676 35.255-4.28 59.149 4.278 73.798c13.137 22.524 53.13 13.854 61.194 12.106 4.5-.993 53.495-12.265 55.469-42.705.957-14.946-9.841-28.78-20.925-35.802"
+  })));
+};
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjEuMDAwMiIgaGVpZ2h0PSI4OSIgdmlld0JveD0iMCAwIDEyMS4wMDAyIDg5Ij48cGF0aCBkPSJNMTAwLjAxNiw3LjM5NzJDOTAuMjQ1MiwxLjIyLDczLjMwODQtMy42NjYzLDY0LjQyNTUsMy43MTI2LDU2Ljk4MzYsOS44OSw2Mi4wNDY5LDE4LjkxNzQsNTUuMDEsMjUuMzAzMmMtMTAuNiw5LjYxMzQtMjguMTU4OS01LjQ0MjMtNDEuODU4NCwyLjYzMThDLjY3NTcsMzUuMjU0My00LjI3OTEsNTkuMTQ4OSw0LjI3ODEsNzMuNzk3NWMxMy4xMzY5LDIyLjUyNCw1My4xMywxMy44NTQxLDYxLjE5MzYsMTIuMTA2MSw0LjUwMDctLjk5MzEsNTMuNDk1My0xMi4yNjUsNTUuNDY5My00Mi43MDQzQzEyMS44OTgsMjguMjUyOCwxMTEuMSwxNC40MTg1LDEwMC4wMTYsNy4zOTcyWiIvPjwvc3ZnPg==");
+
+/***/ }),
+
+/***/ "../bpl-tools/Components/Mask/assets/shapes/circle.svg":
+/*!*************************************************************!*\
+  !*** ../bpl-tools/Components/Mask/assets/shapes/circle.svg ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ReactComponent: () => (/* binding */ SvgCircle),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+var _circle;
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+
+var SvgCircle = function SvgCircle(props) {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 89,
+    height: 89
+  }, props), _circle || (_circle = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
+    cx: 44.5,
+    cy: 44.5,
+    r: 44.5
+  })));
+};
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4OSIgaGVpZ2h0PSI4OSIgdmlld0JveD0iMCAwIDg5IDg5Ij48Y2lyY2xlIGN4PSI0NC41IiBjeT0iNDQuNSIgcj0iNDQuNSIvPjwvc3ZnPg==");
+
+/***/ }),
+
+/***/ "../bpl-tools/Components/Mask/assets/shapes/flower.svg":
+/*!*************************************************************!*\
+  !*** ../bpl-tools/Components/Mask/assets/shapes/flower.svg ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ReactComponent: () => (/* binding */ SvgFlower),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+var _path;
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+
+var SvgFlower = function SvgFlower(props) {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 89,
+    height: 89
+  }, props), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
+    d: "m76.133 44.475 6.33-6.328a22.349 22.349 0 0 0-31.613-31.6l-6.318 6.318-6.372-6.318a22.352 22.352 0 1 0-31.612 31.61l6.318 6.318-6.318 6.372a22.352 22.352 0 0 0 31.612 31.61l6.318-6.318 6.372 6.253a22.349 22.349 0 0 0 31.612-31.6Z"
+  })));
+};
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4OSIgaGVpZ2h0PSI4OSIgdmlld0JveD0iMCAwIDg5IDg5Ij48cGF0aCBkPSJNNzYuMTMzMiw0NC40NzUybDYuMzI4OS02LjMyODVBMjIuMzQ4NiwyMi4zNDg2LDAsMCwwLDUwLjg1LDYuNTQ3NEw0NC41MzIsMTIuODY1MSwzOC4xNiw2LjU0NzRhMjIuMzUyNCwyMi4zNTI0LDAsMSwwLTMxLjYxMiwzMS42MWw2LjMxODEsNi4zMTc3TDYuNTQ3OCw1MC44NDdhMjIuMzUyNCwyMi4zNTI0LDAsMCwwLDMxLjYxMiwzMS42MWw2LjMxODEtNi4zMTc3TDUwLjg1LDgyLjM5MjJhMjIuMzQ4NiwyMi4zNDg2LDAsMCwwLDMxLjYxMi0zMS41OTkzWiIvPjwvc3ZnPg==");
+
+/***/ }),
+
+/***/ "../bpl-tools/Components/Mask/assets/shapes/hexagon.svg":
+/*!**************************************************************!*\
+  !*** ../bpl-tools/Components/Mask/assets/shapes/hexagon.svg ***!
+  \**************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ReactComponent: () => (/* binding */ SvgHexagon),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+var _path;
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+
+var SvgHexagon = function SvgHexagon(props) {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 103,
+    height: 89
+  }, props), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
+    d: "M77.211 0H25.752L0 44.505 25.752 89h51.46L103 44.505ZM61.77 62.261H41.222L30.939 44.504 41.222 26.74h20.547l10.283 17.766Z"
+  })));
+};
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDMiIGhlaWdodD0iODkiIHZpZXdCb3g9IjAgMCAxMDMgODkiPjxwYXRoIGQ9Ik03Ny4yMTE0LDBIMjUuNzUyM0wwLDQ0LjUwNDUsMjUuNzUyMyw4OUg3Ny4yMTE0TDEwMyw0NC41MDQ1Wk02MS43NjkxLDYyLjI2MUg0MS4yMjE4TDMwLjkzOTEsNDQuNTA0NSw0MS4yMjE4LDI2LjczOUg2MS43NjkxTDcyLjA1MTksNDQuNTA0NVoiLz48L3N2Zz4=");
+
+/***/ }),
+
+/***/ "../bpl-tools/Components/Mask/assets/shapes/sketch.svg":
+/*!*************************************************************!*\
+  !*** ../bpl-tools/Components/Mask/assets/shapes/sketch.svg ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ReactComponent: () => (/* binding */ SvgSketch),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+var _path;
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+
+var SvgSketch = function SvgSketch(props) {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 91.114,
+    height: 89
+  }, props), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
+    d: "m82.175 37.527 1.612-1.612c.948-.949-6.37-5.931-7.05-6.378a45 45 0 0 0-5.776-3.325c-.247-.115-.602-.3-.987-.478q1.781-1.897 3.586-3.771c.949-.98-6.363-5.923-7.05-6.37a44 44 0 0 0-5.76-3.332l-.293-.147 1.396-1.542c.94-1.05-6.332-5.9-7.05-6.37a44 44 0 0 0-5.76-3.34c-.54-.247-2.314-1.265-2.847-.687q-13.458 14.993-28.08 28.891c-7.844 7.45-16.567 15.58-18.11 26.87-.115.825 1.327 1.974 1.744 2.314a41 41 0 0 0 5.314 4.057 44 44 0 0 0 5.76 3.34c.64.293 2.176 1.203 2.847.686l2.074-1.558c1.45 1.859 5.97 4.72 6.671 5.175l1.489.956a257 257 0 0 0-4.435 5.622c-.91 1.188 6.263 5.862 7.05 6.37a44 44 0 0 0 5.76 3.332c.602.278 2.23 1.234 2.846.694l9.255-8.098c.825 2.568 14.569 11.63 15.672 9.972L91.06 45.362c.632-.948-4.335-5.036-8.885-7.835"
+  })));
+};
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MS4xMTQzIiBoZWlnaHQ9Ijg4Ljk5OTkiIHZpZXdCb3g9IjAgMCA5MS4xMTQzIDg4Ljk5OTkiPjxwYXRoIGQ9Ik04Mi4xNzQ5LDM3LjUyNjZsMS42MTE5LTEuNjExOWMuOTQ4Ni0uOTQ4Ny02LjM3LTUuOTMwOS03LjA0OTItNi4zNzgyYTQ1LjE1MTYsNDUuMTUxNiwwLDAsMC01Ljc3NjYtMy4zMjQxYy0uMjQ2OC0uMTE1Ny0uNjAxNi0uMzAwOC0uOTg3Mi0uNDc4MnExLjc4MTYtMS44OTcyLDMuNTg2My0zLjc3MTNjLjk0ODYtLjk4LTYuMzYyOC01LjkyMzItNy4wNDkyLTYuMzcwNUE0NC4xNTc5LDQ0LjE1NzksMCwwLDAsNjAuNzUsMTIuMjYwNmwtLjI5My0uMTQ2NSwxLjM5NTktMS41NDI1Yy45NDA5LTEuMDQ4OS02LjMzMTktNS45LTcuMDQ5Mi02LjM3QTQ0LjIxMiw0NC4yMTIsMCwwLDAsNDkuMDQyMi44NjE2Yy0uNTQtLjI0NjctMi4zMTM3LTEuMjY0OC0yLjg0NTgtLjY4NjRRMzIuNzM4MSwxNS4xNjgyLDE4LjExNTQsMjkuMDY2Yy03Ljg0MzYsNy40NS0xNi41NjYzLDE1LjU3OTEtMTguMTA4OCwyNi44Ny0uMTE1Ny44MjUzLDEuMzI2NSwxLjk3NDQsMS43NDMsMi4zMTM4YTQwLjc5OSw0MC43OTksMCwwLDAsNS4zMTM5LDQuMDU2Nyw0NC4yMTc0LDQ0LjIxNzQsMCwwLDAsNS43NjExLDMuMzRjLjY0LjI5MzEsMi4xNzUsMS4yMDMxLDIuODQ1OS42ODY0bDIuMDc0Ny0xLjU1NzljMS40NSwxLjg1ODcsNS45Njk0LDQuNzIsNi42NzEyLDUuMTc1bDEuNDg4NS45NTY0QzI0LjQwMSw3Mi43NjQ3LDIyLjkyLDc0LjYzMTEsMjEuNDcsNzYuNTI4M2MtLjkxLDEuMTg3OCw2LjI2MjUsNS44NjE1LDcuMDQ5Miw2LjM3YTQ0LjE2MzMsNDQuMTYzMywwLDAsMCw1Ljc2MTEsMy4zMzE4Yy42MDE2LjI3NzYsMi4yMjg5LDEuMjM0LDIuODQ1OS42OTQxbDkuMjU1LTguMDk4Yy44MjUyLDIuNTY4MiwxNC41Njg3LDExLjYzLDE1LjY3MTYsOS45NzIxTDkxLjA2LDQ1LjM2MjRDOTEuNjkyLDQ0LjQxMzgsODYuNzI1Miw0MC4zMjYyLDgyLjE3NDksMzcuNTI2NloiLz48L3N2Zz4=");
+
+/***/ }),
+
+/***/ "../bpl-tools/Components/Mask/assets/shapes/triangle.svg":
+/*!***************************************************************!*\
+  !*** ../bpl-tools/Components/Mask/assets/shapes/triangle.svg ***!
+  \***************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ReactComponent: () => (/* binding */ SvgTriangle),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+var _path;
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+
+var SvgTriangle = function SvgTriangle(props) {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 103,
+    height: 89
+  }, props), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
+    d: "M77.255 44.505 51.5 0 25.755 44.505 0 89h103z"
+  })));
+};
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDMiIGhlaWdodD0iODkiIHZpZXdCb3g9IjAgMCAxMDMgODkiPjxwb2x5Z29uIHBvaW50cz0iNzcuMjU1IDQ0LjUwNSA1MS41IDAgMjUuNzU1IDQ0LjUwNSAwIDg5IDUxLjUgODkgMTAzIDg5IDc3LjI1NSA0NC41MDUiLz48L3N2Zz4=");
+
+/***/ }),
+
+/***/ "../bpl-tools/node_modules/immer/dist/immer.mjs":
+/*!******************************************************!*\
+  !*** ../bpl-tools/node_modules/immer/dist/immer.mjs ***!
+  \******************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Immer: () => (/* binding */ Immer2),
+/* harmony export */   applyPatches: () => (/* binding */ applyPatches),
+/* harmony export */   castDraft: () => (/* binding */ castDraft),
+/* harmony export */   castImmutable: () => (/* binding */ castImmutable),
+/* harmony export */   createDraft: () => (/* binding */ createDraft),
+/* harmony export */   current: () => (/* binding */ current),
+/* harmony export */   enableMapSet: () => (/* binding */ enableMapSet),
+/* harmony export */   enablePatches: () => (/* binding */ enablePatches),
+/* harmony export */   finishDraft: () => (/* binding */ finishDraft),
+/* harmony export */   freeze: () => (/* binding */ freeze),
+/* harmony export */   immerable: () => (/* binding */ DRAFTABLE),
+/* harmony export */   isDraft: () => (/* binding */ isDraft),
+/* harmony export */   isDraftable: () => (/* binding */ isDraftable),
+/* harmony export */   nothing: () => (/* binding */ NOTHING),
+/* harmony export */   original: () => (/* binding */ original),
+/* harmony export */   produce: () => (/* binding */ produce),
+/* harmony export */   produceWithPatches: () => (/* binding */ produceWithPatches),
+/* harmony export */   setAutoFreeze: () => (/* binding */ setAutoFreeze),
+/* harmony export */   setUseStrictShallowCopy: () => (/* binding */ setUseStrictShallowCopy)
+/* harmony export */ });
+// src/utils/env.ts
+var NOTHING = Symbol.for("immer-nothing");
+var DRAFTABLE = Symbol.for("immer-draftable");
+var DRAFT_STATE = Symbol.for("immer-state");
+
+// src/utils/errors.ts
+var errors =  true ? [
+  // All error codes, starting by 0:
+  function(plugin) {
+    return `The plugin for '${plugin}' has not been loaded into Immer. To enable the plugin, import and call \`enable${plugin}()\` when initializing your application.`;
+  },
+  function(thing) {
+    return `produce can only be called on things that are draftable: plain objects, arrays, Map, Set or classes that are marked with '[immerable]: true'. Got '${thing}'`;
+  },
+  "This object has been frozen and should not be mutated",
+  function(data) {
+    return "Cannot use a proxy that has been revoked. Did you pass an object from inside an immer function to an async process? " + data;
+  },
+  "An immer producer returned a new value *and* modified its draft. Either return a new value *or* modify the draft.",
+  "Immer forbids circular references",
+  "The first or second argument to `produce` must be a function",
+  "The third argument to `produce` must be a function or undefined",
+  "First argument to `createDraft` must be a plain object, an array, or an immerable object",
+  "First argument to `finishDraft` must be a draft returned by `createDraft`",
+  function(thing) {
+    return `'current' expects a draft, got: ${thing}`;
+  },
+  "Object.defineProperty() cannot be used on an Immer draft",
+  "Object.setPrototypeOf() cannot be used on an Immer draft",
+  "Immer only supports deleting array indices",
+  "Immer only supports setting array indices and the 'length' property",
+  function(thing) {
+    return `'original' expects a draft, got: ${thing}`;
+  }
+  // Note: if more errors are added, the errorOffset in Patches.ts should be increased
+  // See Patches.ts for additional errors
+] : 0;
+function die(error, ...args) {
+  if (true) {
+    const e = errors[error];
+    const msg = typeof e === "function" ? e.apply(null, args) : e;
+    throw new Error(`[Immer] ${msg}`);
+  }
+  throw new Error(
+    `[Immer] minified error nr: ${error}. Full error at: https://bit.ly/3cXEKWf`
+  );
+}
+
+// src/utils/common.ts
+var getPrototypeOf = Object.getPrototypeOf;
+function isDraft(value) {
+  return !!value && !!value[DRAFT_STATE];
+}
+function isDraftable(value) {
+  if (!value)
+    return false;
+  return isPlainObject(value) || Array.isArray(value) || !!value[DRAFTABLE] || !!value.constructor?.[DRAFTABLE] || isMap(value) || isSet(value);
+}
+var objectCtorString = Object.prototype.constructor.toString();
+function isPlainObject(value) {
+  if (!value || typeof value !== "object")
+    return false;
+  const proto = getPrototypeOf(value);
+  if (proto === null) {
+    return true;
+  }
+  const Ctor = Object.hasOwnProperty.call(proto, "constructor") && proto.constructor;
+  if (Ctor === Object)
+    return true;
+  return typeof Ctor == "function" && Function.toString.call(Ctor) === objectCtorString;
+}
+function original(value) {
+  if (!isDraft(value))
+    die(15, value);
+  return value[DRAFT_STATE].base_;
+}
+function each(obj, iter) {
+  if (getArchtype(obj) === 0 /* Object */) {
+    Reflect.ownKeys(obj).forEach((key) => {
+      iter(key, obj[key], obj);
+    });
+  } else {
+    obj.forEach((entry, index) => iter(index, entry, obj));
+  }
+}
+function getArchtype(thing) {
+  const state = thing[DRAFT_STATE];
+  return state ? state.type_ : Array.isArray(thing) ? 1 /* Array */ : isMap(thing) ? 2 /* Map */ : isSet(thing) ? 3 /* Set */ : 0 /* Object */;
+}
+function has(thing, prop) {
+  return getArchtype(thing) === 2 /* Map */ ? thing.has(prop) : Object.prototype.hasOwnProperty.call(thing, prop);
+}
+function get(thing, prop) {
+  return getArchtype(thing) === 2 /* Map */ ? thing.get(prop) : thing[prop];
+}
+function set(thing, propOrOldValue, value) {
+  const t = getArchtype(thing);
+  if (t === 2 /* Map */)
+    thing.set(propOrOldValue, value);
+  else if (t === 3 /* Set */) {
+    thing.add(value);
+  } else
+    thing[propOrOldValue] = value;
+}
+function is(x, y) {
+  if (x === y) {
+    return x !== 0 || 1 / x === 1 / y;
+  } else {
+    return x !== x && y !== y;
+  }
+}
+function isMap(target) {
+  return target instanceof Map;
+}
+function isSet(target) {
+  return target instanceof Set;
+}
+function latest(state) {
+  return state.copy_ || state.base_;
+}
+function shallowCopy(base, strict) {
+  if (isMap(base)) {
+    return new Map(base);
+  }
+  if (isSet(base)) {
+    return new Set(base);
+  }
+  if (Array.isArray(base))
+    return Array.prototype.slice.call(base);
+  const isPlain = isPlainObject(base);
+  if (strict === true || strict === "class_only" && !isPlain) {
+    const descriptors = Object.getOwnPropertyDescriptors(base);
+    delete descriptors[DRAFT_STATE];
+    let keys = Reflect.ownKeys(descriptors);
+    for (let i = 0; i < keys.length; i++) {
+      const key = keys[i];
+      const desc = descriptors[key];
+      if (desc.writable === false) {
+        desc.writable = true;
+        desc.configurable = true;
+      }
+      if (desc.get || desc.set)
+        descriptors[key] = {
+          configurable: true,
+          writable: true,
+          // could live with !!desc.set as well here...
+          enumerable: desc.enumerable,
+          value: base[key]
+        };
+    }
+    return Object.create(getPrototypeOf(base), descriptors);
+  } else {
+    const proto = getPrototypeOf(base);
+    if (proto !== null && isPlain) {
+      return { ...base };
+    }
+    const obj = Object.create(proto);
+    return Object.assign(obj, base);
+  }
+}
+function freeze(obj, deep = false) {
+  if (isFrozen(obj) || isDraft(obj) || !isDraftable(obj))
+    return obj;
+  if (getArchtype(obj) > 1) {
+    obj.set = obj.add = obj.clear = obj.delete = dontMutateFrozenCollections;
+  }
+  Object.freeze(obj);
+  if (deep)
+    Object.entries(obj).forEach(([key, value]) => freeze(value, true));
+  return obj;
+}
+function dontMutateFrozenCollections() {
+  die(2);
+}
+function isFrozen(obj) {
+  return Object.isFrozen(obj);
+}
+
+// src/utils/plugins.ts
+var plugins = {};
+function getPlugin(pluginKey) {
+  const plugin = plugins[pluginKey];
+  if (!plugin) {
+    die(0, pluginKey);
+  }
+  return plugin;
+}
+function loadPlugin(pluginKey, implementation) {
+  if (!plugins[pluginKey])
+    plugins[pluginKey] = implementation;
+}
+
+// src/core/scope.ts
+var currentScope;
+function getCurrentScope() {
+  return currentScope;
+}
+function createScope(parent_, immer_) {
+  return {
+    drafts_: [],
+    parent_,
+    immer_,
+    // Whenever the modified draft contains a draft from another scope, we
+    // need to prevent auto-freezing so the unowned draft can be finalized.
+    canAutoFreeze_: true,
+    unfinalizedDrafts_: 0
+  };
+}
+function usePatchesInScope(scope, patchListener) {
+  if (patchListener) {
+    getPlugin("Patches");
+    scope.patches_ = [];
+    scope.inversePatches_ = [];
+    scope.patchListener_ = patchListener;
+  }
+}
+function revokeScope(scope) {
+  leaveScope(scope);
+  scope.drafts_.forEach(revokeDraft);
+  scope.drafts_ = null;
+}
+function leaveScope(scope) {
+  if (scope === currentScope) {
+    currentScope = scope.parent_;
+  }
+}
+function enterScope(immer2) {
+  return currentScope = createScope(currentScope, immer2);
+}
+function revokeDraft(draft) {
+  const state = draft[DRAFT_STATE];
+  if (state.type_ === 0 /* Object */ || state.type_ === 1 /* Array */)
+    state.revoke_();
+  else
+    state.revoked_ = true;
+}
+
+// src/core/finalize.ts
+function processResult(result, scope) {
+  scope.unfinalizedDrafts_ = scope.drafts_.length;
+  const baseDraft = scope.drafts_[0];
+  const isReplaced = result !== void 0 && result !== baseDraft;
+  if (isReplaced) {
+    if (baseDraft[DRAFT_STATE].modified_) {
+      revokeScope(scope);
+      die(4);
+    }
+    if (isDraftable(result)) {
+      result = finalize(scope, result);
+      if (!scope.parent_)
+        maybeFreeze(scope, result);
+    }
+    if (scope.patches_) {
+      getPlugin("Patches").generateReplacementPatches_(
+        baseDraft[DRAFT_STATE].base_,
+        result,
+        scope.patches_,
+        scope.inversePatches_
+      );
+    }
+  } else {
+    result = finalize(scope, baseDraft, []);
+  }
+  revokeScope(scope);
+  if (scope.patches_) {
+    scope.patchListener_(scope.patches_, scope.inversePatches_);
+  }
+  return result !== NOTHING ? result : void 0;
+}
+function finalize(rootScope, value, path) {
+  if (isFrozen(value))
+    return value;
+  const state = value[DRAFT_STATE];
+  if (!state) {
+    each(
+      value,
+      (key, childValue) => finalizeProperty(rootScope, state, value, key, childValue, path)
+    );
+    return value;
+  }
+  if (state.scope_ !== rootScope)
+    return value;
+  if (!state.modified_) {
+    maybeFreeze(rootScope, state.base_, true);
+    return state.base_;
+  }
+  if (!state.finalized_) {
+    state.finalized_ = true;
+    state.scope_.unfinalizedDrafts_--;
+    const result = state.copy_;
+    let resultEach = result;
+    let isSet2 = false;
+    if (state.type_ === 3 /* Set */) {
+      resultEach = new Set(result);
+      result.clear();
+      isSet2 = true;
+    }
+    each(
+      resultEach,
+      (key, childValue) => finalizeProperty(rootScope, state, result, key, childValue, path, isSet2)
+    );
+    maybeFreeze(rootScope, result, false);
+    if (path && rootScope.patches_) {
+      getPlugin("Patches").generatePatches_(
+        state,
+        path,
+        rootScope.patches_,
+        rootScope.inversePatches_
+      );
+    }
+  }
+  return state.copy_;
+}
+function finalizeProperty(rootScope, parentState, targetObject, prop, childValue, rootPath, targetIsSet) {
+  if ( true && childValue === targetObject)
+    die(5);
+  if (isDraft(childValue)) {
+    const path = rootPath && parentState && parentState.type_ !== 3 /* Set */ && // Set objects are atomic since they have no keys.
+    !has(parentState.assigned_, prop) ? rootPath.concat(prop) : void 0;
+    const res = finalize(rootScope, childValue, path);
+    set(targetObject, prop, res);
+    if (isDraft(res)) {
+      rootScope.canAutoFreeze_ = false;
+    } else
+      return;
+  } else if (targetIsSet) {
+    targetObject.add(childValue);
+  }
+  if (isDraftable(childValue) && !isFrozen(childValue)) {
+    if (!rootScope.immer_.autoFreeze_ && rootScope.unfinalizedDrafts_ < 1) {
+      return;
+    }
+    finalize(rootScope, childValue);
+    if ((!parentState || !parentState.scope_.parent_) && typeof prop !== "symbol" && Object.prototype.propertyIsEnumerable.call(targetObject, prop))
+      maybeFreeze(rootScope, childValue);
+  }
+}
+function maybeFreeze(scope, value, deep = false) {
+  if (!scope.parent_ && scope.immer_.autoFreeze_ && scope.canAutoFreeze_) {
+    freeze(value, deep);
+  }
+}
+
+// src/core/proxy.ts
+function createProxyProxy(base, parent) {
+  const isArray = Array.isArray(base);
+  const state = {
+    type_: isArray ? 1 /* Array */ : 0 /* Object */,
+    // Track which produce call this is associated with.
+    scope_: parent ? parent.scope_ : getCurrentScope(),
+    // True for both shallow and deep changes.
+    modified_: false,
+    // Used during finalization.
+    finalized_: false,
+    // Track which properties have been assigned (true) or deleted (false).
+    assigned_: {},
+    // The parent draft state.
+    parent_: parent,
+    // The base state.
+    base_: base,
+    // The base proxy.
+    draft_: null,
+    // set below
+    // The base copy with any updated values.
+    copy_: null,
+    // Called by the `produce` function.
+    revoke_: null,
+    isManual_: false
+  };
+  let target = state;
+  let traps = objectTraps;
+  if (isArray) {
+    target = [state];
+    traps = arrayTraps;
+  }
+  const { revoke, proxy } = Proxy.revocable(target, traps);
+  state.draft_ = proxy;
+  state.revoke_ = revoke;
+  return proxy;
+}
+var objectTraps = {
+  get(state, prop) {
+    if (prop === DRAFT_STATE)
+      return state;
+    const source = latest(state);
+    if (!has(source, prop)) {
+      return readPropFromProto(state, source, prop);
+    }
+    const value = source[prop];
+    if (state.finalized_ || !isDraftable(value)) {
+      return value;
+    }
+    if (value === peek(state.base_, prop)) {
+      prepareCopy(state);
+      return state.copy_[prop] = createProxy(value, state);
+    }
+    return value;
+  },
+  has(state, prop) {
+    return prop in latest(state);
+  },
+  ownKeys(state) {
+    return Reflect.ownKeys(latest(state));
+  },
+  set(state, prop, value) {
+    const desc = getDescriptorFromProto(latest(state), prop);
+    if (desc?.set) {
+      desc.set.call(state.draft_, value);
+      return true;
+    }
+    if (!state.modified_) {
+      const current2 = peek(latest(state), prop);
+      const currentState = current2?.[DRAFT_STATE];
+      if (currentState && currentState.base_ === value) {
+        state.copy_[prop] = value;
+        state.assigned_[prop] = false;
+        return true;
+      }
+      if (is(value, current2) && (value !== void 0 || has(state.base_, prop)))
+        return true;
+      prepareCopy(state);
+      markChanged(state);
+    }
+    if (state.copy_[prop] === value && // special case: handle new props with value 'undefined'
+    (value !== void 0 || prop in state.copy_) || // special case: NaN
+    Number.isNaN(value) && Number.isNaN(state.copy_[prop]))
+      return true;
+    state.copy_[prop] = value;
+    state.assigned_[prop] = true;
+    return true;
+  },
+  deleteProperty(state, prop) {
+    if (peek(state.base_, prop) !== void 0 || prop in state.base_) {
+      state.assigned_[prop] = false;
+      prepareCopy(state);
+      markChanged(state);
+    } else {
+      delete state.assigned_[prop];
+    }
+    if (state.copy_) {
+      delete state.copy_[prop];
+    }
+    return true;
+  },
+  // Note: We never coerce `desc.value` into an Immer draft, because we can't make
+  // the same guarantee in ES5 mode.
+  getOwnPropertyDescriptor(state, prop) {
+    const owner = latest(state);
+    const desc = Reflect.getOwnPropertyDescriptor(owner, prop);
+    if (!desc)
+      return desc;
+    return {
+      writable: true,
+      configurable: state.type_ !== 1 /* Array */ || prop !== "length",
+      enumerable: desc.enumerable,
+      value: owner[prop]
+    };
+  },
+  defineProperty() {
+    die(11);
+  },
+  getPrototypeOf(state) {
+    return getPrototypeOf(state.base_);
+  },
+  setPrototypeOf() {
+    die(12);
+  }
+};
+var arrayTraps = {};
+each(objectTraps, (key, fn) => {
+  arrayTraps[key] = function() {
+    arguments[0] = arguments[0][0];
+    return fn.apply(this, arguments);
+  };
+});
+arrayTraps.deleteProperty = function(state, prop) {
+  if ( true && isNaN(parseInt(prop)))
+    die(13);
+  return arrayTraps.set.call(this, state, prop, void 0);
+};
+arrayTraps.set = function(state, prop, value) {
+  if ( true && prop !== "length" && isNaN(parseInt(prop)))
+    die(14);
+  return objectTraps.set.call(this, state[0], prop, value, state[0]);
+};
+function peek(draft, prop) {
+  const state = draft[DRAFT_STATE];
+  const source = state ? latest(state) : draft;
+  return source[prop];
+}
+function readPropFromProto(state, source, prop) {
+  const desc = getDescriptorFromProto(source, prop);
+  return desc ? `value` in desc ? desc.value : (
+    // This is a very special case, if the prop is a getter defined by the
+    // prototype, we should invoke it with the draft as context!
+    desc.get?.call(state.draft_)
+  ) : void 0;
+}
+function getDescriptorFromProto(source, prop) {
+  if (!(prop in source))
+    return void 0;
+  let proto = getPrototypeOf(source);
+  while (proto) {
+    const desc = Object.getOwnPropertyDescriptor(proto, prop);
+    if (desc)
+      return desc;
+    proto = getPrototypeOf(proto);
+  }
+  return void 0;
+}
+function markChanged(state) {
+  if (!state.modified_) {
+    state.modified_ = true;
+    if (state.parent_) {
+      markChanged(state.parent_);
+    }
+  }
+}
+function prepareCopy(state) {
+  if (!state.copy_) {
+    state.copy_ = shallowCopy(
+      state.base_,
+      state.scope_.immer_.useStrictShallowCopy_
+    );
+  }
+}
+
+// src/core/immerClass.ts
+var Immer2 = class {
+  constructor(config) {
+    this.autoFreeze_ = true;
+    this.useStrictShallowCopy_ = false;
+    /**
+     * The `produce` function takes a value and a "recipe function" (whose
+     * return value often depends on the base state). The recipe function is
+     * free to mutate its first argument however it wants. All mutations are
+     * only ever applied to a __copy__ of the base state.
+     *
+     * Pass only a function to create a "curried producer" which relieves you
+     * from passing the recipe function every time.
+     *
+     * Only plain objects and arrays are made mutable. All other objects are
+     * considered uncopyable.
+     *
+     * Note: This function is __bound__ to its `Immer` instance.
+     *
+     * @param {any} base - the initial state
+     * @param {Function} recipe - function that receives a proxy of the base state as first argument and which can be freely modified
+     * @param {Function} patchListener - optional function that will be called with all the patches produced here
+     * @returns {any} a new state, or the initial state if nothing was modified
+     */
+    this.produce = (base, recipe, patchListener) => {
+      if (typeof base === "function" && typeof recipe !== "function") {
+        const defaultBase = recipe;
+        recipe = base;
+        const self = this;
+        return function curriedProduce(base2 = defaultBase, ...args) {
+          return self.produce(base2, (draft) => recipe.call(this, draft, ...args));
+        };
+      }
+      if (typeof recipe !== "function")
+        die(6);
+      if (patchListener !== void 0 && typeof patchListener !== "function")
+        die(7);
+      let result;
+      if (isDraftable(base)) {
+        const scope = enterScope(this);
+        const proxy = createProxy(base, void 0);
+        let hasError = true;
+        try {
+          result = recipe(proxy);
+          hasError = false;
+        } finally {
+          if (hasError)
+            revokeScope(scope);
+          else
+            leaveScope(scope);
+        }
+        usePatchesInScope(scope, patchListener);
+        return processResult(result, scope);
+      } else if (!base || typeof base !== "object") {
+        result = recipe(base);
+        if (result === void 0)
+          result = base;
+        if (result === NOTHING)
+          result = void 0;
+        if (this.autoFreeze_)
+          freeze(result, true);
+        if (patchListener) {
+          const p = [];
+          const ip = [];
+          getPlugin("Patches").generateReplacementPatches_(base, result, p, ip);
+          patchListener(p, ip);
+        }
+        return result;
+      } else
+        die(1, base);
+    };
+    this.produceWithPatches = (base, recipe) => {
+      if (typeof base === "function") {
+        return (state, ...args) => this.produceWithPatches(state, (draft) => base(draft, ...args));
+      }
+      let patches, inversePatches;
+      const result = this.produce(base, recipe, (p, ip) => {
+        patches = p;
+        inversePatches = ip;
+      });
+      return [result, patches, inversePatches];
+    };
+    if (typeof config?.autoFreeze === "boolean")
+      this.setAutoFreeze(config.autoFreeze);
+    if (typeof config?.useStrictShallowCopy === "boolean")
+      this.setUseStrictShallowCopy(config.useStrictShallowCopy);
+  }
+  createDraft(base) {
+    if (!isDraftable(base))
+      die(8);
+    if (isDraft(base))
+      base = current(base);
+    const scope = enterScope(this);
+    const proxy = createProxy(base, void 0);
+    proxy[DRAFT_STATE].isManual_ = true;
+    leaveScope(scope);
+    return proxy;
+  }
+  finishDraft(draft, patchListener) {
+    const state = draft && draft[DRAFT_STATE];
+    if (!state || !state.isManual_)
+      die(9);
+    const { scope_: scope } = state;
+    usePatchesInScope(scope, patchListener);
+    return processResult(void 0, scope);
+  }
+  /**
+   * Pass true to automatically freeze all copies created by Immer.
+   *
+   * By default, auto-freezing is enabled.
+   */
+  setAutoFreeze(value) {
+    this.autoFreeze_ = value;
+  }
+  /**
+   * Pass true to enable strict shallow copy.
+   *
+   * By default, immer does not copy the object descriptors such as getter, setter and non-enumrable properties.
+   */
+  setUseStrictShallowCopy(value) {
+    this.useStrictShallowCopy_ = value;
+  }
+  applyPatches(base, patches) {
+    let i;
+    for (i = patches.length - 1; i >= 0; i--) {
+      const patch = patches[i];
+      if (patch.path.length === 0 && patch.op === "replace") {
+        base = patch.value;
+        break;
+      }
+    }
+    if (i > -1) {
+      patches = patches.slice(i + 1);
+    }
+    const applyPatchesImpl = getPlugin("Patches").applyPatches_;
+    if (isDraft(base)) {
+      return applyPatchesImpl(base, patches);
+    }
+    return this.produce(
+      base,
+      (draft) => applyPatchesImpl(draft, patches)
+    );
+  }
+};
+function createProxy(value, parent) {
+  const draft = isMap(value) ? getPlugin("MapSet").proxyMap_(value, parent) : isSet(value) ? getPlugin("MapSet").proxySet_(value, parent) : createProxyProxy(value, parent);
+  const scope = parent ? parent.scope_ : getCurrentScope();
+  scope.drafts_.push(draft);
+  return draft;
+}
+
+// src/core/current.ts
+function current(value) {
+  if (!isDraft(value))
+    die(10, value);
+  return currentImpl(value);
+}
+function currentImpl(value) {
+  if (!isDraftable(value) || isFrozen(value))
+    return value;
+  const state = value[DRAFT_STATE];
+  let copy;
+  if (state) {
+    if (!state.modified_)
+      return state.base_;
+    state.finalized_ = true;
+    copy = shallowCopy(value, state.scope_.immer_.useStrictShallowCopy_);
+  } else {
+    copy = shallowCopy(value, true);
+  }
+  each(copy, (key, childValue) => {
+    set(copy, key, currentImpl(childValue));
+  });
+  if (state) {
+    state.finalized_ = false;
+  }
+  return copy;
+}
+
+// src/plugins/patches.ts
+function enablePatches() {
+  const errorOffset = 16;
+  if (true) {
+    errors.push(
+      'Sets cannot have "replace" patches.',
+      function(op) {
+        return "Unsupported patch operation: " + op;
+      },
+      function(path) {
+        return "Cannot apply patch, path doesn't resolve: " + path;
+      },
+      "Patching reserved attributes like __proto__, prototype and constructor is not allowed"
+    );
+  }
+  const REPLACE = "replace";
+  const ADD = "add";
+  const REMOVE = "remove";
+  function generatePatches_(state, basePath, patches, inversePatches) {
+    switch (state.type_) {
+      case 0 /* Object */:
+      case 2 /* Map */:
+        return generatePatchesFromAssigned(
+          state,
+          basePath,
+          patches,
+          inversePatches
+        );
+      case 1 /* Array */:
+        return generateArrayPatches(state, basePath, patches, inversePatches);
+      case 3 /* Set */:
+        return generateSetPatches(
+          state,
+          basePath,
+          patches,
+          inversePatches
+        );
+    }
+  }
+  function generateArrayPatches(state, basePath, patches, inversePatches) {
+    let { base_, assigned_ } = state;
+    let copy_ = state.copy_;
+    if (copy_.length < base_.length) {
+      ;
+      [base_, copy_] = [copy_, base_];
+      [patches, inversePatches] = [inversePatches, patches];
+    }
+    for (let i = 0; i < base_.length; i++) {
+      if (assigned_[i] && copy_[i] !== base_[i]) {
+        const path = basePath.concat([i]);
+        patches.push({
+          op: REPLACE,
+          path,
+          // Need to maybe clone it, as it can in fact be the original value
+          // due to the base/copy inversion at the start of this function
+          value: clonePatchValueIfNeeded(copy_[i])
+        });
+        inversePatches.push({
+          op: REPLACE,
+          path,
+          value: clonePatchValueIfNeeded(base_[i])
+        });
+      }
+    }
+    for (let i = base_.length; i < copy_.length; i++) {
+      const path = basePath.concat([i]);
+      patches.push({
+        op: ADD,
+        path,
+        // Need to maybe clone it, as it can in fact be the original value
+        // due to the base/copy inversion at the start of this function
+        value: clonePatchValueIfNeeded(copy_[i])
+      });
+    }
+    for (let i = copy_.length - 1; base_.length <= i; --i) {
+      const path = basePath.concat([i]);
+      inversePatches.push({
+        op: REMOVE,
+        path
+      });
+    }
+  }
+  function generatePatchesFromAssigned(state, basePath, patches, inversePatches) {
+    const { base_, copy_ } = state;
+    each(state.assigned_, (key, assignedValue) => {
+      const origValue = get(base_, key);
+      const value = get(copy_, key);
+      const op = !assignedValue ? REMOVE : has(base_, key) ? REPLACE : ADD;
+      if (origValue === value && op === REPLACE)
+        return;
+      const path = basePath.concat(key);
+      patches.push(op === REMOVE ? { op, path } : { op, path, value });
+      inversePatches.push(
+        op === ADD ? { op: REMOVE, path } : op === REMOVE ? { op: ADD, path, value: clonePatchValueIfNeeded(origValue) } : { op: REPLACE, path, value: clonePatchValueIfNeeded(origValue) }
+      );
+    });
+  }
+  function generateSetPatches(state, basePath, patches, inversePatches) {
+    let { base_, copy_ } = state;
+    let i = 0;
+    base_.forEach((value) => {
+      if (!copy_.has(value)) {
+        const path = basePath.concat([i]);
+        patches.push({
+          op: REMOVE,
+          path,
+          value
+        });
+        inversePatches.unshift({
+          op: ADD,
+          path,
+          value
+        });
+      }
+      i++;
+    });
+    i = 0;
+    copy_.forEach((value) => {
+      if (!base_.has(value)) {
+        const path = basePath.concat([i]);
+        patches.push({
+          op: ADD,
+          path,
+          value
+        });
+        inversePatches.unshift({
+          op: REMOVE,
+          path,
+          value
+        });
+      }
+      i++;
+    });
+  }
+  function generateReplacementPatches_(baseValue, replacement, patches, inversePatches) {
+    patches.push({
+      op: REPLACE,
+      path: [],
+      value: replacement === NOTHING ? void 0 : replacement
+    });
+    inversePatches.push({
+      op: REPLACE,
+      path: [],
+      value: baseValue
+    });
+  }
+  function applyPatches_(draft, patches) {
+    patches.forEach((patch) => {
+      const { path, op } = patch;
+      let base = draft;
+      for (let i = 0; i < path.length - 1; i++) {
+        const parentType = getArchtype(base);
+        let p = path[i];
+        if (typeof p !== "string" && typeof p !== "number") {
+          p = "" + p;
+        }
+        if ((parentType === 0 /* Object */ || parentType === 1 /* Array */) && (p === "__proto__" || p === "constructor"))
+          die(errorOffset + 3);
+        if (typeof base === "function" && p === "prototype")
+          die(errorOffset + 3);
+        base = get(base, p);
+        if (typeof base !== "object")
+          die(errorOffset + 2, path.join("/"));
+      }
+      const type = getArchtype(base);
+      const value = deepClonePatchValue(patch.value);
+      const key = path[path.length - 1];
+      switch (op) {
+        case REPLACE:
+          switch (type) {
+            case 2 /* Map */:
+              return base.set(key, value);
+            case 3 /* Set */:
+              die(errorOffset);
+            default:
+              return base[key] = value;
+          }
+        case ADD:
+          switch (type) {
+            case 1 /* Array */:
+              return key === "-" ? base.push(value) : base.splice(key, 0, value);
+            case 2 /* Map */:
+              return base.set(key, value);
+            case 3 /* Set */:
+              return base.add(value);
+            default:
+              return base[key] = value;
+          }
+        case REMOVE:
+          switch (type) {
+            case 1 /* Array */:
+              return base.splice(key, 1);
+            case 2 /* Map */:
+              return base.delete(key);
+            case 3 /* Set */:
+              return base.delete(patch.value);
+            default:
+              return delete base[key];
+          }
+        default:
+          die(errorOffset + 1, op);
+      }
+    });
+    return draft;
+  }
+  function deepClonePatchValue(obj) {
+    if (!isDraftable(obj))
+      return obj;
+    if (Array.isArray(obj))
+      return obj.map(deepClonePatchValue);
+    if (isMap(obj))
+      return new Map(
+        Array.from(obj.entries()).map(([k, v]) => [k, deepClonePatchValue(v)])
+      );
+    if (isSet(obj))
+      return new Set(Array.from(obj).map(deepClonePatchValue));
+    const cloned = Object.create(getPrototypeOf(obj));
+    for (const key in obj)
+      cloned[key] = deepClonePatchValue(obj[key]);
+    if (has(obj, DRAFTABLE))
+      cloned[DRAFTABLE] = obj[DRAFTABLE];
+    return cloned;
+  }
+  function clonePatchValueIfNeeded(obj) {
+    if (isDraft(obj)) {
+      return deepClonePatchValue(obj);
+    } else
+      return obj;
+  }
+  loadPlugin("Patches", {
+    applyPatches_,
+    generatePatches_,
+    generateReplacementPatches_
+  });
+}
+
+// src/plugins/mapset.ts
+function enableMapSet() {
+  class DraftMap extends Map {
+    constructor(target, parent) {
+      super();
+      this[DRAFT_STATE] = {
+        type_: 2 /* Map */,
+        parent_: parent,
+        scope_: parent ? parent.scope_ : getCurrentScope(),
+        modified_: false,
+        finalized_: false,
+        copy_: void 0,
+        assigned_: void 0,
+        base_: target,
+        draft_: this,
+        isManual_: false,
+        revoked_: false
+      };
+    }
+    get size() {
+      return latest(this[DRAFT_STATE]).size;
+    }
+    has(key) {
+      return latest(this[DRAFT_STATE]).has(key);
+    }
+    set(key, value) {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      if (!latest(state).has(key) || latest(state).get(key) !== value) {
+        prepareMapCopy(state);
+        markChanged(state);
+        state.assigned_.set(key, true);
+        state.copy_.set(key, value);
+        state.assigned_.set(key, true);
+      }
+      return this;
+    }
+    delete(key) {
+      if (!this.has(key)) {
+        return false;
+      }
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      prepareMapCopy(state);
+      markChanged(state);
+      if (state.base_.has(key)) {
+        state.assigned_.set(key, false);
+      } else {
+        state.assigned_.delete(key);
+      }
+      state.copy_.delete(key);
+      return true;
+    }
+    clear() {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      if (latest(state).size) {
+        prepareMapCopy(state);
+        markChanged(state);
+        state.assigned_ = /* @__PURE__ */ new Map();
+        each(state.base_, (key) => {
+          state.assigned_.set(key, false);
+        });
+        state.copy_.clear();
+      }
+    }
+    forEach(cb, thisArg) {
+      const state = this[DRAFT_STATE];
+      latest(state).forEach((_value, key, _map) => {
+        cb.call(thisArg, this.get(key), key, this);
+      });
+    }
+    get(key) {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      const value = latest(state).get(key);
+      if (state.finalized_ || !isDraftable(value)) {
+        return value;
+      }
+      if (value !== state.base_.get(key)) {
+        return value;
+      }
+      const draft = createProxy(value, state);
+      prepareMapCopy(state);
+      state.copy_.set(key, draft);
+      return draft;
+    }
+    keys() {
+      return latest(this[DRAFT_STATE]).keys();
+    }
+    values() {
+      const iterator = this.keys();
+      return {
+        [Symbol.iterator]: () => this.values(),
+        next: () => {
+          const r = iterator.next();
+          if (r.done)
+            return r;
+          const value = this.get(r.value);
+          return {
+            done: false,
+            value
+          };
+        }
+      };
+    }
+    entries() {
+      const iterator = this.keys();
+      return {
+        [Symbol.iterator]: () => this.entries(),
+        next: () => {
+          const r = iterator.next();
+          if (r.done)
+            return r;
+          const value = this.get(r.value);
+          return {
+            done: false,
+            value: [r.value, value]
+          };
+        }
+      };
+    }
+    [(DRAFT_STATE, Symbol.iterator)]() {
+      return this.entries();
+    }
+  }
+  function proxyMap_(target, parent) {
+    return new DraftMap(target, parent);
+  }
+  function prepareMapCopy(state) {
+    if (!state.copy_) {
+      state.assigned_ = /* @__PURE__ */ new Map();
+      state.copy_ = new Map(state.base_);
+    }
+  }
+  class DraftSet extends Set {
+    constructor(target, parent) {
+      super();
+      this[DRAFT_STATE] = {
+        type_: 3 /* Set */,
+        parent_: parent,
+        scope_: parent ? parent.scope_ : getCurrentScope(),
+        modified_: false,
+        finalized_: false,
+        copy_: void 0,
+        base_: target,
+        draft_: this,
+        drafts_: /* @__PURE__ */ new Map(),
+        revoked_: false,
+        isManual_: false
+      };
+    }
+    get size() {
+      return latest(this[DRAFT_STATE]).size;
+    }
+    has(value) {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      if (!state.copy_) {
+        return state.base_.has(value);
+      }
+      if (state.copy_.has(value))
+        return true;
+      if (state.drafts_.has(value) && state.copy_.has(state.drafts_.get(value)))
+        return true;
+      return false;
+    }
+    add(value) {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      if (!this.has(value)) {
+        prepareSetCopy(state);
+        markChanged(state);
+        state.copy_.add(value);
+      }
+      return this;
+    }
+    delete(value) {
+      if (!this.has(value)) {
+        return false;
+      }
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      prepareSetCopy(state);
+      markChanged(state);
+      return state.copy_.delete(value) || (state.drafts_.has(value) ? state.copy_.delete(state.drafts_.get(value)) : (
+        /* istanbul ignore next */
+        false
+      ));
+    }
+    clear() {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      if (latest(state).size) {
+        prepareSetCopy(state);
+        markChanged(state);
+        state.copy_.clear();
+      }
+    }
+    values() {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      prepareSetCopy(state);
+      return state.copy_.values();
+    }
+    entries() {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      prepareSetCopy(state);
+      return state.copy_.entries();
+    }
+    keys() {
+      return this.values();
+    }
+    [(DRAFT_STATE, Symbol.iterator)]() {
+      return this.values();
+    }
+    forEach(cb, thisArg) {
+      const iterator = this.values();
+      let result = iterator.next();
+      while (!result.done) {
+        cb.call(thisArg, result.value, result.value, this);
+        result = iterator.next();
+      }
+    }
+  }
+  function proxySet_(target, parent) {
+    return new DraftSet(target, parent);
+  }
+  function prepareSetCopy(state) {
+    if (!state.copy_) {
+      state.copy_ = /* @__PURE__ */ new Set();
+      state.base_.forEach((value) => {
+        if (isDraftable(value)) {
+          const draft = createProxy(value, state);
+          state.drafts_.set(value, draft);
+          state.copy_.add(draft);
+        } else {
+          state.copy_.add(value);
+        }
+      });
+    }
+  }
+  function assertUnrevoked(state) {
+    if (state.revoked_)
+      die(3, JSON.stringify(latest(state)));
+  }
+  loadPlugin("MapSet", { proxyMap_, proxySet_ });
+}
+
+// src/immer.ts
+var immer = new Immer2();
+var produce = immer.produce;
+var produceWithPatches = immer.produceWithPatches.bind(
+  immer
+);
+var setAutoFreeze = immer.setAutoFreeze.bind(immer);
+var setUseStrictShallowCopy = immer.setUseStrictShallowCopy.bind(immer);
+var applyPatches = immer.applyPatches.bind(immer);
+var createDraft = immer.createDraft.bind(immer);
+var finishDraft = immer.finishDraft.bind(immer);
+function castDraft(value) {
+  return value;
+}
+function castImmutable(value) {
+  return value;
+}
+
+//# sourceMappingURL=immer.mjs.map
+
+/***/ }),
+
+/***/ "../bpl-tools/utils/common.js":
+/*!************************************!*\
+  !*** ../bpl-tools/utils/common.js ***!
+  \************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   escapeHTML: () => (/* binding */ escapeHTML),
+/* harmony export */   isExist: () => (/* binding */ isExist),
+/* harmony export */   sanitizeHTML: () => (/* binding */ sanitizeHTML),
+/* harmony export */   sanitizeURL: () => (/* binding */ sanitizeURL)
+/* harmony export */ });
+const isExist = value => {
+  if (value === undefined || value === null || value === '') {
+    return false;
+  }
+  if (Array.isArray(value) && value.length === 0) {
+    return false;
+  }
+  if (typeof value === 'object' && Object.keys(value).length === 0) {
+    return false;
+  }
+  if (typeof value === 'string' && value.trim() === '') {
+    return false;
+  }
+  if (typeof value === 'number' && value === 0) {
+    return false;
+  }
+  return true;
+};
+const escapeHTML = (input = '') => {
+  if (!input) {
+    return '';
+  }
+
+  // Regular expression to match all HTML tags and their attributes
+  return input?.replace(/<([a-z][a-z0-9]*)\b([^>]*)>/gi, (match, tagName, attrs) => {
+    // List of allowed tags and their attributes
+    const allowedTags = ['b', 'strong', 'i', 'em', 'span', 'a', 'br'];
+    const allowedAttrs = ['style', 'href', 'target', 'rel', 'class'];
+
+    // If the tag is allowed, keep it, but sanitize its attributes
+    if (allowedTags.includes(tagName.toLowerCase())) {
+      // Process the tag's attributes
+      const sanitizedAttrs = attrs.replace(/([a-z0-9-]+)=["'][^"']*["']/gi, (attrMatch, attrName) => {
+        // Only keep allowed attributes
+        if (allowedAttrs.includes(attrName.toLowerCase())) {
+          return attrMatch; // Keep allowed attributes as they are
+        }
+        return ''; // Remove any other attributes
+      });
+      return `<${tagName}${sanitizedAttrs}>`;
+    }
+    return match?.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  });
+};
+const sanitizeURL = inputUrl => {
+  try {
+    const url = new URL(inputUrl);
+
+    // 1. Check for safe protocols
+    if (!['http:', 'https:'].includes(url.protocol)) {
+      return null;
+    } else {
+      // 2. Strip query and fragment for safety
+      // url.search = '';
+      // url.hash = '';
+
+      return url.toString();
+    }
+  } catch (err) {
+    if (typeof inputUrl === 'string' && inputUrl.startsWith('/') && !inputUrl.startsWith('//')) {
+      return inputUrl;
+    } else {
+      return null;
+    }
+  }
+};
+const sanitizeHTML = input => {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(input, 'text/html');
+  const allowedTags = ['b', 'strong', 'i', 'em', 'span', 'a', 'br'];
+  const allowedAttrs = ['style', 'href', 'target', 'rel', 'class'];
+  doc.body.querySelectorAll('*').forEach(node => {
+    // Remove disallowed tags
+    if (!allowedTags.includes(node.tagName.toLowerCase())) {
+      node.remove();
+      return;
+    }
+
+    // Loop through attributes and sanitize
+    [...node.attributes].forEach(attr => {
+      if (!allowedAttrs.includes(attr.name)) {
+        node.removeAttribute(attr.name);
+      }
+
+      // if (attr.name === "href" && attr.value.trim().toLowerCase().startsWith("javascript:")) {
+      // 	node.removeAttribute("href");
+      // }
+
+      if (attr.name === 'href') {
+        const sanitizeHref = sanitizeURL(attr.value);
+        if (sanitizeHref) {
+          node.setAttribute('href', sanitizeHref);
+        } else {
+          node.removeAttribute('href');
+        }
+      }
+    });
+  });
+  return doc.body.innerHTML;
+};
+
+/***/ }),
+
+/***/ "../bpl-tools/utils/data.js":
+/*!**********************************!*\
+  !*** ../bpl-tools/utils/data.js ***!
+  \**********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   deskBreakpoint: () => (/* binding */ deskBreakpoint),
+/* harmony export */   mobileBreakpoint: () => (/* binding */ mobileBreakpoint),
+/* harmony export */   tabBreakpoint: () => (/* binding */ tabBreakpoint)
+/* harmony export */ });
+const deskBreakpoint = '@media only screen and (min-width: 1025px)';
+const tabBreakpoint = '@media only screen and (max-width: 1024px)';
+const mobileBreakpoint = '@media only screen and (max-width: 640px)';
+
+/***/ }),
+
+/***/ "../bpl-tools/utils/functions.js":
+/*!***************************************!*\
+  !*** ../bpl-tools/utils/functions.js ***!
+  \***************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   debounce: () => (/* binding */ debounce),
+/* harmony export */   getBoxValue: () => (/* binding */ getBoxValue),
+/* harmony export */   getImageSizes: () => (/* binding */ getImageSizes),
+/* harmony export */   tabController: () => (/* binding */ tabController),
+/* harmony export */   updateAttributes: () => (/* binding */ updateAttributes),
+/* harmony export */   updateData: () => (/* binding */ updateData)
+/* harmony export */ });
+/* harmony import */ var immer__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! immer */ "../bpl-tools/node_modules/immer/dist/immer.mjs");
+
+const getBoxValue = object => Object.values(object).join(' ');
+const getImageSizes = (image, imageSizes) => {
+  if (!image) return [];
+  let options = [];
+  const sizes = image.media_details.sizes;
+  for (const key in sizes) {
+    const imageSize = imageSizes.find(s => s.slug === key);
+    if (imageSize) {
+      options.push({
+        label: imageSize.name,
+        value: sizes[key].source_url
+      });
+    }
+  }
+  return options;
+};
+const tabController = () => {
+  setTimeout(() => {
+    const panelBodies = document.querySelectorAll('.bPlPanelBody:not(.itemPanelBody) > h2 > button');
+    panelBodies.forEach(item => {
+      item.addEventListener('click', clickEveryItem);
+    });
+    function clickEveryItem() {
+      this.removeEventListener('click', clickEveryItem);
+      panelBodies.forEach(item => {
+        if (item.getAttribute('aria-expanded') === 'true' && !item.isEqualNode(this)) {
+          item.click();
+        }
+      });
+      setTimeout(() => {
+        this.addEventListener('click', clickEveryItem);
+      }, 500);
+    }
+  }, 500);
+};
+const updateData = (attr, value, ...props) => {
+  if (props.length === 0) {
+    return value;
+  }
+  const [currentProp, ...remainingProps] = props;
+  if (remainingProps.length === 0) {
+    return (0,immer__WEBPACK_IMPORTED_MODULE_0__.produce)(attr, draft => {
+      if (Array.isArray(draft[currentProp]) && (draft === null || draft === undefined)) {
+        draft = {};
+      }
+      draft[currentProp] = value;
+    });
+  }
+  return (0,immer__WEBPACK_IMPORTED_MODULE_0__.produce)(attr, draft => {
+    if (draft === null || draft === undefined) {
+      draft = {};
+    }
+    if (!Object.prototype.hasOwnProperty.call(draft, currentProp)) {
+      draft[currentProp] = {};
+    }
+    draft[currentProp] = updateData(draft[currentProp], value, ...remainingProps);
+  });
+};
+const updateAttributes = (attributes, setAttributes) => {
+  return (object, val, ...props) => {
+    setAttributes({
+      [object]: updateData(attributes[object], val, ...props)
+    });
+  };
+};
+const debounce = (fn, delay) => {
+  let timeoutId;
+  return (...args) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => {
+      fn(...args);
+    }, delay);
+  };
+};
+
+/***/ }),
+
+/***/ "../bpl-tools/utils/getCSS.js":
+/*!************************************!*\
+  !*** ../bpl-tools/utils/getCSS.js ***!
+  \************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getAdvBGCSS: () => (/* binding */ getAdvBGCSS),
+/* harmony export */   getBackgroundCSS: () => (/* binding */ getBackgroundCSS),
+/* harmony export */   getBorderBoxCSS: () => (/* binding */ getBorderBoxCSS),
+/* harmony export */   getBorderCSS: () => (/* binding */ getBorderCSS),
+/* harmony export */   getBoxCSS: () => (/* binding */ getBoxCSS),
+/* harmony export */   getColorsCSS: () => (/* binding */ getColorsCSS),
+/* harmony export */   getGradientCSS: () => (/* binding */ getGradientCSS),
+/* harmony export */   getIconCSS: () => (/* binding */ getIconCSS),
+/* harmony export */   getMaskCSS: () => (/* binding */ getMaskCSS),
+/* harmony export */   getMultiShadowCSS: () => (/* binding */ getMultiShadowCSS),
+/* harmony export */   getOverlayCSS: () => (/* binding */ getOverlayCSS),
+/* harmony export */   getSeparatorCSS: () => (/* binding */ getSeparatorCSS),
+/* harmony export */   getShadowCSS: () => (/* binding */ getShadowCSS),
+/* harmony export */   getSpaceCSS: () => (/* binding */ getSpaceCSS),
+/* harmony export */   getTransformCSS: () => (/* binding */ getTransformCSS),
+/* harmony export */   getTypoCSS: () => (/* binding */ getTypoCSS),
+/* harmony export */   isValidCSS: () => (/* binding */ isValidCSS)
+/* harmony export */ });
+/* harmony import */ var _Components_Mask_assets_shapes_blob_svg__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/blob.svg */ "../bpl-tools/Components/Mask/assets/shapes/blob.svg");
+/* harmony import */ var _Components_Mask_assets_shapes_circle_svg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/circle.svg */ "../bpl-tools/Components/Mask/assets/shapes/circle.svg");
+/* harmony import */ var _Components_Mask_assets_shapes_flower_svg__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/flower.svg */ "../bpl-tools/Components/Mask/assets/shapes/flower.svg");
+/* harmony import */ var _Components_Mask_assets_shapes_hexagon_svg__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/hexagon.svg */ "../bpl-tools/Components/Mask/assets/shapes/hexagon.svg");
+/* harmony import */ var _Components_Mask_assets_shapes_sketch_svg__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/sketch.svg */ "../bpl-tools/Components/Mask/assets/shapes/sketch.svg");
+/* harmony import */ var _Components_Mask_assets_shapes_triangle_svg__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/triangle.svg */ "../bpl-tools/Components/Mask/assets/shapes/triangle.svg");
+/* harmony import */ var _data__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./data */ "../bpl-tools/utils/data.js");
+/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./common */ "../bpl-tools/utils/common.js");
+
+
+
+
+
+
+
+
+const isValidCSS = (p, v, i) => (0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(v) ? `${p}: ${v};` : '';
+const getBackgroundCSS = (bg, isSolid = true, isGradient = true, isImage = true) => {
+  const {
+    type = 'solid',
+    color = '',
+    gradient = '',
+    image = {},
+    position = '',
+    attachment = '',
+    repeat = '',
+    size = '',
+    overlayColor = ''
+  } = bg || {};
+  const styles = 'gradient' === type && isGradient ? isValidCSS('background', gradient) : 'image' === type && isImage ? `background: url(${image?.url});
+				${isValidCSS('background-color', overlayColor)}
+				${isValidCSS('background-position', position)}
+				${isValidCSS('background-size', size)}
+				${isValidCSS('background-repeat', repeat)}
+				${isValidCSS('background-attachment', attachment)}
+				${isValidCSS('background-repeat', repeat)}
+				background-blend-mode: overlay;` : isSolid && isValidCSS('background', color);
+  return styles;
+}; // PHP version in Stepped Content
+
+const getBorderCSS = border => {
+  const {
+    width = '0px',
+    style = 'solid',
+    color = '',
+    side = 'all',
+    radius = '0px'
+  } = border || {};
+  const borderSideCheck = s => {
+    const bSide = side?.toLowerCase();
+    return bSide?.includes('all') || bSide?.includes(s);
+  };
+  const noWidth = width === '0px' || !width;
+  const borderCSS = `${width} ${style} ${color}`;
+  const styles = `
+		${noWidth ? '' : ['top', 'right', 'bottom', 'left'].map(side => borderSideCheck(side) ? `border-${side}: ${borderCSS};` : '').join('')}
+		${!radius ? '' : `border-radius: ${radius};`}
+	`;
+  return styles;
+};
+const getBorderBoxCSS = border => {
+  if (!border) return '';
+  const generateBorderCSS = borderObj => {
+    const {
+      color = '#000000',
+      style = 'solid',
+      width = '0px'
+    } = borderObj;
+    return `${width} ${style} ${color}`;
+  };
+  if ('object' === typeof border && !Array.isArray(border)) {
+    if (border.hasOwnProperty('top') || border.hasOwnProperty('right') || border.hasOwnProperty('bottom') || border.hasOwnProperty('left')) {
+      const sides = ['top', 'right', 'bottom', 'left'];
+      return sides.map(side => border[side] ? `border-${side}: ${generateBorderCSS(border[side])};` : '').join(' ').trim();
+    } else {
+      return isValidCSS('border', generateBorderCSS(border));
+    }
+  }
+  return '';
+};
+const getColorsCSS = colors => {
+  const {
+    color = '#333',
+    bgType = 'solid',
+    bg = '',
+    gradient = 'linear-gradient(135deg, #4527a4, #8344c5)'
+  } = colors || {};
+  const styles = `
+		${color ? `color: ${color};` : ''}
+		${gradient || bg ? isValidCSS('background', 'gradient' === bgType ? gradient : bg) : ''}
+	`;
+  return styles;
+};
+const getIconCSS = (icon, isSize = true, isColor = true) => {
+  const {
+    fontSize = 16,
+    colorType = 'solid',
+    color = 'inherit',
+    gradient = 'linear-gradient(135deg, #4527a4, #8344c5)'
+  } = icon || {};
+  const colorCSS = 'gradient' === colorType ? `color: transparent; background-image: ${gradient}; -webkit-background-clip: text; background-clip: text;` : isValidCSS('color', color);
+  const styles = `
+		${!fontSize || !isSize ? '' : isValidCSS('font-size', fontSize ? `${fontSize}px` : '')}
+		${isColor ? colorCSS : ''}
+	`;
+  return styles;
+};
+const getMultiShadowCSS = (value, type = 'box') => {
+  let styles = '';
+  value?.map((item, index) => {
+    const {
+      hOffset = '0px',
+      vOffset = '0px',
+      blur = '0px',
+      spreed = '0px',
+      color = '#7090b0',
+      isInset = false
+    } = item || {};
+    const inset = isInset ? 'inset' : '';
+    const offsetBlur = `${hOffset} ${vOffset} ${blur}`;
+    const isComa = index + 1 >= value.length ? '' : ', ';
+    styles += 'text' === type ? `${offsetBlur} ${color}${isComa}` : `${offsetBlur} ${spreed} ${color} ${inset}${isComa}`;
+  });
+  return styles || 'none';
+};
+const getSeparatorCSS = separator => {
+  const {
+    width = '50%',
+    height = '2px',
+    style = 'solid',
+    color = '#bbb'
+  } = separator || {};
+  const styles = `
+		width: ${width};
+		${'0px' === height && '0em' === height && '0rem' === height ? '' : `border-top: ${height} ${style} ${color};`}
+	`;
+  return styles;
+};
+const getShadowCSS = (shadow, type = 'box') => {
+  const {
+    hOffset = '0px',
+    vOffset = '0px',
+    blur = '0px',
+    spreed = '0px',
+    color = '#7090b0',
+    isInset = false
+  } = shadow || {};
+  const inset = isInset ? 'inset' : '';
+  const offsetBlur = `${hOffset} ${vOffset} ${blur}`;
+  const styles = 'text' === type ? `${offsetBlur} ${color}` : `${offsetBlur} ${spreed} ${color} ${inset}`;
+  return styles || 'none';
+};
+const getSpaceCSS = space => {
+  const {
+    side = 2,
+    vertical = '0px',
+    horizontal = '0px',
+    top = '0px',
+    right = '0px',
+    bottom = '0px',
+    left = '0px'
+  } = space || {};
+  const styles = 2 === side ? `${vertical} ${horizontal}` : `${top} ${right} ${bottom} ${left}`;
+  return styles;
+};
+const getTypoCSS = (selector, typo, isFamily = true) => {
+  const {
+    fontFamily = 'Default',
+    fontCategory = 'sans-serif',
+    fontVariant = 400,
+    fontWeight = 400,
+    isUploadFont = true,
+    fontSize = {
+      desktop: 15,
+      tablet: 15,
+      mobile: 15
+    },
+    fontSizeUnit = 'px',
+    fontStyle = 'normal',
+    textTransform = 'none',
+    textDecoration = 'auto',
+    lineHeight = '135%',
+    letterSpace = '0px'
+  } = typo || {};
+  const isEmptyFamily = !isFamily || !fontFamily || 'Default' === fontFamily;
+  const desktopFontSize = fontSize?.desktop || fontSize;
+  const tabletFontSize = fontSize?.tablet || desktopFontSize;
+  const mobileFontSize = fontSize?.mobile || tabletFontSize;
+  const checkUnit = (size = 15) => {
+    const value = String(size);
+    const units = ['px', 'em', 'rem', '%', 'vh', 'vw'];
+    if (units.some(unit => value.endsWith(unit))) {
+      return value;
+    }
+    return `${value}px`;
+  };
+  const styles = `
+		${isEmptyFamily ? '' : `font-family: '${fontFamily}', ${fontCategory};`}
+		${isValidCSS('font-weight', fontWeight)}
+		${isValidCSS('font-size', checkUnit(desktopFontSize))}
+		${isValidCSS('font-style', fontStyle)}
+		${isValidCSS('text-transform', textTransform)}
+		${isValidCSS('text-decoration', textDecoration)}
+		${isValidCSS('line-height', lineHeight)}
+		${isValidCSS('letter-spacing', letterSpace)}
+	`;
+
+  // Google font link
+  const linkQuery = !fontVariant || 400 === fontVariant ? '' : '400i' === fontVariant ? ':ital@1' : fontVariant?.includes('00i') ? `: ital, wght@1, ${fontVariant?.replace('00i', '00')} ` : `: wght@${fontVariant} `;
+  const link = isEmptyFamily ? '' : `https://fonts.googleapis.com/css2?family=${fontFamily?.split(' ').join('+')}${linkQuery.replace(/ /g, '')}&display=swap`;
+  return {
+    googleFontLink: !isUploadFont || isEmptyFamily ? '' : `@import url(${link});`,
+    styles: `${selector}{
+			${styles}
+		}
+		${_data__WEBPACK_IMPORTED_MODULE_6__.tabBreakpoint} {
+			${selector}{
+				${isValidCSS('font-size', checkUnit(tabletFontSize))}
+			}
+		}
+		${_data__WEBPACK_IMPORTED_MODULE_6__.mobileBreakpoint} {
+			${selector}{
+				${isValidCSS('font-size', checkUnit(mobileFontSize))}
+			}
+		}`.replace(/\s+/g, ' ').trim()
+  };
+};
+const getBoxCSS = val => {
+  if (!val) return '';
+  if (typeof val === 'string') return val;
+  if (typeof val === 'object' && !Array.isArray(val)) {
+    const order = ['top', 'right', 'bottom', 'left'];
+    const values = order.map(side => val[side] || '');
+    const allEmpty = values.every(value => !value);
+    return allEmpty ? '' : order.map(side => val[side] || '0').join(' ');
+  }
+  return '';
+};
+
+// Murad Wahid
+const getGradientCSS = gradient => {
+  const {
+    type,
+    radialType,
+    colors,
+    centerPositions,
+    angel
+  } = gradient || {};
+  if (gradient) {
+    const gradientColors = colors?.map(({
+      color,
+      position
+    }) => `${color} ${position}%`);
+    const liner = `linear-gradient(${angel}deg, ${gradientColors})`;
+    const radial = `radial-gradient(${radialType} at ${centerPositions?.x}% ${centerPositions?.y}%,${gradientColors})`;
+    return isValidCSS('background', type === 'linear' ? liner : radial);
+  }
+  return '';
+};
+const getImagePosition = img => {
+  const {
+    position = 'center center',
+    xPosition = 0,
+    yPosition = 0,
+    attachment = '',
+    repeat = 'no-repeat',
+    size = 'cover',
+    customSize = '0px'
+  } = img || {};
+  const cd = v => 'initial' !== v || (0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(v);
+  return `
+		${cd(position) ? `background-position: ${'custom' === position ? `${xPosition} ${yPosition}` : position};` : ''}
+		${attachment && cd(attachment) ? `background-attachment: ${attachment};` : ''}
+		${cd(repeat) ? `background-repeat: ${repeat};` : ''}
+		${cd(size) ? `background-size: ${'custom' === size ? `${customSize} auto` : size};` : ''}
+	`;
+};
+const getImageCSS = (img = {}) => {
+  if (img) {
+    return {
+      desktop: (0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(img.url) ? `background-image: url(${img.url}); ${getImagePosition(img?.desktop)}` : '',
+      tablet: (0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(img.url) ? getImagePosition(img?.tablet) : '',
+      mobile: (0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(img.url) ? getImagePosition(img?.mobile) : ''
+    };
+  }
+  return '';
+};
+const getVideoCSS = (video, selector) => {
+  const {
+    url,
+    loop
+  } = video || {};
+  const parentEl = document.querySelector(selector);
+  const el = parentEl?.querySelector('.bPlVideo');
+  const videoEl = document.createElement('video');
+  videoEl.muted = true;
+  videoEl.autoplay = true;
+  videoEl.classList.add('bPlVideo');
+  if (!el) {
+    if (parentEl && url) {
+      videoEl.innerHTML = `<source src=${url}></source>`;
+      parentEl.appendChild(videoEl);
+    }
+  }
+  videoEl.loop = loop;
+  videoEl.play();
+  return `${selector} .bPlVideo{
+		left: 0;
+		min-height: 100%;
+		min-width: 100%;
+		position: absolute;
+		width: -webkit-fill-available;
+		top: 0;
+		z-index: 0;
+	}`;
+};
+const getAdvBGCSS = (background, selector, isHover = false) => {
+  const {
+    type = 'color',
+    color,
+    gradient,
+    img,
+    video
+  } = background || {};
+  const bgCSS = type === 'color' ? isValidCSS('background', color) : type === 'gradient' ? getGradientCSS(gradient) : type === 'image' ? getImageCSS(img).desktop : '';
+  const tablet = type === 'image' ? getImageCSS(img).tablet : '';
+  const mobile = type === 'image' ? getImageCSS(img).mobile : '';
+  const sl = isHover ? `${selector}:hover` : selector;
+  return `
+		${type === 'video' ? getVideoCSS(video, selector) : ''}
+
+		${bgCSS ? `${sl}{
+			${bgCSS}
+		}` : ''}
+
+		${tablet ? `${_data__WEBPACK_IMPORTED_MODULE_6__.tabBreakpoint} {
+			${sl}{
+				${tablet}
+			}
+		}` : ''}
+
+		${mobile ? `${_data__WEBPACK_IMPORTED_MODULE_6__.mobileBreakpoint} {
+			${sl}{
+				${mobile}
+			}
+		}` : ''}
+	`.replace(/\s+/g, ' ').trim();
+};
+const getOverlayCSS = (overlay, selector, isHover = false) => {
+  const {
+    isEnabled,
+    colors,
+    opacity = 1,
+    blend,
+    filter = '',
+    blur = 0,
+    brightness = 100,
+    contrast = 100,
+    saturation = 100,
+    hue = 0
+  } = overlay || {};
+  const filterCSSValue = `${100 !== brightness ? `brightness(${brightness}%)` : ''} ${100 !== contrast ? `contrast(${contrast}%)` : ''} ${100 !== saturation ? `saturate(${saturation}%)` : ''} ${0 !== blur ? `blur(${blur}px)` : ''} ${0 !== hue ? `hue-rotate(${hue}deg)` : ''}`;
+  const filterCSS = `${filter}: ${filter ? filterCSSValue : ''}; -webkit-${filter}: ${filter ? filterCSSValue : ''};`;
+  const sl = isHover ? `${selector}:hover::after` : `${selector}::after`;
+  return isEnabled ? `
+		${selector}::after{
+			content: '';
+			position: absolute;
+			inset: 0;
+		}
+		${getAdvBGCSS(colors, sl, false)}
+		${sl}{
+			${isValidCSS('opacity', opacity)}
+			${isValidCSS('mix-blend-mode', blend)}
+			${filterCSS}
+		}
+	`.replace(/\s+/g, ' ').trim() : '';
+};
+const getTransformCSS = (transform, selector, isHover = false) => {
+  const generateTransformCSS = (value, device = 'desktop') => {
+    if (!(0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(value)) return '';
+    const {
+      skew,
+      scale,
+      rotate,
+      offset,
+      flipX,
+      flipY
+    } = value;
+    const {
+      threeDRotate
+    } = rotate || {};
+    const {
+      isProportion
+    } = scale || {};
+    const transforms = [];
+    //skew
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(skew)) {
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(skew?.[device]?.x)) transforms.push(`skewX(${skew[device].x}deg)`);
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(skew?.[device]?.y)) transforms.push(`skewY(${skew[device].y}deg)`);
+    }
+    //scale
+    if (isProportion) {
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(scale?.[device]?.scale)) transforms.push(`scale(${scale[device].scale})`);
+    } else {
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(scale?.[device]?.x)) transforms.push(`scaleX(${scale[device].x})`);
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(scale?.[device]?.y)) transforms.push(`scaleY(${scale[device].y})`);
+    }
+
+    //rotate
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(rotate)) {
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(rotate?.[device]?.z)) transforms.push(`rotateZ(${rotate[device].z}deg)`);
+      if (threeDRotate) {
+        if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(rotate?.[device]?.x)) transforms.push(`rotateX(${rotate[device].x}deg)`);
+        if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(rotate?.[device]?.y)) transforms.push(`rotateY(${rotate[device].y}deg)`);
+      }
+    }
+
+    //offset
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(offset)) {
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(offset?.[device]?.x)) transforms.push(`translateX(${offset[device].x})`);
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(offset?.[device]?.y)) transforms.push(`translateY(${offset[device].y})`);
+    }
+
+    //flip
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(flipX)) transforms.push(flipX ? 'scaleX(-1)' : '');
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_7__.isExist)(flipY)) transforms.push(flipY ? 'scaleY(-1)' : '');
+    if (transforms.length === 0) return '';
+    return isValidCSS('transform', transforms.join(' '));
+  };
+  const sl = isHover ? `${selector}:hover` : selector;
+  // ${isExist(hover?.transition)?`transition:transform ${hover.transition}ms ease-in-out`:'' }
+
+  return `
+		${sl} {
+			${generateTransformCSS(transform, 'desktop')}
+		}
+		${_data__WEBPACK_IMPORTED_MODULE_6__.tabBreakpoint}{
+			${sl} {
+				${generateTransformCSS(transform, 'tablet')}
+			}
+		}
+		${_data__WEBPACK_IMPORTED_MODULE_6__.mobileBreakpoint}{
+			${sl} {
+				${generateTransformCSS(transform, 'mobile')}
+			}
+		}
+	`;
+};
+const getMaskCSS = mask => {
+  const {
+    isMask = false,
+    shape = {
+      type: 'circle'
+    },
+    size = {
+      type: 'contain',
+      scale: '100%'
+    },
+    position = {
+      type: 'center center',
+      x: 50,
+      y: 50
+    },
+    repeat = 'no-repeat'
+  } = mask || {};
+  const svgShape = [{
+    svg: _Components_Mask_assets_shapes_circle_svg__WEBPACK_IMPORTED_MODULE_1__["default"],
+    type: 'circle'
+  }, {
+    svg: _Components_Mask_assets_shapes_flower_svg__WEBPACK_IMPORTED_MODULE_2__["default"],
+    type: 'flower'
+  }, {
+    svg: _Components_Mask_assets_shapes_sketch_svg__WEBPACK_IMPORTED_MODULE_4__["default"],
+    type: 'sketch'
+  }, {
+    svg: _Components_Mask_assets_shapes_triangle_svg__WEBPACK_IMPORTED_MODULE_5__["default"],
+    type: 'triangle'
+  }, {
+    svg: _Components_Mask_assets_shapes_blob_svg__WEBPACK_IMPORTED_MODULE_0__["default"],
+    type: 'blob'
+  }, {
+    svg: _Components_Mask_assets_shapes_hexagon_svg__WEBPACK_IMPORTED_MODULE_3__["default"],
+    type: 'hexagon'
+  }];
+  const getShape = type => svgShape.find(e => e.type === type);
+  return isMask ? `-webkit-mask-image: url(${shape.type === 'custom' ? shape.url : getShape(shape.type).svg});
+		-webkit-mask-size: ${size.type === 'custom' ? size.scale : size.type};
+		${position.type === 'custom' ? `${isValidCSS('-webkit-mask-position-x', position.x)}
+			${isValidCSS('-webkit-mask-position-y', position.y)}` : `${isValidCSS('-webkit-mask-position', position.type)}`}
+		${size.type !== 'cover' ? `-webkit-mask-repeat: ${repeat};` : ''}` : '';
+};
+
+/***/ }),
+
+/***/ "./node_modules/react-dom/client.js":
+/*!******************************************!*\
+  !*** ./node_modules/react-dom/client.js ***!
+  \******************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+
+
+var m = __webpack_require__(/*! react-dom */ "react-dom");
+if (false) {} else {
+  var i = m.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+  exports.createRoot = function(c, o) {
+    i.usingClientEntryPoint = true;
+    try {
+      return m.createRoot(c, o);
+    } finally {
+      i.usingClientEntryPoint = false;
+    }
+  };
+  exports.hydrateRoot = function(c, h, o) {
+    i.usingClientEntryPoint = true;
+    try {
+      return m.hydrateRoot(c, h, o);
+    } finally {
+      i.usingClientEntryPoint = false;
+    }
+  };
+}
+
+
+/***/ }),
+
+/***/ "./src/call-to-actions/Components/Common/Style.js":
+/*!********************************************************!*\
+  !*** ./src/call-to-actions/Components/Common/Style.js ***!
+  \********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _bpl_tools_Advanced_generateCSS__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../bpl-tools/Advanced/generateCSS */ "../bpl-tools/Advanced/generateCSS.js");
+/* harmony import */ var _bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/getCSS */ "../bpl-tools/utils/getCSS.js");
+
+
+
+const Style = ({
+  attributes,
+  id
+}) => {
+  const {
+    advanced,
+    style
+  } = attributes;
+  const isBackend = false;
+  const cssString = (0,_bpl_tools_Advanced_generateCSS__WEBPACK_IMPORTED_MODULE_1__.generateCSS)(id, advanced, isBackend);
+
+  //Dynamic  Class Name 
+  const mainSl = `#${id}`;
+  const bBlocksCallToActions = `${mainSl} .bBlocksCallToActions`;
+  const ctaMainContainer = `${bBlocksCallToActions} .cta-main-container`;
+  const ctaSubContainer = `${ctaMainContainer} .cta-sub-container`;
+  const ctaContainerRow = `${ctaSubContainer} .cta-container-row`;
+  const ctaCol = `${ctaContainerRow} .cta-col`;
+  const ctaSection = `${ctaCol} .cta-section`;
+  const ctaRowSection = `${ctaSection} .cta-row-section`;
+  const ctaHeroSection = `${ctaRowSection} .cta-hero-section`;
+  const ctaTitle = `${ctaHeroSection} .cta-title`;
+  const ctaHighlightText = `${ctaTitle} .cta-highlight-text`;
+  const ctaSubTitle = `${ctaHeroSection} .cta-sub-title`;
+  const ctaButton = `${ctaHeroSection} .cta-button`;
+  const ctaButtonText = `${ctaButton} .cta-button-text`;
+  const ctaButtonIcon = `${ctaButton} .cta-button-icon`;
+
+  // two theme 
+  const ctaHighlightTextTwo = `${ctaTitle} .cta-highlight-text-two`;
+  const ctaSectiontwo = `${ctaCol} .cta-section-two`;
+  const ctaButtonTextTwo = `${ctaButton} .cta-button-text-two`;
+  const ctaButtonTwoBg = `${ctaHeroSection} .cta-button-two`;
+
+  // three theme
+  const ctaSectionThree = `${ctaCol} .cta-section-three`;
+  const ctaButtonThree = `${ctaHeroSection} .cta-button-three`;
+
+  // Highlight Text Color
+  const gradientObject = style?.ctaStyle?.title?.gradient;
+  const gradientString = gradientObject ? gradientObject.type === 'linear' ? `linear-gradient(to bottom,  ${gradientObject.colors?.map(c => `${c.color} ${c.position}%`).join(', ')})` : `${gradientObject.type}-gradient(${gradientObject.radialType || 'ellipse'} at ${gradientObject.centerPositions?.x}% ${gradientObject.centerPositions?.y}%,${gradientObject.colors?.map(c => `${c.color} ${c.position}%`).join(', ')})` : '';
+  const gradientObjectTwo = style?.ctaStyle?.title?.gradientTwo;
+  const gradientStringTwo = gradientObjectTwo ? gradientObjectTwo.type === 'linear' ? `-webkit-linear-gradient(0deg,  ${gradientObjectTwo.colors?.map(c => `${c.color} ${c.position}%`).join(', ')})` : `${gradientObjectTwo.type}-gradient(${gradientObjectTwo.radialType || 'ellipse'} at ${gradientObjectTwo.centerPositions?.x}% ${gradientObjectTwo.centerPositions?.y}%,${gradientObjectTwo.colors?.map(c => `${c.color} ${c.position}%`).join(', ')})` : '';
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("style", {
+    dangerouslySetInnerHTML: {
+      __html: `
+		
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', style?.ctaStyle?.title?.typo)?.googleFontLink}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', style?.ctaStyle?.des?.typo)?.googleFontLink}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', style?.ctaStyle?.button?.typo)?.googleFontLink}
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(ctaTitle, style?.ctaStyle?.title?.typo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(ctaSubTitle, style?.ctaStyle?.des?.typo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(ctaButtonText, style?.ctaStyle?.button?.typo)?.styles}
+
+
+		${ctaMainContainer}{
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(style?.background)}
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("padding", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.padding?.desktop))}
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("margin", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.margin?.desktop))}
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("border-radius", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.radius))}
+		}
+		${ctaSubContainer}{
+			max-width: ${style?.ctaStyle?.containerWidth?.desktop};
+		}
+		${ctaContainerRow}{
+		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("margin", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.margin?.desktop))}
+		}
+		${ctaSection} {
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(style?.ctaStyle?.background)}
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("padding", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.padding?.desktop))}
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("border-radius", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.radius))}
+			border-top: ${style?.ctaStyle?.borderWidth} solid ${style?.ctaStyle?.borderColor};
+			border-bottom: ${style?.ctaStyle?.borderWidth} solid ${style?.ctaStyle?.borderColor};
+		}
+		${ctaSectionThree}{
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("border-radius", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.radiusThree))}
+		}
+	    ${ctaSectiontwo}{
+		   border-top: ${style?.ctaStyle?.borderWidth} solid ${style?.ctaStyle?.borderColorTwo};
+		   border-left: ${style?.ctaStyle?.borderWidth} solid ${style?.ctaStyle?.borderColorTwo};
+		   border-right: ${style?.ctaStyle?.borderWidth} solid ${style?.ctaStyle?.borderColorTwo};
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("border-radius", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.radius))};
+	    }
+		  
+		${ctaTitle} .textCta{
+		    color: ${style?.ctaStyle?.title?.color} !important;
+		}
+		${ctaHighlightText}{
+		    background: ${gradientString};
+		}
+		${ctaHighlightTextTwo}{
+		    background: ${gradientStringTwo};
+		}
+
+		${ctaSubTitle}{
+		    color: ${style?.ctaStyle?.des?.color} !important;
+		}
+		${ctaButton}{
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("padding", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.button?.padding?.desktop))}
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("border-radius", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.button?.radius))}
+			background: ${style?.ctaStyle?.button?.bg?.includes('gradient') ? style?.ctaStyle?.button?.bg : `${style?.ctaStyle?.button?.bg}`};
+		}
+		${ctaButtonTwoBg}{
+		    background: ${style?.ctaStyle?.button?.bgtwo?.includes('gradient') ? style?.ctaStyle?.button?.bgtwo : `${style?.ctaStyle?.button?.bgtwo}`};
+		}
+		${ctaButtonThree}{
+		    background: ${style?.ctaStyle?.button?.bgThree?.includes('gradient') ? style?.ctaStyle?.button?.bgThree : `${style?.ctaStyle?.button?.bgThree}`};
+		}
+		${ctaButton}:hover{
+		    background-color:${style?.ctaStyle?.button?.bgHoverColor};
+		}
+		${ctaButtonTwoBg}:hover{
+		    background-color:${style?.ctaStyle?.button?.bgHoverColorTwo};
+		}
+		${ctaButtonThree}:hover{
+		    background-color:${style?.ctaStyle?.button?.bgHoverColorThree};
+		}
+		${ctaButtonText}{
+		    color: ${style?.ctaStyle?.button?.color} !important;
+		}
+		${ctaButtonTextTwo}{
+		    color: ${style?.ctaStyle?.button?.colorTwo} !important;
+		}
+		${ctaButtonIcon}{
+		    width:  ${style?.ctaStyle?.button?.width};
+            height: ${style?.ctaStyle?.button?.width};
+		}
+
+        @media only screen and (min-width: 641px) and (max-width: 1024px) {
+            ${ctaMainContainer}{
+		      ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("padding", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.padding?.tablet))}
+		      ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("margin", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.margin?.tablet))}
+		    }
+			${ctaSubContainer}{
+			  max-width: ${style?.ctaStyle?.containerWidth?.tablet};
+		    }
+			${ctaContainerRow}{
+		      ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("margin", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.margin?.tablet))}
+		    }
+            ${ctaSection} {
+	          ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("padding", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.padding?.tablet))}
+            }
+            ${ctaButton} {
+	          ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("padding", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.button?.padding?.tablet))}
+            }
+		}
+
+		@media only screen and (max-width: 641px) {
+            ${ctaMainContainer}{
+              ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("padding", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.padding?.mobile))}
+              ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("margin", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.margin?.mobile))}
+            }
+			${ctaSubContainer}{
+			  max-width: ${style?.ctaStyle?.containerWidth?.mobile};
+		    }
+			${ctaContainerRow}{
+		      ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("margin", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.margin?.mobile))}
+		    }
+			${ctaSection} {
+	          ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("padding", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.padding?.mobile))}
+            }
+			${ctaButton} {
+	          ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)("padding", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(style?.ctaStyle?.button?.padding?.mobile))}
+            }
+	    }
+		${cssString}
+
+	`
+    }
+  });
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Style);
+
+/***/ }),
+
+/***/ "./src/call-to-actions/Components/Common/theme/CallToActionsOne.js":
+/*!*************************************************************************!*\
+  !*** ./src/call-to-actions/Components/Common/theme/CallToActionsOne.js ***!
+  \*************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+
+
+
+
+const CallToActionsOne = ({
+  attributes,
+  setAttributes
+}) => {
+  const isEditor = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.useSelect)(select => select('core/editor'));
+  const {
+    callToActions,
+    showIcon
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-main-container"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-sub-container"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-container-row "
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-col"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-section "
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-row-section "
+  }, callToActions?.map((cta, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-hero-section ",
+    key: index
+  }, isEditor ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "cta-title"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+    className: "textCta",
+    tagName: "span",
+    value: cta?.title,
+    onChange: v => setAttributes({
+      callToActions: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(callToActions, v, index, "title")
+    }),
+    allowedFormats: ["core/bold", "core/italic", "core/link", "core/text-color"]
+    // placeholder="Enter Your Heading"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "cta-highlight-text"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+    className: "cta-highlight-text",
+    tagName: "span",
+    value: cta?.highlight,
+    onChange: v => setAttributes({
+      callToActions: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(callToActions, v, index, "highlight")
+    }),
+    allowedFormats: ["core/bold", "core/italic", "core/link", "core/text-color"],
+    placeholder: "Enter Your Highlight Text"
+  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+    className: "cta-sub-title",
+    tagName: "p",
+    value: cta.description,
+    onChange: v => setAttributes({
+      callToActions: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(callToActions, v, index, "description")
+    }),
+    allowedFormats: ['core/bold', 'core/italic', 'core/link', 'core/text-color'],
+    placeholder: "Enter Your description"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    href: cta?.buttonLink || '#',
+    className: "cta-button",
+    target: cta.buttonNewTab ? "_blank" : "_self",
+    rel: cta?.buttonNewTab ? "noopener noreferrer" : undefined,
+    onClick: e => e.preventDefault()
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+    className: "cta-button-text",
+    tagName: "span",
+    value: cta?.buttonName,
+    onChange: v => setAttributes({
+      callToActions: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(callToActions, v, index, "buttonName")
+    }),
+    placeholder: "Enter Button Text"
+  }), showIcon && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-button-icon",
+    dangerouslySetInnerHTML: {
+      __html: cta?.icon
+    }
+  }))) :
+  // FrontEnd 
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "cta-title"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "textCta",
+    dangerouslySetInnerHTML: {
+      __html: cta?.title
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "cta-highlight-text",
+    dangerouslySetInnerHTML: {
+      __html: cta?.highlight
+    }
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "cta-sub-title",
+    dangerouslySetInnerHTML: {
+      __html: cta.description
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    href: cta?.buttonLink || '#',
+    className: "cta-button",
+    target: cta?.buttonNewTab ? "_blank" : "_self",
+    rel: cta?.buttonNewTab ? "noopener noreferrer" : undefined
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "cta-button-text"
+  }, cta?.buttonName), showIcon && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-button-icon",
+    dangerouslySetInnerHTML: {
+      __html: cta?.icon
+    }
+  }))))))))))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CallToActionsOne);
+
+/***/ }),
+
+/***/ "./src/call-to-actions/Components/Common/theme/CallToActionsThree.js":
+/*!***************************************************************************!*\
+  !*** ./src/call-to-actions/Components/Common/theme/CallToActionsThree.js ***!
+  \***************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+
+
+
+
+const CallToActionsThree = ({
+  attributes,
+  setAttributes
+}) => {
+  const isEditor = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.useSelect)(select => select('core/editor'));
+  const {
+    callToActions,
+    showIcon
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-main-container"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-sub-container"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-container-row "
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-col"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-section cta-section-three"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-row-section "
+  }, callToActions?.map((cta, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-hero-section",
+    key: index
+  }, isEditor ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "cta-title"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+    className: "textCta",
+    tagName: "span",
+    value: cta?.title,
+    onChange: v => setAttributes({
+      callToActions: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(callToActions, v, index, "title")
+    }),
+    allowedFormats: ["core/bold", "core/italic", "core/link", "core/text-color"]
+    // placeholder="Enter Your Heading"
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+    className: "cta-sub-title",
+    tagName: "p",
+    value: cta.description,
+    onChange: v => setAttributes({
+      callToActions: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(callToActions, v, index, "description")
+    }),
+    allowedFormats: ['core/bold', 'core/italic', 'core/link', 'core/text-color'],
+    placeholder: "Enter Your description"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    href: cta?.buttonLink || '#',
+    className: "cta-button cta-button-three",
+    target: cta.buttonNewTab ? "_blank" : "_self",
+    rel: cta?.buttonNewTab ? "noopener noreferrer" : undefined,
+    onClick: e => e.preventDefault()
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+    className: "cta-button-text cta-button-text-two",
+    tagName: "span",
+    value: cta?.buttonName,
+    onChange: v => setAttributes({
+      callToActions: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(callToActions, v, index, "buttonName")
+    }),
+    placeholder: "Enter Button Text"
+  }), showIcon && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-button-icon cta-button-icon-Three",
+    dangerouslySetInnerHTML: {
+      __html: cta?.icon
+    }
+  }))) :
+  // FrontEnd 
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "cta-title"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "textCta",
+    dangerouslySetInnerHTML: {
+      __html: cta?.title
+    }
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "cta-sub-title",
+    dangerouslySetInnerHTML: {
+      __html: cta.description
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    href: cta?.buttonLink || '#',
+    className: "cta-button",
+    target: cta?.buttonNewTab ? "_blank" : "_self",
+    rel: cta?.buttonNewTab ? "noopener noreferrer" : undefined
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "cta-button-text"
+  }, cta?.buttonName), showIcon && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-button-icon",
+    dangerouslySetInnerHTML: {
+      __html: cta?.icon
+    }
+  }))))))))))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CallToActionsThree);
+
+/***/ }),
+
+/***/ "./src/call-to-actions/Components/Common/theme/CallToActionsTwo.js":
+/*!*************************************************************************!*\
+  !*** ./src/call-to-actions/Components/Common/theme/CallToActionsTwo.js ***!
+  \*************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+
+
+
+
+const CallToActionsTwo = ({
+  attributes,
+  setAttributes
+}) => {
+  const isEditor = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.useSelect)(select => select('core/editor'));
+  const {
+    callToActions
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-main-container"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-sub-container"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-container-row "
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-col"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-section cta-section-two"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-row-section "
+  }, callToActions?.map((cta, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "cta-hero-section ",
+    key: index
+  }, isEditor ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "cta-title"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+    className: "textCta",
+    tagName: "span",
+    value: cta?.title,
+    onChange: v => setAttributes({
+      callToActions: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(callToActions, v, index, "title")
+    }),
+    allowedFormats: ["core/bold", "core/italic", "core/link", "core/text-color"]
+    // placeholder="Enter Your Heading"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("br", null), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "cta-highlight-text cta-highlight-text-two"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+    className: "cta-highlight-text cta-highlight-text-two",
+    tagName: "span",
+    value: cta?.highlight,
+    onChange: v => setAttributes({
+      callToActions: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(callToActions, v, index, "highlight")
+    }),
+    allowedFormats: ["core/bold", "core/italic", "core/link", "core/text-color"]
+    // placeholder="Enter Your Highlight Text"
+  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+    className: "cta-sub-title",
+    tagName: "p",
+    value: cta.description,
+    onChange: v => setAttributes({
+      callToActions: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(callToActions, v, index, "description")
+    }),
+    allowedFormats: ['core/bold', 'core/italic', 'core/link', 'core/text-color'],
+    placeholder: "Enter Your description"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    href: cta?.buttonLink || '#',
+    className: "cta-button cta-button-two",
+    target: cta.buttonNewTab ? "_blank" : "_self",
+    rel: cta?.buttonNewTab ? "noopener noreferrer" : undefined,
+    onClick: e => e.preventDefault()
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+    className: "cta-button-text cta-button-text-two",
+    tagName: "span",
+    value: cta?.buttonName,
+    onChange: v => setAttributes({
+      callToActions: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(callToActions, v, index, "buttonName")
+    }),
+    placeholder: "Enter Button Text"
+  }))) :
+  // FrontEnd 
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "cta-title"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "textCta",
+    dangerouslySetInnerHTML: {
+      __html: cta?.title
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "cta-highlight-text cta-highlight-text-two",
+    dangerouslySetInnerHTML: {
+      __html: cta?.highlight
+    }
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "cta-sub-title",
+    dangerouslySetInnerHTML: {
+      __html: cta.description
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    href: cta?.buttonLink || '#',
+    className: "cta-button  cta-button-two",
+    target: cta?.buttonNewTab ? "_blank" : "_self",
+    rel: cta?.buttonNewTab ? "noopener noreferrer" : undefined
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "cta-button-text cta-button-text-two"
+  }, cta?.buttonName))))))))))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CallToActionsTwo);
+
+/***/ }),
+
+/***/ "./src/call-to-actions/Components/Common/theme/Theme.js":
+/*!**************************************************************!*\
+  !*** ./src/call-to-actions/Components/Common/theme/Theme.js ***!
+  \**************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _CallToActionsOne__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CallToActionsOne */ "./src/call-to-actions/Components/Common/theme/CallToActionsOne.js");
+/* harmony import */ var _CallToActionsThree__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./CallToActionsThree */ "./src/call-to-actions/Components/Common/theme/CallToActionsThree.js");
+/* harmony import */ var _CallToActionsTwo__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./CallToActionsTwo */ "./src/call-to-actions/Components/Common/theme/CallToActionsTwo.js");
+
+
+
+
+const Theme = props => {
+  const {
+    attributes
+  } = props;
+  const {
+    theme
+  } = attributes?.layout || {};
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, theme === "theme-1" ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_CallToActionsOne__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    ...props
+  }) : theme === "theme-2" ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_CallToActionsTwo__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    ...props
+  }) : theme === "theme-3" ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_CallToActionsThree__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    ...props
+  }) : null);
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Theme);
+
+/***/ }),
+
+/***/ "./src/call-to-actions/style.scss":
+/*!****************************************!*\
+  !*** ./src/call-to-actions/style.scss ***!
+  \****************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "@wordpress/block-editor":
+/*!*************************************!*\
+  !*** external ["wp","blockEditor"] ***!
+  \*************************************/
+/***/ ((module) => {
+
+module.exports = window["wp"]["blockEditor"];
+
+/***/ }),
+
+/***/ "@wordpress/data":
+/*!******************************!*\
+  !*** external ["wp","data"] ***!
+  \******************************/
+/***/ ((module) => {
+
+module.exports = window["wp"]["data"];
+
+/***/ }),
+
+/***/ "react":
+/*!************************!*\
+  !*** external "React" ***!
+  \************************/
+/***/ ((module) => {
+
+module.exports = window["React"];
+
+/***/ }),
+
+/***/ "react-dom":
+/*!***************************!*\
+  !*** external "ReactDOM" ***!
+  \***************************/
+/***/ ((module) => {
+
+module.exports = window["ReactDOM"];
+
+/***/ })
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	(() => {
+/******/ 		// getDefaultExport function for compatibility with non-harmony modules
+/******/ 		__webpack_require__.n = (module) => {
+/******/ 			var getter = module && module.__esModule ?
+/******/ 				() => (module['default']) :
+/******/ 				() => (module);
+/******/ 			__webpack_require__.d(getter, { a: getter });
+/******/ 			return getter;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	(() => {
+/******/ 		// define getter functions for harmony exports
+/******/ 		__webpack_require__.d = (exports, definition) => {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	(() => {
+/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = (exports) => {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+var __webpack_exports__ = {};
+// This entry needs to be wrapped in an IIFE because it needs to be isolated against other modules in the chunk.
+(() => {
+/*!*************************************!*\
+  !*** ./src/call-to-actions/view.js ***!
+  \*************************************/
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_dom_client__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-dom/client */ "./node_modules/react-dom/client.js");
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style.scss */ "./src/call-to-actions/style.scss");
+/* harmony import */ var _Components_Common_Style__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Components/Common/Style */ "./src/call-to-actions/Components/Common/Style.js");
+/* harmony import */ var _Components_Common_theme_Theme__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Components/Common/theme/Theme */ "./src/call-to-actions/Components/Common/theme/Theme.js");
+
+
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const blockNameEls = document.querySelectorAll('.wp-block-b-blocks-call-to-actions');
+  blockNameEls.forEach(blockNameEl => {
+    const attributes = JSON.parse(blockNameEl.dataset.attributes);
+    (0,react_dom_client__WEBPACK_IMPORTED_MODULE_1__.createRoot)(blockNameEl).render((0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Common_Style__WEBPACK_IMPORTED_MODULE_3__["default"], {
+      attributes: attributes,
+      id: blockNameEl.id
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+      className: "bBlocksCallToActions"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Common_theme_Theme__WEBPACK_IMPORTED_MODULE_4__["default"], {
+      attributes
+    }))));
+    blockNameEl?.removeAttribute('data-attributes');
+  });
+});
+})();
+
+/******/ })()
+;
+//# sourceMappingURL=view.js.map
