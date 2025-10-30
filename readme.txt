@@ -1,10 +1,10 @@
-=== Section Collection – Prebuilt Sections for Common Layouts ===
+=== Section Collection – Add Ready-made Sections to Design Modern Websites ===
 Contributors: bplugins, abuhayat, sojibislam9878, himur98, shihabshamim, tomorbplugins
 Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2+
 Tested up to: 6.8
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -124,6 +124,11 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+
+= 1.0.6 - 10 October, 2025 =
+* Added a new section
+1. Feature Overview Section.
+
 = 1.0.5 - 12 July, 2025 =
 * Added 2 new sections blocks
 1. [Info Details Section](https://www.loom.com/share/5575bddb0dbe4dada8a02e9fc6aa9d3d?sid=974acf53-6ca3-4ebb-a633-eed1f8dd96c7)
@@ -155,6 +160,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.0.6 - 10 October, 2025 =
+* Added a new section
+1. Feature Overview Section.
 
 = 1.0.5 - 12 July, 2025 =
 * Added 2 new sections blocks
