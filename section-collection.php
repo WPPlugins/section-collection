@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Section Collection
  * Description: A versatile section collection plugin featuring essential UI blocks to craft impactful, engaging, and user-centric web pages.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -14,20 +14,28 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'BPSC_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.6' );
+define( 'BPSC_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.7' );
 define( 'BPSC_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPSC_DIR_PATH', plugin_dir_path( __FILE__ ) );
+
+
+// require_once BPSC_DIR_PATH . '/includes/Utils.php';
+// require_once BPSC_DIR_PATH . '/includes/GetCSS.php';
+// require_once BPSC_DIR_PATH . '/includes/EnqueueAssets.php';
+
+
 
 if( !class_exists( 'BPSCPlugin' ) ){
 	class BPSCPlugin{
 		function __construct(){
 			add_action( 'init', [ $this, 'onInit' ] );
 			add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueAssets' ] );
+			add_action( 'wp_enqueue_scripts', [ $this, 'enqueueScripts' ] );
 			add_filter( 'block_categories_all', [$this, 'registerCategories'] );
 		}
 
 		function onInit(){
-			$blocks =['testimonial_block', 'timeline_block', 'ticker', 'about-us', 'team-section', 'faq', 'call-to-actions', 'info-list-block', 'hero-section', 'pricing-table-section', 'feature-details', 'info-grid', 'feature-overview-section'];
+			$blocks =['testimonial_block', 'timeline_block', 'ticker', 'about-us', 'team-section', 'faq', 'call-to-actions', 'info-list-block', 'hero-section', 'pricing-table-section', 'feature-details', 'info-grid', 'feature-overview-section', 'modern-faq-section'];
 			foreach ( $blocks as $block ) {
 				register_block_type( __DIR__ . "/build/".$block );
 			}
@@ -35,6 +43,10 @@ if( !class_exists( 'BPSCPlugin' ) ){
 		function enqueueAssets(){
 			wp_enqueue_style( 'bndl-style', BPSC_DIR_URL . 'build/index.css', [], BPSC_VERSION );
 			wp_enqueue_script( 'bndl-script', BPSC_DIR_URL . 'build/index.js', ['wp-blocks'], BPSC_VERSION, true );
+		}
+
+		function enqueueScripts(){
+			wp_enqueue_script( 'bndl-advanced-script', BPSC_DIR_URL . 'build/advanced.js', [], BPSC_VERSION, true );
 		}
 
 		function registerCategories( $categories ){
@@ -46,3 +58,4 @@ if( !class_exists( 'BPSCPlugin' ) ){
 	}
 	new BPSCPlugin();
 }
+
