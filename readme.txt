@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2+
 Tested up to: 6.8
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -23,18 +23,22 @@ License URI: http://www.gnu.org/licenses/gpl-3.0.html
 * Easy to customize to fit your needs 
 * Powered by Gutenberg blocks
 
-## Section-Collection is perfect for: ##
-✔ Web designer
-✔ Agencies 
-✔ Coaches / Trainers
-✔ eCommerce Store Owners
-✔ Niche Sites
-✔ Businesses
-✔ Local Businesses
-✔ Startups
-✔ Personal Brands
-✔ Real Estate Agents
-✔ Artists & Photographers
+## Sections ##
+
+* Testimonials Section
+* Timeline Section
+* Ticker Section
+* About Us Section
+* Team Section
+* FAQ Section
+* Call To Actions
+* Info List Section
+* Hero Section
+* Pricing Table Section
+* Feature Details Section
+* Info Grid Section
+* Feature Overview Section
+* FAQ section with search & filter
 
 
 
@@ -124,6 +128,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.8 - 25 November, 2025 =
+* Added a new section
+1. Money Back Guarantee Card Section
+
 = 1.0.7 - 12 November, 2025 =
 * Added a new section
 1. FAQ with search and filter.
@@ -163,6 +171,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.0.8 - 25 November, 2025 =
+* Added a new section
+1. Money Back Guarantee Card Section
 
 = 1.0.7 - 12 November, 2025 =
 * Added a new section
