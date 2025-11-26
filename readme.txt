@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2+
 Tested up to: 6.8
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -128,6 +128,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.9 - 26 November, 2025 =
+* Added a new section
+1. Flip Box Section
+
 = 1.0.8 - 25 November, 2025 =
 * Added a new section
 1. Money Back Guarantee Card Section
@@ -171,6 +175,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.0.9 - 26 November, 2025 =
+* Added a new section
+1. Flip Box Section
 
 = 1.0.8 - 25 November, 2025 =
 * Added a new section
