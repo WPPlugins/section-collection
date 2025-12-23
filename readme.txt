@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2+
 Tested up to: 6.9
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -29,21 +29,27 @@ The plugin works entirely inside the block editor, offering a clean and efficien
 === Included Sections & Layouts ===
 Section Collection includes a variety of commonly used page building blocks and Gutenberg design blocks, such as:
 
-- Hero Section
-- Testimonials Section
-- Timeline Section
-- Ticker Section
-- About Us Section
-- Team Section
-- Pricing Table Section
-- Info List Section
-- Info Grid Section
-- Feature Overview Section
-- Feature Details Section
-- FAQ Section (including search & filter)
-- Call to Action
-- Service and Feature Highlights
-- Money Back Guarantee Section
+- Testimonials Section - [Demo](https://youtu.be/KbUsH4jN_YI)
+- Timeline Section - [Demo](https://youtu.be/DkLIcjrZ1AU)
+- Ticker Section - [Demo](https://youtu.be/2KhlSnkIyJA)
+- About Us Section - [Demo](https://youtu.be/iP2afUyFEfI)
+- Team Section - [Demo](https://youtu.be/Fk1aumN0Bl4)
+- FAQ Section - [Demo](https://youtu.be/a-m6DueOlWQ)
+- Call to Action - [Demo](https://youtu.be/NoxXvsEhxrU)
+- Info List Section - [Demo](https://youtu.be/qY37RenAQUc)
+- Hero Section - [Demo](https://youtu.be/z4PpYi_F81c)
+- Pricing Table Section - [Demo](https://youtu.be/rDjWSgQSyAM)
+- Feature Details Section - [Demo](https://youtu.be/wXLVjsPs4io)
+- Info Grid Section - [Demo](https://youtu.be/sbixT8UChLc)
+- Feature Overview Section - [Demo](https://youtu.be/o0TqGNCl7H4)
+- FAQ Section (including search & filter) - [Demo](https://youtu.be/U7PyQOSjNpY)
+- Money Back Guarantee Card Section - [Demo](https://youtu.be/m-nV_6AeQ1Y)
+- Flip Box Section - [Demo](https://youtu.be/kBUh6Jbx8_8)
+- Service Section - [Demo](https://youtu.be/aLsYPERsRdY)
+- Counter Section - [Demo](https://youtu.be/LCc6kD3o93M)
+- Fancy Image Box Section - [Demo](https://youtu.be/DnLhJhtaJWc)
+- Floating Image Section - [Demo](https://youtu.be/RhF5Q5Y8qAc)
+- Brand Sponsor Section - [Demo](https://youtu.be/mqXrsClQ6fE)
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
@@ -144,6 +150,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.14 - 18 December, 2025 =
+* Added a new section
+1. Brand Sponsor Section
 
 = 1.0.13 - 15 December, 2025 =
 * Added a new section
