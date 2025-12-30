@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2+
 Tested up to: 6.9
-Stable tag: 1.0.14
+Stable tag: 1.0.15
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -50,6 +50,7 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Fancy Image Box Section - [Demo](https://youtu.be/DnLhJhtaJWc)
 - Floating Image Section - [Demo](https://youtu.be/RhF5Q5Y8qAc)
 - Brand Sponsor Section - [Demo](https://youtu.be/mqXrsClQ6fE)
+- Slider Section - [Demo](https://youtu.be/dVYrksRJdFc)
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
@@ -150,6 +151,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.15 - 30 December, 2025 =
+* Added a new section
+1. Slider Section
 
 = 1.0.14 - 18 December, 2025 =
 * Added a new section
