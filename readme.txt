@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2+
 Tested up to: 6.9
-Stable tag: 1.0.15
+Stable tag: 1.0.16
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -29,28 +29,29 @@ The plugin works entirely inside the block editor, offering a clean and efficien
 === Included Sections & Layouts ===
 Section Collection includes a variety of commonly used page building blocks and Gutenberg design blocks, such as:
 
-- Testimonials Section - [Demo](https://youtu.be/KbUsH4jN_YI)
-- Timeline Section - [Demo](https://youtu.be/DkLIcjrZ1AU)
-- Ticker Section - [Demo](https://youtu.be/2KhlSnkIyJA)
-- About Us Section - [Demo](https://youtu.be/iP2afUyFEfI)
-- Team Section - [Demo](https://youtu.be/Fk1aumN0Bl4)
-- FAQ Section - [Demo](https://youtu.be/a-m6DueOlWQ)
-- Call to Action - [Demo](https://youtu.be/NoxXvsEhxrU)
-- Info List Section - [Demo](https://youtu.be/qY37RenAQUc)
-- Hero Section - [Demo](https://youtu.be/z4PpYi_F81c)
-- Pricing Table Section - [Demo](https://youtu.be/rDjWSgQSyAM)
-- Feature Details Section - [Demo](https://youtu.be/wXLVjsPs4io)
-- Info Grid Section - [Demo](https://youtu.be/sbixT8UChLc)
-- Feature Overview Section - [Demo](https://youtu.be/o0TqGNCl7H4)
-- FAQ Section (including search & filter) - [Demo](https://youtu.be/U7PyQOSjNpY)
-- Money Back Guarantee Card Section - [Demo](https://youtu.be/m-nV_6AeQ1Y)
-- Flip Box Section - [Demo](https://youtu.be/kBUh6Jbx8_8)
-- Service Section - [Demo](https://youtu.be/aLsYPERsRdY)
-- Counter Section - [Demo](https://youtu.be/LCc6kD3o93M)
-- Fancy Image Box Section - [Demo](https://youtu.be/DnLhJhtaJWc)
-- Floating Image Section - [Demo](https://youtu.be/RhF5Q5Y8qAc)
-- Brand Sponsor Section - [Demo](https://youtu.be/mqXrsClQ6fE)
-- Slider Section - [Demo](https://youtu.be/dVYrksRJdFc)
+- Testimonials Section - [Live Demo](https://sectionswp.com/demo/testimonials-section-theme-1) | [Demo Video](https://youtu.be/OgXGlxYX5-Y)
+- Timeline Section - [Live Demo](https://sectionswp.com/demo/timeline-section) | [Demo Video](https://youtu.be/oXI07mbTO1M)
+- Ticker Section - [Live Demo](https://sectionswp.com/demo/ticker-section-theme-1) | [Demo Video](https://youtu.be/maPCPIUe-lI)
+- About Us Section - [Live Demo](https://sectionswp.com/demo/about-us-section-theme-1) | [Demo Video](https://youtu.be/Su09mXHJ6X8)
+- Team Section - [Live Demo](https://sectionswp.com/demo/team-section-theme-1) | [Demo Video](https://youtu.be/4hPo6ap-vBk)
+- FAQ Section - [Live Demo](https://sectionswp.com/demo/faq-section-theme-1) | [Demo Video](https://youtu.be/y3nxTZkjasg)
+- Call to Action - [Live Demo](https://sectionswp.com/demo/call-to-actions-theme-1) | [Demo Video](https://youtu.be/cBRw26jmH-8)
+- Info List Section - [Live Demo](https://sectionswp.com/demo/info-list-section-theme-1) | [Demo Video](https://youtu.be/nlsi8YQVm8I)
+- Hero Section - [Live Demo](https://sectionswp.com/demo/hero-section) | [Demo Video](https://youtu.be/fxFwrkO72qY)
+- Pricing Table Section - [Live Demo](https://sectionswp.com/demo/pricing-table-section-theme-1) | [Demo Video](https://youtu.be/yxkx42zTBdo)
+- Feature Details Section - [Live Demo](https://sectionswp.com/demo/feature-details) | [Demo Video](https://youtu.be/4g6oq5XEm3M)
+- Info Grid Section - [Live Demo](https://sectionswp.com/demo/info-grid-section) | [Demo Video](https://youtu.be/1GpmLr7r8Gk)
+- Feature Overview Section - [Live Demo](https://sectionswp.com/demo/feature-overview-section) | [Demo Video](https://youtu.be/so-PZRQIuYM)
+- FAQ Section (including search & filter) - [Live Demo](https://sectionswp.com/demo/faq-with-search-filter) | [Demo Video](https://youtu.be/9Y7BnONKyfw)
+- Money Back Guarantee Card Section - [Live Demo](https://sectionswp.com/demo/money-back-guarantee-card-theme-1) | [Demo Video](https://youtu.be/CLlcWFWao9c)
+- Flip Box Section - [Live Demo](https://sectionswp.com/demo/flip-box-section) | [Demo Video](https://youtu.be/4yIP_OqpknM)
+- Service Section - [Live Demo](https://sectionswp.com/demo/service-section) | [Demo Video](https://youtu.be/Li8Jf73b0Gg)
+- Counter Section - [Live Demo](https://sectionswp.com/demo/counter-sectoin) | [Demo Video](https://youtu.be/Ygr-TXv_IDo)
+- Fancy Image Box Section - [Live Demo](https://sectionswp.com/demo/fancy-image-box-section) | [Demo Video](https://youtu.be/0JxnbEMp9Bs)
+- Floating Image Section - [Live Demo](https://sectionswp.com/demo/floating-image-section) | [Demo Video](https://youtu.be/3pytiuWxkXU)
+- Brand Sponsor Section - [Live Demo](https://sectionswp.com/demo/brand-sponsor-section) | [Demo Video](https://youtu.be/7GFHUkYCLzc)
+- Slider Section - [Live Demo](https://sectionswp.com/demo/102) | [Demo Video](https://youtu.be/w04VDC_4k44)
+- Mission And Vision - [Live Demo](https://sectionswp.com/demo/mission-and-vision-section) | [Demo Video](https://youtu.be/vn2q1QQdbFs)
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
@@ -152,6 +153,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.0.16 - 01 January, 2026 =
+* Added a new section
+1. Mission And Vision Section
+
 = 1.0.15 - 30 December, 2025 =
 * Added a new section
 1. Slider Section
@@ -194,8 +199,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 1.0.5 - 12 July, 2025 =
 * Added 2 new sections blocks
-1. [Info Details Section](https://www.loom.com/share/5575bddb0dbe4dada8a02e9fc6aa9d3d?sid=974acf53-6ca3-4ebb-a633-eed1f8dd96c7)
-2. [Info Grid Section](https://www.loom.com/share/4260e53347e44574b70b98346b40eb2d?sid=8ba8585b-6225-48b0-aa0e-cd8e99b06ae3)
+1. Info Details Section
+2. Info Grid Section
 
 = 1.0.4 - 06 July, 2025 =
 * Testimonial Theme 1 content bugs fixed
