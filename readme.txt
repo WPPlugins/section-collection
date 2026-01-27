@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2+
 Tested up to: 6.9
-Stable tag: 1.0.16
+Stable tag: 1.0.17
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -52,6 +52,7 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Brand Sponsor Section - [Live Demo](https://sectionswp.com/demo/brand-sponsor-section) | [Demo Video](https://youtu.be/7GFHUkYCLzc)
 - Slider Section - [Live Demo](https://sectionswp.com/demo/102) | [Demo Video](https://youtu.be/w04VDC_4k44)
 - Mission And Vision - [Live Demo](https://sectionswp.com/demo/mission-and-vision-section) | [Demo Video](https://youtu.be/vn2q1QQdbFs)
+- Masonry Image Carousel - [Live Demo](https://sectionswp.com/demo/masonry-image-carousel) | [Demo Video](https://youtu.be/604AaT7N2ME)
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
@@ -152,6 +153,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.17 - 27 January, 2026 =
+* Added a new section
+1. Masonry Image Carousel Section
 
 = 1.0.16 - 01 January, 2026 =
 * Added a new section
