@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "bpsc/masonry-image-carousel",
-  "version": "0.1.0",
+  "version": "1.2.0",
   "title": "Masonry Image Carousel",
   "category": "bPlugins",
   "icon": "images-alt2",
@@ -27,7 +27,7 @@
         }
       ],
       "scrollSpeed": 5,
-      "rowCount": 1,
+      "rowCount": 3,
       "gapSize": 5,
       "gapColor": "#000000"
     }
@@ -46,7 +46,7 @@
     },
     "rowCount": {
       "type": "number",
-      "default": 1
+      "default": 3
     },
     "gapSize": {
       "type": "number",
