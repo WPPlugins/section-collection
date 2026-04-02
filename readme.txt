@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2+
 Tested up to: 6.9
-Stable tag: 1.0.21
+Stable tag: 1.0.22
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -57,10 +57,11 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Image Comparison Section - [Live Demo](https://sectionswp.com/demo/image-comparison-section) | [Demo Video](https://youtu.be/A1eqvyF4xWc)
 - Video Showcase Section - [Live Demo](https://sectionswp.com/demo/video-showcase-section) | [Demo Video](https://youtu.be/UiN_NqJkQro)
 - Chart Section - [Live Demo](https://sectionswp.com/demo/chart-section) | [Demo Video](https://youtu.be/ASw4XbcWxeU)
+- Progress Section - [Live Demo](https://sectionswp.com/demo/progress-section) | [Demo Video](https://youtu.be/-3IzyW7OD5E)
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
-=== How To Use Section Collection – Step-by-Step Guide ===
+=== How to Use Section Collection – Step-by-Step Guide ===
 
 Getting started with Section Collection is quick and easy!
 
@@ -157,6 +158,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.22 - 07 March, 2026 =
+* Added a new section
+1. Progress Section
 
 = 1.0.21 - 07 March, 2026 =
 * Added a new section
