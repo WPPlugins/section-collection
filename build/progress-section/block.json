@@ -56,9 +56,9 @@
             }
           },
           "minHeight": {
-            "desktop": "100vh",
-            "tablet": "100vh",
-            "mobile": "100vh"
+            "desktop": "80vh",
+            "tablet": "80vh",
+            "mobile": "80vh"
           }
         },
         "container": {
