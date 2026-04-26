@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2+
 Tested up to: 6.9
-Stable tag: 1.0.25
+Stable tag: 1.0.26
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -60,7 +60,8 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Progress Section - [Live Demo](https://sectionswp.com/demo/progress-section) | [Demo Video](https://youtu.be/-3IzyW7OD5E)
 - Storytelling Section - [Live Demo](https://sectionswp.com/demo/storytelling-section) | [Demo Video](https://youtu.be/wGuDqZzML38)
 - Recommendation Section - [Live Demo](https://sectionswp.com/demo/recommendation-section) | [Demo Video](https://youtu.be/c1U16NSrjqc)
-- Filter Section - [Live Demo](https://sectionswp.com/demo/filterable-showcase-section) | [Demo Video](https://youtu.be/GF_ZLAszZFU)
+- Filterable Showcase Section - [Live Demo](https://sectionswp.com/demo/filterable-showcase-section) | [Demo Video](https://youtu.be/GF_ZLAszZFU)
+- Carousel Testimonial Section - [Live Demo](https://sectionswp.com/demo/carousel-testimonial-section)| [Demo Video](https://youtu.be/k8nwyeFcWGE)
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
@@ -161,6 +162,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.26 - 23 April, 2026 =
+* Added a new section
+1. Carousel Testimonial Section
 
 = 1.0.25 - 21 April, 2026 =
 * Added a new section
