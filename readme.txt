@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2+
 Tested up to: 6.9
-Stable tag: 1.0.28
+Stable tag: 1.0.29
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -14,6 +14,12 @@ Section Collection helps you create websites quickly with prebuilt design sectio
 == Description ==
 
 Section Collection helps you build pages quickly using a growing library of Gutenberg sections, prebuilt sections, and ready-made sections for the WordPress block editor. Each section is professionally designed, easy to customize, and fully responsive. Whether you're creating landing pages, business sites, portfolios, or service pages, you can insert complete page sections in one click and adjust them to fit your design.
+
+**[Support](https://bplugins.com/support) | [Demo](https://sectionswp.com)**
+
+
+https://youtu.be/X55Pj_bcfqI
+
 
 The plugin works entirely inside the block editor, offering a clean and efficient workflow for users who prefer native Gutenberg blocks over heavy page builders.
 
@@ -64,6 +70,7 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Carousel Testimonial Section - [Live Demo](https://sectionswp.com/demo/carousel-testimonial-section)| [Demo Video](https://youtu.be/k8nwyeFcWGE)
 - Resource Download Section - [Live Demo](https://sectionswp.com/demo/resource-download-section)| [Demo Video](https://youtu.be/aezdPhwkZRE)
 - Snippet Copy Section - [Live Demo](https://sectionswp.com/demo/snippet-copy-section)| [Demo Video](https://youtu.be/nXeijIS3TBs)
+- Floating CTA Section - [Live Demo](https://sectionswp.com/demo/floating-cta-section)| [Demo Video](https://youtu.be/Zhu6JBevGkM)
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
@@ -164,6 +171,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.29 - 13 May, 2026 =
+* Added a new section
+1. Floating CTA Section
 
 = 1.0.28 - 07 May, 2026 =
 * Added a new section
