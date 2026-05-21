@@ -150,6 +150,14 @@
         }
       }
     },
+    "initialPosition": {
+      "type": "string",
+      "default": "bottom-right"
+    },
+    "autoHideOnScroll": {
+      "type": "boolean",
+      "default": true
+    },
     "align": {
       "type": "string",
       "default": "full"

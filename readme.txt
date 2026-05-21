@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2+
 Tested up to: 6.9
-Stable tag: 1.0.30
+Stable tag: 1.0.31
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -18,7 +18,7 @@ Section Collection helps you build pages quickly using a growing library of Gute
 **[Support](https://bplugins.com/support) | [Demo](https://sectionswp.com)**
 
 
-https://youtu.be/X55Pj_bcfqI
+https://youtu.be/6r78PcXgElE
 
 
 The plugin works entirely inside the block editor, offering a clean and efficient workflow for users who prefer native Gutenberg blocks over heavy page builders.
@@ -172,6 +172,11 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.31 - 20 May, 2026 =
+* Added a new section
+1. Fixed multi tab timeline section style issue.
+2. Added initial position setting and hide on scroll option.
 
 = 1.0.30 - 17 May, 2026 =
 * Added a new section
