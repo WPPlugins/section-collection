@@ -9,7 +9,7 @@
   "keywords": [
     "Recommendation Section"
   ],
-  "textdomain": "sectioni-collection",
+  "textdomain": "section-collection",
   "attributes": {
     "data": {
       "type": "array",

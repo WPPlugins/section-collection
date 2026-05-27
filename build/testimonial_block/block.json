@@ -14,7 +14,7 @@
     "section",
     "collection"
   ],
-  "textdomain": "b-blocks",
+  "textdomain": "section-collection",
   "attributes": {
     "testimonials": {
       "type": "array",

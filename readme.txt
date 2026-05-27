@@ -2,9 +2,9 @@
 Contributors: bplugins, abuhayat, sojibislam9878
 Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
-Requires at least: 6.2+
-Tested up to: 6.9
-Stable tag: 1.0.32
+Requires at least: 6.2
+Tested up to: 7.0
+Stable tag: 1.0.33
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -173,6 +173,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.33 - 27 May, 2026 =
+* Improved: Code quality and security hardening across blocks
+* Fixed: Output escaping and direct file access protection
+* Fixed: Standardized text domain to "section-collection"
+* Updated: Tested up to WordPress 7.0
 
 = 1.0.32 - 21 May, 2026 =
 * Added a new section

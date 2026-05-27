@@ -10,7 +10,7 @@
     "Ticker Text",
     "Ticker Plugins"
   ],
-  "textdomain": "b-blocks",
+  "textdomain": "section-collection",
   "attributes": {
     "align": {
       "type": "string",

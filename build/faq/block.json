@@ -1,6 +1,6 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 2,
+  "apiVersion": 3,
   "name": "b-blocks/faq-blocks",
   "version": "1.0.2",
   "title": "FAQ Section",
@@ -15,7 +15,7 @@
     "collapsible",
     "accessibility"
   ],
-  "textdomain": "b-blocks",
+  "textdomain": "section-collection",
   "attributes": {
     "align": {
       "type": "string",

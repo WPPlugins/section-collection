@@ -13,7 +13,7 @@
     "Conversion Blocks",
     "Marketing Blocks"
   ],
-  "textdomain": "b-blocks",
+  "textdomain": "section-collection",
   "attributes": {
     "layout": {
       "type": "object",

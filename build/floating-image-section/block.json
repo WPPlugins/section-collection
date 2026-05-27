@@ -9,7 +9,7 @@
   "keywords": [
     "Floating Image Section"
   ],
-  "textdomain": "feature-overview",
+  "textdomain": "section-collection",
   "attributes": {
     "layout": {
       "type": "object",

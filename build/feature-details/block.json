@@ -9,7 +9,7 @@
   "keywords": [
     "feature-details"
   ],
-  "textdomain": "feature-details",
+  "textdomain": "section-collection",
   "attributes": {
     "align": {
       "type": "string",

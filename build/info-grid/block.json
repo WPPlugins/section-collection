@@ -9,7 +9,7 @@
   "keywords": [
     "Info Grid"
   ],
-  "textdomain": "info-grid",
+  "textdomain": "section-collection",
   "attributes": {
     "align": {
       "type": "string",

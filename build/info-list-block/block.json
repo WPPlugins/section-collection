@@ -13,7 +13,7 @@
     "Info List Section",
     "Feature"
   ],
-  "textdomain": "b-blocks",
+  "textdomain": "section-collection",
   "attributes": {
     "alignment": {
       "type": "string",

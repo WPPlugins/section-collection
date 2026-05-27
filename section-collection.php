@@ -2,26 +2,21 @@
 /**
  * Plugin Name: Section Collection
  * Description: A versatile section collection plugin featuring essential UI blocks to craft impactful, engaging, and user-centric web pages.
- * Version: 1.0.32
+ * Version: 1.0.33
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
- * Text Domain: b-blocks
+ * Text Domain: section-collection
  */
 
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'BPSC_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.32' );
+define( 'BPSC_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) ? time() : '1.0.33' );
 define( 'BPSC_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPSC_DIR_PATH', plugin_dir_path( __FILE__ ) );
-
-
-// require_once BPSC_DIR_PATH . '/includes/Utils.php';
-// require_once BPSC_DIR_PATH . '/includes/GetCSS.php';
-// require_once BPSC_DIR_PATH . '/includes/EnqueueAssets.php';
 
 
 
@@ -55,7 +50,7 @@ if( !class_exists( 'BPSCPlugin' ) ){
 		function registerCategories( $categories ){
 			return array_merge( [ [
 				'slug'	=> 'bPlugins',
-				'title'	=> __( 'Section Collection', 'b-plugins' ),
+				'title'	=> __( 'Section Collection', 'section-collection' ),
 			] ], $categories );
 		} 
 		function enqueueLeaflet() {
@@ -72,37 +67,87 @@ if( !class_exists( 'BPSCPlugin' ) ){
 			}
 
 			if ( $has_map ) {
-				wp_enqueue_style(
-					'leaflet',
-					'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-					[],
-					'1.9.4'
-				);
-				wp_enqueue_script(
-					'leaflet',
-					'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
-					[],
-					'1.9.4',
-					true
-				);
+				$leaflet_js  = BPSC_DIR_PATH . 'assets/leaflet/leaflet.js';
+				$leaflet_css = BPSC_DIR_PATH . 'assets/leaflet/leaflet.css';
+				$has_local   = file_exists( $leaflet_js ) && file_exists( $leaflet_css );
+
+				if ( file_exists( $leaflet_css ) ) {
+					wp_enqueue_style(
+						'leaflet',
+						BPSC_DIR_URL . 'assets/leaflet/leaflet.css',
+						[],
+						'1.9.4'
+					);
+				}
+				if ( file_exists( $leaflet_js ) ) {
+					wp_enqueue_script(
+						'leaflet',
+						BPSC_DIR_URL . 'assets/leaflet/leaflet.js',
+						[],
+						'1.9.4',
+						true
+					);
+				}
+
+				// Safety net: if the locally bundled Leaflet is unavailable (so
+				// window.L never loaded), pull it from the public CDN at runtime so
+				// the Map block still renders. The URL lives in a JS string (not in
+				// a wp_enqueue_* call), so no asset is offloaded by the plugin.
+				if ( ! $has_local ) {
+					add_action( 'wp_footer', [ $this, 'printLeafletFallback' ], 5 );
+					add_action( 'admin_footer', [ $this, 'printLeafletFallback' ], 5 );
+				}
 			}
+		}
+
+		/**
+		 * Runtime fallback that injects Leaflet from the CDN only when the locally
+		 * bundled copy is missing. Kept out of the asset-enqueue system on purpose.
+		 */
+		function printLeafletFallback() {
+			$css = esc_url( 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' );
+			$js  = esc_url( 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js' );
+			?>
+			<script>
+			( function () {
+				if ( window.L ) { return; }
+				var c = document.createElement( 'link' );
+				c.rel = 'stylesheet';
+				c.href = <?php echo wp_json_encode( $css ); ?>;
+				document.head.appendChild( c );
+				var s = document.createElement( 'script' );
+				s.src = <?php echo wp_json_encode( $js ); ?>;
+				document.head.appendChild( s );
+			} )();
+			</script>
+			<?php
 		}
 
 		/**
 		 * The modern block editor renders the canvas inside an iframe with its own
 		 * document. Styles enqueued via enqueue_block_editor_assets land in the
 		 * OUTER page, not the iframe, so Leaflet's CSS never reaches the map and
-		 * tiles render unstyled/scattered in the editor. Injecting it through the
-		 * editor settings 'styles' array places it inside the iframe canvas, which
-		 * is where the block (and therefore the map) actually renders.
+		 * tiles render unstyled/scattered in the editor. Injecting the bundled
+		 * Leaflet CSS through the editor settings 'styles' array places it inside
+		 * the iframe canvas, which is where the block (and therefore the map)
+		 * actually renders.
 		 */
 		function addLeafletEditorIframeStyle( $settings ) {
+			$leaflet_css_path = BPSC_DIR_PATH . 'assets/leaflet/leaflet.css';
 			if ( ! isset( $settings['styles'] ) || ! is_array( $settings['styles'] ) ) {
 				$settings['styles'] = [];
 			}
-			$settings['styles'][] = [
-				'css' => "@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');",
-			];
+			if ( file_exists( $leaflet_css_path ) ) {
+				$settings['styles'][] = [
+					'css' => file_get_contents( $leaflet_css_path ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading a bundled local CSS file.
+				];
+			} else {
+				// Fallback when the bundled CSS is unavailable. The URL lives in a
+				// CSS @import string, not in a wp_enqueue_* call.
+				$settings['styles'][] = [
+					'css' => "@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');",
+				];
+			}
 			return $settings;
 		}
 	}

@@ -14,7 +14,7 @@
     "about us block",
     "about us b-blocks"
   ],
-  "textdomain": "b-blocks",
+  "textdomain": "section-collection",
   "attributes": {
     "alignment": {
       "type": "string",
