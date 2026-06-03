@@ -79,9 +79,9 @@
             }
           },
           "minHeight": {
-            "desktop": "100vh",
-            "tablet": "100vh",
-            "mobile": "100vh"
+            "desktop": "70vh",
+            "tablet": "60vh",
+            "mobile": "90vh"
           },
           "maxWidth": {
             "desktop": "1200px",

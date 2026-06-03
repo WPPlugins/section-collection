@@ -62,7 +62,7 @@
       "default": {
         "sectionBg": {
           "type": "solid",
-          "color": "#FF000000",
+          "color": "#000000",
           "size": "cover",
           "repeat": "no-repeat"
         },
@@ -295,7 +295,7 @@
             "mobile": "600px"
           },
           "width": {
-            "desktop": "1200px",
+            "desktop": "1100px",
             "tablet": "600px",
             "mobile": "260px"
           },

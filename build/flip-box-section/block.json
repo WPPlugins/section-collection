@@ -100,9 +100,9 @@
             }
           },
           "minHeight": {
-            "desktop": "100vh",
-            "tablet": "100vh",
-            "mobile": "100vh"
+            "desktop": "10vh",
+            "tablet": "10vh",
+            "mobile": "10vh"
           }
         },
         "boxes": {

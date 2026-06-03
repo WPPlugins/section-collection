@@ -73,9 +73,9 @@
             }
           },
           "minHeight": {
-            "desktop": "70vh",
-            "tablet": "70vh",
-            "mobile": "70vh"
+            "desktop": "10vh",
+            "tablet": "10vh",
+            "mobile": "10vh"
           },
           "gap": "30px"
         },
@@ -87,8 +87,8 @@
           },
           "width": {
             "desktop": "48%",
-            "tablet": "48%",
-            "mobile": "48%"
+            "tablet": "45%",
+            "mobile": "90%"
           },
           "borderRadius": {
             "top": "10px",
@@ -124,7 +124,7 @@
             "fontFamily": "Default",
             "fontSize": {
               "desktop": 12,
-              "tablet": 12,
+              "tablet": 10,
               "mobile": 12
             },
             "fontVariant": 400,
@@ -142,8 +142,8 @@
             "fontFamily": "Default",
             "fontSize": {
               "desktop": 32,
-              "tablet": 32,
-              "mobile": 32
+              "tablet": 20,
+              "mobile": 24
             },
             "fontVariant": 400,
             "fontWeight": 700,
