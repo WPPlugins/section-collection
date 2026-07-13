@@ -1,0 +1,261 @@
+<?php
+namespace BTECH;
+
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+class GetCSS{
+	static function isValidCSS($property, $value) {
+		if ( empty( $value ) && $value !== '0' && $value !== 0 ) {
+			return '';
+		}
+		return "$property: $value;";
+	}
+
+	static function getBackgroundCSS( $bg, $isSolid = true, $isGradient = true, $isImage = true ) {
+		extract( $bg );
+		$type = $type ?? 'solid';
+		$color = $color ?? '';
+		$gradient = $gradient ?? 'linear-gradient(135deg, #0040E3, #18D4FD)';
+		$image = $image ?? [];
+		$position = $position ?? 'center center';
+		$attachment = $attachment ?? '';
+		$repeat = $repeat ?? '';
+		$size = $size ?? '';
+		$overlayColor = $overlayColor ?? '';
+
+		if ( 'gradient' === $type && $isGradient ) {
+			$styles = self::isValidCSS('background', $gradient);
+		} elseif ( 'image' === $type && $isImage ) {
+			$imgUrl = $image['url'] ?? '';
+			$styles = "background: url($imgUrl);"
+				. self::isValidCSS('background-color', $overlayColor)
+				. self::isValidCSS('background-position', $position)
+				. self::isValidCSS('background-size', $size)
+				. self::isValidCSS('background-repeat', $repeat)
+				. self::isValidCSS('background-attachment', $attachment)
+				. self::isValidCSS('background-repeat', $repeat)
+				. "background-blend-mode: overlay;";
+		} else {
+			$styles = $isSolid ? self::isValidCSS('background', $color) : '';
+		}
+
+		return $styles;
+	}
+
+	static function getBorderBoxCSS( $border ) {
+		if ( empty( $border ) ) return '';
+
+		// Helper to generate border CSS string
+		$generateBorderCSS = function( $borderObj ) {
+			$color = $borderObj['color'] ?? '#000000';
+			$style = $borderObj['style'] ?? 'solid';
+			$width = $borderObj['width'] ?? '0px';
+			return "$width $style $color";
+		};
+
+		// `$border !== array_values( $border )` is the version-agnostic equivalent
+		// of `! array_is_list( $border )` (associative array) — array_is_list()
+		// needs PHP 8.1 / the WP 6.5 polyfill, but this plugin supports WP 6.2.
+		if ( is_array( $border ) && $border !== array_values( $border ) ) {
+			// Check for individual sides
+			if (
+				array_key_exists( 'top', $border ) ||
+				array_key_exists( 'right', $border ) ||
+				array_key_exists( 'bottom', $border ) ||
+				array_key_exists( 'left', $border )
+			) {
+				$sides = [ 'top', 'right', 'bottom', 'left' ];
+				$css = '';
+				foreach ( $sides as $side ) {
+					if ( !empty( $border[$side] ) ) {
+						$css .= "border-$side: " . $generateBorderCSS( $border[$side] ) . "; ";
+					}
+				}
+				return trim( $css );
+			} else {
+				// Single border object
+				return self::isValidCSS( 'border', $generateBorderCSS( $border ) );
+			}
+		}
+
+		return '';
+	}
+
+	static function getBorderCSS( $border ) {
+		extract( $border );
+		$width = $width ?? '0px';
+		$style = $style ?? 'solid';
+		$color = $color ?? '#0000';
+		$side = $side ?? 'all';
+		$radius = $radius ?? '0px';
+	
+		$borderSideCheck = function( $s ) use ( $side ) {
+			$bSide = strtolower( $side );
+			return false !== strpos( $bSide, 'all' ) || false !== strpos( $bSide, $s );
+		};
+	
+		$noWidth = $width === '0px' || !$width;
+		$borderCSS = "$width $style $color";
+
+		$styles = '';
+		foreach ( ['top', 'right', 'bottom', 'left'] as $s ) {
+			if ( !$noWidth && $borderSideCheck( $s ) ) { $styles .= "border-$s: $borderCSS;"; }
+		}
+		if ( $radius ) { $styles .= "border-radius: $radius;"; }
+	
+		return $styles;
+	}
+
+	static function getColorsCSS( $colors ) {
+		extract( $colors );
+		$color = $color ?? '';
+		$bgType = $bgType ?? 'solid';
+		$bg = $bg ?? '';
+		$gradient = $gradient ?? 'linear-gradient(135deg, #0040E3, #18D4FD)';
+
+		$background = ( $bgType === 'gradient' ) ? $gradient : $bg;
+
+		$styles = self::isValidCSS('color', $color);
+		$styles .= ($gradient || $bg) ? self::isValidCSS('background', $background) : '';
+
+		return $styles;
+	}
+
+	static function getIconCSS( $icon, $isSize = true, $isColor = true ) {
+		extract( $icon );
+		$fontSize = $fontSize ?? 16;
+		$colorType = $colorType ?? 'solid';
+		$color = $color ?? 'inherit';
+		$gradient = $gradient ?? 'linear-gradient(135deg, #0040E3, #18D4FD)';
+
+		$colorCSS = 'gradient' === $colorType ?
+			"color: transparent; background-image: $gradient; -webkit-background-clip: text; background-clip: text;" :
+			"color: $color;";
+
+		$styles = (!$fontSize || !$isSize ? '' : 'font-size: '. $fontSize .'px;') . ($isColor ? $colorCSS : '');
+
+		return $styles;
+	}
+
+	static function getSeparatorCSS( $separator ) {
+		extract( $separator );
+		$width = $width ?? '50%';
+		$height = $height ?? '2px';
+		$style = $style ?? 'solid';
+		$color = $color ?? '#85b4fa';
+
+		$styles = self::isValidCSS( 'width', $width );
+		if ( preg_replace('/[^\d]/', '', $height) !== '0' ) {
+			$styles .= "border-top: $height $style $color;";
+		}
+
+		return $styles;
+	}
+
+	static function getSpaceCSS( $space ) {
+		extract( $space );
+		$side = $side ?? 2;
+		$vertical = $vertical ?? '0px';
+		$horizontal = $horizontal ?? '0px';
+		$top = $top ?? '0px';
+		$right = $right ?? '0px';
+		$bottom = $bottom ?? '0px';
+		$left = $left ?? '0px';
+	
+		$styles = ( 2 === $side ) ? "$vertical $horizontal" : "$top $right $bottom $left";
+
+		return $styles;
+	}
+
+	static function getShadowCSS( $shadow, $type = 'box' ) {
+		extract( $shadow );
+		$hOffset = $hOffset ?? '0px';
+		$vOffset = $vOffset ?? '0px';
+		$blur = $blur ?? '0px';
+		$spreed = $spreed ?? '0px';
+		$color = $color ?? '#7090b0';
+		$isInset = $isInset ?? false;
+
+		$inset = $isInset ? 'inset' : '';
+		$offsetBlur = "$hOffset $vOffset $blur";
+
+		$styles = 'text' === $type ? "$offsetBlur $color" : "$offsetBlur $spreed $color $inset";
+	
+		return $styles ?: 'none';
+	}
+
+	static function checkUnit( $size ) {
+		$value = (string)$size;
+		$units = ['px', 'em', 'rem', '%', 'vh', 'vw'];
+
+		foreach ( $units as $unit ) {
+			if ( substr( $value, -strlen( $unit ) ) === $unit ) {
+				return $value;
+			}
+		}
+
+		if ( is_numeric( $size ) ) {
+			return $value . 'px';
+		}
+
+		return '';
+	}
+
+	static function getTypoCSS( $selector, $typo, $isFamily = true ) {
+		extract( $typo );
+		$fontFamily = $fontFamily ?? 'Default';
+		$fontCategory = $fontCategory ?? 'sans-serif';
+		$fontVariant = $fontVariant ?? 400;
+		$fontWeight = $fontWeight ?? '';
+		$isUploadFont = $isUploadFont ?? true;
+		$fontSize = $fontSize ?? [ 'desktop' => null, 'tablet' => null, 'mobile' => null ];
+		$fontStyle = $fontStyle ?? '';
+		$textTransform = $textTransform ?? '';
+		$textDecoration = $textDecoration ?? '';
+		$lineHeight = $lineHeight ?? '';
+		$letterSpace = $letterSpace ?? '';
+
+		$isEmptyFamily = !$isFamily || !$fontFamily || 'Default' === $fontFamily;
+		$desktopFontSize = $fontSize['desktop'] ?? $fontSize;
+		$tabletFontSize = $fontSize['tablet'] ?? $desktopFontSize;
+		$mobileFontSize = $fontSize['mobile'] ?? $tabletFontSize;
+
+		$tabBreakpoint = '@media only screen and (max-width: 1024px)';
+		$mobileBreakpoint = '@media only screen and (max-width: 640px)';
+
+		$styles = 
+			($isEmptyFamily ? '' : "font-family: '$fontFamily', $fontCategory;") .
+			self::isValidCSS('font-weight', $fontWeight) .
+			self::isValidCSS('font-size', self::checkUnit($desktopFontSize)) .
+			self::isValidCSS('font-style', $fontStyle) .
+			self::isValidCSS('text-transform', $textTransform) .
+			self::isValidCSS('text-decoration', $textDecoration) .
+			self::isValidCSS('line-height', $lineHeight) .
+			self::isValidCSS('letter-spacing', $letterSpace);
+
+		// Google font link
+		if (!$fontVariant || $fontVariant === 400) {
+			$linkQuery = '';
+		} elseif ($fontVariant === '400i') {
+			$linkQuery = ':ital@1';
+		} elseif (strpos($fontVariant, '00i') !== false) {
+			$linkQuery = ':ital,wght@1,' . str_replace('00i', '00', $fontVariant);
+		} else {
+			$linkQuery = ":wght@$fontVariant";
+		}
+
+		$link = $isEmptyFamily ? '' : 'https://fonts.googleapis.com/css2?family=' . str_replace(' ', '+', $fontFamily) . $linkQuery . '&display=swap';
+
+		return [
+			'googleFontLink' => (!$isUploadFont || $isEmptyFamily) ? '' : "@import url($link);",
+			'styles' => preg_replace('/\s+/', ' ', trim("
+				$selector { $styles }
+				$tabBreakpoint {
+					$selector { " . self::isValidCSS('font-size', self::checkUnit($tabletFontSize)) . " }
+				}
+				$mobileBreakpoint {
+					$selector { " . self::isValidCSS('font-size', self::checkUnit($mobileFontSize)) . " }
+				}
+			"))
+		];
+	}
+}

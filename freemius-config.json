@@ -1,0 +1,7 @@
+{
+	"_comment": "Copy this file to freemius-config.json (git-ignored) and fill in your Freemius credentials. Find them at dashboard.freemius.com → your profile (developer_id) and the product's Settings → Keys (secret_key). NEVER commit the real secret key.",
+	"developer_id": 24484,
+	"plugin_id": 32173,
+	"public_key": "pk_50ecaf1db0cf6d0a160bc16092660",
+	"secret_key": "sk_qjKG.v?8{)5C9BG%)yH@t2KGTME{w"
+}

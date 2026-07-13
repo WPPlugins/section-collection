@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 1.0.36
+Stable tag: 2.0.0
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -186,6 +186,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 2.0.0 - 13 July, 2026 =
+* Added premium section themes
+* Optimized performance and asset loading
+* Added more sections and refinements
+* Various bug fixes and improvements
 
 = 1.0.36 - 13 June, 2026 =
 * Added 12 new sections
