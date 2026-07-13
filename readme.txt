@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 1.0.35
+Stable tag: 1.0.36
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -74,6 +74,18 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Orbiting Team Section - [Live Demo](https://sectionswp.com/demo/orbiting-team-section)| [Demo Video](https://youtu.be/Q_YmS8Z94aU)
 - Map Section - [Live Demo](https://sectionswp.com/demo/map-section)| [Demo Video](https://youtu.be/uUNY5uHVPAs)
 - Schedule Section - [Live Demo](https://sectionswp.com/demo/schedule-section)| [Demo Video](https://youtu.be/ifeKyNXi990)
+- How It Works Section - [Live Demo](https://sectionswp.com/demo/how-it-works-section)| [Demo Video](https://youtu.be/XrdsiC9FnEs)
+- Open Positions Section - [Live Demo](https://sectionswp.com/demo/open-positions-section)| [Demo Video](https://youtu.be/qsQ8M3m5Fso)
+- Pricing Toggle Section - [Live Demo](https://sectionswp.com/demo/pricing-toggle-section)| [Demo Video](https://youtu.be/FfPmEN9qJxg)
+- Social Proof Wall Section - [Live Demo](https://sectionswp.com/demo/social-proof-wall-section)| [Demo Video](https://youtu.be/ro4IhODAgRI)
+- Awards & Recognition Section - [Live Demo](https://sectionswp.com/demo/awards-recognition-section)| [Demo Video](https://youtu.be/34GkFkeRW7E)
+- Tabbed Feature Showcase Section - [Live Demo](https://sectionswp.com/demo/tabbed-feature-showcase-section)| [Demo Video](https://youtu.be/H8U-fsNa7iM)
+- Food & Restaurant Menu Section - [Live Demo](https://sectionswp.com/demo/food-restaurant-menu-section)| [Demo Video](https://youtu.be/x_dYSzhh4EU)
+- ROI / Savings Calculator Section - [Live Demo](https://sectionswp.com/demo/roi-savings-calculator-section)| [Demo Video](https://youtu.be/COlRnHPnIbc)
+- Press / Media Mentions Section - [Live Demo](https://sectionswp.com/demo/press-media-mentions-section/)| [Demo Video](https://youtu.be/_vz9ycvIrL0)
+- Project Portfolio Section - [Live Demo](https://sectionswp.com/demo/project-portfolio-section)| [Demo Video](https://youtu.be/J06KsalgPuw)
+- Lead Quiz Section - [Live Demo](https://sectionswp.com/demo/lead-quiz-section)| [Demo Video](https://youtu.be/-GDGPSTlCb4)
+- Announcement Bar Section - [Live Demo](https://sectionswp.com/demo/announcement-bar-section)| [Demo Video](https://youtu.be/WjLB7iGYTyQ)
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
@@ -174,6 +186,21 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.36 - 13 June, 2026 =
+* Added 12 new sections
+1. How It Works Section
+2. Open Positions Section
+3. Pricing Toggle Section
+4. Social Proof Wall Section
+5. Awards & Recognition Section
+6. Tabbed Feature Showcase Section
+7. Food & Restaurant Menu Section
+8. ROI / Savings Calculator Section
+9. Press / Media Mentions Section
+10. Project Portfolio Section
+11. Lead Quiz Section
+12. Announcement Bar Section
 
 = 1.0.35 - 04 June, 2026 =
 * Added a new section
@@ -328,6 +355,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.0.36 - 13 June, 2026 =
+* New: Announcement Bar Section — five styles, inline countdown, and sessionStorage dismiss.
 
 = 1.0.7 - 12 November, 2025 =
 * Added a new section

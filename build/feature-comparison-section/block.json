@@ -1,0 +1,439 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bpsc/feature-comparison-section",
+  "version": "1.0.0",
+  "title": "Feature Comparison Section",
+  "category": "bPlugins",
+  "description": "A feature comparison table with tick/cross/text cells, a highlighted column, and five layout styles.",
+  "keywords": [
+    "comparison",
+    "table",
+    "feature",
+    "pricing",
+    "plan",
+    "competitor",
+    "vs",
+    "section"
+  ],
+  "textdomain": "section-collection",
+  "attributes": {
+    "themeStyle": {
+      "type": "object",
+      "default": {
+        "theme": "style-1"
+      }
+    },
+    "content": {
+      "type": "object",
+      "default": {
+        "badgeText": "Compare",
+        "title": "See how we stack up",
+        "subtitle": "An honest look at what sets us apart from the competition."
+      }
+    },
+    "elements": {
+      "type": "object",
+      "default": {
+        "isBadge": true,
+        "isTitle": true,
+        "isSubtitle": true,
+        "isCta": true
+      }
+    },
+    "columns": {
+      "type": "array",
+      "default": [
+        {
+          "id": "col-feature",
+          "label": "Feature",
+          "subtitle": "",
+          "isRecommended": false,
+          "ctaText": "",
+          "ctaUrl": "",
+          "ctaNewTab": false
+        },
+        {
+          "id": "col-us",
+          "label": "Our Product",
+          "subtitle": "$29/mo",
+          "isRecommended": true,
+          "ctaText": "Get Started",
+          "ctaUrl": "#",
+          "ctaNewTab": false
+        },
+        {
+          "id": "col-comp1",
+          "label": "Competitor A",
+          "subtitle": "$39/mo",
+          "isRecommended": false,
+          "ctaText": "",
+          "ctaUrl": "",
+          "ctaNewTab": false
+        },
+        {
+          "id": "col-comp2",
+          "label": "Competitor B",
+          "subtitle": "$49/mo",
+          "isRecommended": false,
+          "ctaText": "",
+          "ctaUrl": "",
+          "ctaNewTab": false
+        }
+      ]
+    },
+    "features": {
+      "type": "array",
+      "default": [
+        {
+          "id": "feat-1",
+          "label": "Unlimited projects",
+          "tooltip": "",
+          "values": [
+            {
+              "type": "check"
+            },
+            {
+              "type": "check"
+            },
+            {
+              "type": "cross"
+            }
+          ]
+        },
+        {
+          "id": "feat-2",
+          "label": "Priority support",
+          "tooltip": "24/7 email and chat support",
+          "values": [
+            {
+              "type": "check"
+            },
+            {
+              "type": "cross"
+            },
+            {
+              "type": "cross"
+            }
+          ]
+        },
+        {
+          "id": "feat-3",
+          "label": "Storage",
+          "tooltip": "",
+          "values": [
+            {
+              "type": "check-with-text",
+              "text": "Unlimited"
+            },
+            {
+              "type": "text",
+              "text": "100 GB"
+            },
+            {
+              "type": "text",
+              "text": "50 GB"
+            }
+          ]
+        },
+        {
+          "id": "feat-4",
+          "label": "Custom integrations",
+          "tooltip": "",
+          "values": [
+            {
+              "type": "check"
+            },
+            {
+              "type": "check"
+            },
+            {
+              "type": "cross"
+            }
+          ]
+        },
+        {
+          "id": "feat-5",
+          "label": "Free onboarding",
+          "tooltip": "",
+          "values": [
+            {
+              "type": "check"
+            },
+            {
+              "type": "cross"
+            },
+            {
+              "type": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    "tableOptions": {
+      "type": "object",
+      "default": {
+        "stickyHeader": false,
+        "responsiveMode": "scroll",
+        "alternatingRows": true,
+        "showTooltips": true
+      }
+    },
+    "titleStyle": {
+      "type": "object",
+      "default": {
+        "color": "#111827",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 700,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 40,
+            "tablet": 32,
+            "mobile": 26
+          },
+          "lineHeight": "1.2"
+        }
+      }
+    },
+    "subtitleStyle": {
+      "type": "object",
+      "default": {
+        "color": "#6b7280",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 400,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 18,
+            "tablet": 16,
+            "mobile": 15
+          },
+          "lineHeight": "1.65"
+        }
+      }
+    },
+    "badgeStyle": {
+      "type": "object",
+      "default": {
+        "backgroundColor": "#ede9fe",
+        "textColor": "#6366f1",
+        "borderRadius": {
+          "top": "20px",
+          "right": "20px",
+          "bottom": "20px",
+          "left": "20px"
+        },
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 13,
+            "tablet": 13,
+            "mobile": 13
+          }
+        }
+      }
+    },
+    "columnHeaderStyle": {
+      "type": "object",
+      "default": {
+        "backgroundColor": "#f9fafb",
+        "color": "#111827",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 700,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 16,
+            "tablet": 15,
+            "mobile": 14
+          }
+        }
+      }
+    },
+    "columnSubtitleStyle": {
+      "type": "object",
+      "default": {
+        "color": "#6b7280",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 400,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 14,
+            "tablet": 13,
+            "mobile": 12
+          }
+        }
+      }
+    },
+    "featureLabelStyle": {
+      "type": "object",
+      "default": {
+        "color": "#374151",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 500,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 15,
+            "tablet": 14,
+            "mobile": 13
+          }
+        }
+      }
+    },
+    "cellTextStyle": {
+      "type": "object",
+      "default": {
+        "color": "#6b7280",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 400,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 14,
+            "tablet": 13,
+            "mobile": 12
+          }
+        }
+      }
+    },
+    "tableStyle": {
+      "type": "object",
+      "default": {
+        "borderColor": "#e5e7eb",
+        "rowSeparatorColor": "#f3f4f6",
+        "alternatingRowColor": "#f9fafb",
+        "recommendedAccentColor": "#6366f1",
+        "recommendedHeaderBg": "#6366f1",
+        "recommendedHeaderColor": "#ffffff",
+        "checkColor": "#10b981",
+        "crossColor": "#ef4444",
+        "borderRadius": {
+          "top": "12px",
+          "right": "12px",
+          "bottom": "12px",
+          "left": "12px"
+        }
+      }
+    },
+    "ctaStyle": {
+      "type": "object",
+      "default": {
+        "backgroundColor": "#6366f1",
+        "textColor": "#ffffff",
+        "hoverBackgroundColor": "#4f46e5",
+        "hoverTextColor": "#ffffff",
+        "borderRadius": {
+          "top": "8px",
+          "right": "8px",
+          "bottom": "8px",
+          "left": "8px"
+        },
+        "padding": {
+          "desktop": {
+            "top": "12px",
+            "right": "28px",
+            "bottom": "12px",
+            "left": "28px"
+          },
+          "tablet": {
+            "top": "10px",
+            "right": "22px",
+            "bottom": "10px",
+            "left": "22px"
+          },
+          "mobile": {
+            "top": "10px",
+            "right": "18px",
+            "bottom": "10px",
+            "left": "18px"
+          }
+        },
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 14,
+            "tablet": 14,
+            "mobile": 13
+          }
+        }
+      }
+    },
+    "wrapper": {
+      "type": "object",
+      "default": {
+        "bg": {
+          "type": "solid",
+          "color": "#ffffff",
+          "gradient": "linear-gradient(135deg, #f0f4ff 0%, #faf5ff 100%)",
+          "overlayColor": "rgba(0,0,0,0)",
+          "image": {
+            "url": ""
+          },
+          "position": "center center",
+          "repeat": "no-repeat",
+          "size": "cover"
+        },
+        "padding": {
+          "desktop": {
+            "top": "80px",
+            "right": "24px",
+            "bottom": "80px",
+            "left": "24px"
+          },
+          "tablet": {
+            "top": "60px",
+            "right": "20px",
+            "bottom": "60px",
+            "left": "20px"
+          },
+          "mobile": {
+            "top": "48px",
+            "right": "16px",
+            "bottom": "48px",
+            "left": "16px"
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "default": {
+        "contentAlign": "center",
+        "maxWidth": "1100px"
+      }
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": "file:../index.js",
+  "style": "file:./view.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}
