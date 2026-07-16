@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -187,6 +187,11 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 2.0.1 - 16 July, 2026 =
+* Added two new premium sections:
+1. Spin-to-Win Reward Wheel — weighted prize segments, click- or drag-to-spin physics, a confetti win reveal, and an optional email gate, in four style presets.
+2. Swipeable 3D Card Deck — a drag-and-swipe card stack with fling physics, true 3D stack depth, full-bleed photo cards, and Skip/Save action buttons, in five style presets.
+
 = 2.0.0 - 13 July, 2026 =
 * Added premium section themes
 * Optimized performance and asset loading
@@ -361,6 +366,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 2.0.1 - 16 July, 2026 =
+* Two new Pro sections: Spin-to-Win Reward Wheel (gamified prize wheel) and Swipeable 3D Card Deck (drag-and-swipe card stack with fling physics and 3D depth).
 
 = 1.0.36 - 13 June, 2026 =
 * New: Announcement Bar Section — five styles, inline countdown, and sessionStorage dismiss.
