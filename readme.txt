@@ -1,39 +1,42 @@
-=== Section Collection – Add Ready-made Sections to Design Modern Websites ===
+=== Section Collection – design modern pages in a fraction of the time ===
 Contributors: bplugins, abuhayat, sojibislam9878
-Donate link:  https://www.buymeacoffee.com/abuhayat
-Tags: block, section, collection, call to action, Gutenberg block
-Requires at least: 6.2
+Tags: block, section, collection, call to action, gutenberg block
 Tested up to: 7.0
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 Requires PHP: 7.1
+Requires at least: 6.2
+Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Section Collection helps you create websites quickly with prebuilt design sections and responsive layouts for Gutenberg.
+Ready-made Gutenberg sections for WordPress. Insert hero, testimonial, pricing, FAQ, and 50+ prebuilt responsive sections in one click.
 
 == Description ==
 
-Section Collection helps you build pages quickly using a growing library of Gutenberg sections, prebuilt sections, and ready-made sections for the WordPress block editor. Each section is professionally designed, easy to customize, and fully responsive. Whether you're creating landing pages, business sites, portfolios, or service pages, you can insert complete page sections in one click and adjust them to fit your design.
+**Stop building pages block by block – insert complete, professionally designed sections in one click and have a modern website in a fraction of the time.**
 
-**[Support](https://bplugins.com/support) | [Demo](https://sectionswp.com)**
-
+[**Support**](https://bplugins.com/support) | [**Demo**](https://sectionswp.com)
 
 https://youtu.be/6r78PcXgElE
 
+### Why Section Collection?
 
-The plugin works entirely inside the block editor, offering a clean and efficient workflow for users who prefer native Gutenberg blocks over heavy page builders.
+**Section Collection** helps you build pages quickly using a growing library of ready-made Gutenberg sections. Each section is professionally designed, easy to customize, and fully responsive. Whether you're creating landing pages, business sites, portfolios, or service pages, you can insert complete page sections in one click and adjust them to fit your design.
 
-=== Key Features ===
+The plugin works entirely inside the block editor, offering a clean and efficient workflow for users who prefer native Gutenberg blocks over heavy page builders – a lightweight page builder alternative with an organized section library for quick reuse.
 
-- **One-Click Page Sections**: Insert complete section blocks and prebuilt layouts instantly. No coding required.
-- **Multiple Stylish Designs**: Switch between different Gutenberg layout blocks and styles to match your website.
-- **Built for Faster Editing**: Work efficiently with one-click sections, layout switching, and intuitive settings.
-- **Fully Responsive**: All sections are built as responsive page sections that look great on all devices.
-- **Easy Customization**: Tweak colors, spacing, typography, and other options with customizable section blocks.
-- **Native Gutenberg Integration**: Designed specifically for the block editor, making it a lightweight page builder alternative.
+### Free Features
 
-=== Included Sections & Layouts ===
-Section Collection includes a variety of commonly used page building blocks and Gutenberg design blocks, such as:
+- **One-Click Page Sections:** Insert complete section blocks and prebuilt layouts instantly. No coding required.
+- **Multiple Stylish Designs:** Switch between different layout styles to match your website.
+- **Built for Faster Editing:** Work efficiently with one-click sections, layout switching, and intuitive settings.
+- **Fully Responsive:** All sections look great on all devices.
+- **Easy Customization:** Tweak colors, spacing, typography, and other options for every section.
+- **Native Gutenberg Integration:** Designed specifically for the block editor – no heavy page builder needed.
+
+### Included Sections & Layouts
+
+Section Collection includes a variety of commonly used page building sections, such as:
 
 - Testimonials Section - [Live Demo](https://sectionswp.com/demo/testimonials-section-theme-1) | [Demo Video](https://youtu.be/OgXGlxYX5-Y)
 - Timeline Section - [Live Demo](https://sectionswp.com/demo/timeline-section) | [Demo Video](https://youtu.be/oXI07mbTO1M)
@@ -89,36 +92,31 @@ Section Collection includes a variety of commonly used page building blocks and 
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
-=== How to Use Section Collection – Step-by-Step Guide ===
+### Pro Version
 
-Getting started with Section Collection is quick and easy!
+Premium section themes extend the free library with interactive, gamified sections, including the **Spin-to-Win Reward Wheel**, **Swipeable 3D Card Deck**, **Drag-to-Sort Gamified Challenge**, and **Horizontal Scroll Story Gallery** – each with multiple style presets.
 
-== Step-by-Step Instructions ==
+### How to Use
+
 1. **Install** and **activate** the plugin.
-2. Open the page or post in WordPress Block Editor.
-3. Look for the **SECTION COLLECTION** category.
+2. Open a page or post in the WordPress block editor.
+3. Look for the **SECTION COLLECTION** category in the block inserter.
 4. Add any ready-made sections you need.
 5. Customize the settings from the right-side options panel.
-6. Hit the **Publish** button.
+6. Hit **Publish** – enjoy ready-made, beautiful website sections!
 
-Enjoy readymade beautiful website sections!
+### Use Cases
 
-=== Why Use Section Collection? ===
+- **Landing Pages:** Combine hero, pricing, FAQ, and call-to-action sections in minutes.
+- **Business Sites:** Add services, team, testimonials, and about-us sections with consistent design.
+- **Portfolios:** Showcase projects with portfolio, showcase, and gallery sections.
+- **Agencies:** Reuse an organized section library across client sites for faster delivery.
 
-- Speeds up page creation using prebuilt sections and ready layouts
-- Keeps your site lightweight with the native Gutenberg block
-- Helps you build consistent, professional website sections
-- Works well for agencies, bloggers, businesses, and portfolio sites
-- Provides an organized website section library for quick reuse
-
-= Feedback =
-- Did you like this plugin? Dislike it? Do you have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
-
+Did you like this plugin? Dislike it? Do you have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback').
 
 ### ⭐ Our other page builder plugin-
 
 🔥 **[B Blocks](https://bblockswp.com)** – Best Gutenberg blocks collections for WordPress.
-
 
 ### ⭐ Check out our other WordPress Plugins-
 
@@ -134,47 +132,55 @@ Enjoy readymade beautiful website sections!
 
 🔥 **[Advanced Post Block](https://bplugins.com/products/advanced-post-block)** – Best Post Display Plugin for WordPress.
 
-
 == Installation ==
 
-= From Gutenberg Editor: =
-1. Go to the WordPress Block/Gutenberg Editor
-2. Search For **Section Collection**
-3. Click on the **Section Collection** to add the block
+**From your WordPress dashboard (recommended):**
 
-= Download & Upload: =
-1. Download the **Section Collection** plugin (*.zip file*)
-2. In your admin area, go to the Plugins menu and click on **Add New**
-3. Click on **Upload Plugin** and choose the **`section-collection.zip`** file and click on **Install Now**
-4. Activate the plugin and Enjoy!
+1. Go to **Plugins → Add New**.
+2. Search for **"Section Collection"**.
+3. Click **Install Now**, then **Activate**.
+4. In the block editor, find the **SECTION COLLECTION** category and add any section.
 
-= Manually: =
-1. Download and upload the **Section Collection** plugin to the **`/wp-content/plugins/`** directory
-2. Activate the plugin through the Plugins menu in WordPress
+**Manual installation:**
 
+1. Download the **Section Collection** plugin (*.zip file*).
+2. In your admin area, go to **Plugins → Add New** and click **Upload Plugin**.
+3. Choose the **`section-collection.zip`** file and click **Install Now**.
+4. Activate the plugin through the **Plugins** menu in WordPress.
 
 == Frequently Asked Questions ==
 
-= Is the Section Collection free? =
+= Is Section Collection free? =
 
-Yes, Section Collection is a free Gutenberg block plugin.
+Yes, Section Collection is a free Gutenberg block plugin. Premium section themes are also available.
 
 = Does it work with any WordPress theme? =
 
-Yes, it will work with any standard WordPress theme.
+Yes, it works with any standard WordPress theme.
 
 = Can I change block settings? =
 
-Yes, you can change block settings from the Gutenberg block editor's right sidebar.
+Yes, you can change each section's settings from the Gutenberg editor's right-side sidebar.
 
-= How many times can I reuse a block? =
+= How many times can I reuse a section? =
 
-You can use unlimited times as you want.
+You can use any section an unlimited number of times across your site.
+
+= Do I need a page builder to use these sections? =
+
+No. Section Collection works entirely inside the native block editor, making it a lightweight alternative to heavy page builders.
+
+= Which sections are included? =
+
+The library includes hero, testimonials, timeline, team, FAQ, pricing table, call to action, counters, sliders, maps, portfolio, and many more – over 50 ready-made sections, with new ones added regularly.
+
+= Are the sections responsive? =
+
+Yes. All sections are built as responsive page sections that look great on desktop, tablet, and mobile.
 
 = Where can I get support? =
 
-You can post your questions on the [support forum here](https://wordpress.org/support/plugin/section-collection/)
-
+You can post your questions on the [support forum here](https://wordpress.org/support/plugin/section-collection/).
 
 == Screenshots ==
 
@@ -184,8 +190,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 4. Style 3
 5. Style 4
 
-
 == Changelog ==
+
+= 2.0.2 - 21 July, 2026 =
+* Added two new premium sections:
+1. Drag-to-Sort Gamified Challenge — a drag-and-drop sorting mini-game with labeled bins, full keyboard-placement parity, live scoring, a confetti payoff, and an optional email-gated reward code, in five style presets.
+2. Horizontal Scroll Story Gallery — a pinned section where vertical scroll drives a strip of story panels sideways, with a clickable progress rail, full keyboard navigation, and a native swipe fallback on touch/reduced-motion, in five style presets.
 
 = 2.0.1 - 16 July, 2026 =
 * Added two new premium sections:
@@ -364,8 +374,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 = 1.0.0 =
 * Initial Release
 
-
 == Upgrade Notice ==
+
+= 2.0.2 - 21 July, 2026 =
+* Two new Pro sections: Drag-to-Sort Gamified Challenge (drag-and-drop sorting game with scoring, confetti and an email-gated reward) and Horizontal Scroll Story Gallery (pinned scroll-driven horizontal story strip with a native touch swipe fallback).
 
 = 2.0.1 - 16 July, 2026 =
 * Two new Pro sections: Spin-to-Win Reward Wheel (gamified prize wheel) and Swipeable 3D Card Deck (drag-and-swipe card stack with fling physics and 3D depth).
