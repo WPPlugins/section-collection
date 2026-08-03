@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -91,7 +91,7 @@ This collection works as a simple WordPress section block library, helping you a
 
 === How to Use Section Collection – Step-by-Step Guide ===
 
-Getting started with Section Collection is quick and easy.
+Getting started with Section Collection is quick and easy!
 
 == Step-by-Step Instructions ==
 1. **Install** and **activate** the plugin.
@@ -186,6 +186,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 2.0.4 - 03 August, 2026 =
+* Added a new premium section:
+1. Interactive Product Configurator — a visual "build your own" configurator where swatch/chip groups crossfade a live stacked product image and drive a running price total in a sticky summary panel with removable selection tags, in five style presets.
 
 = 2.0.3 - 25 July, 2026 =
 * Added two new premium sections:
@@ -377,6 +381,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 2.0.4 - 03 August, 2026 =
+* One new Pro section: Interactive Product Configurator (swatch-driven build-your-own configurator with live image crossfade and a running price total).
 
 = 2.0.3 - 25 July, 2026 =
 * Two new Pro sections: Journey Roadmap Path (scroll-synced SVG path with a travelling marker and milestone cards, five style presets) and Ripple Cascade Reveal Grid (proximity-ripple 3D flip tile grid with a click-to-lock spotlight overlay, five style presets). Also updated the Freemius SDK to the latest version.
