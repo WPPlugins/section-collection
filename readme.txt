@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: block, section, collection, call to action, Gutenberg block
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -187,7 +187,13 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 2.0.4 - 03 August, 2026 =
+= 2.0.5 - 12 September, 2026 =
+* Added two new premium sections:
+1. Cinematic Expanding Panels — a full-bleed row of panels that expand and squeeze on hover or tap while the others compress, with idle autoplay, roving-tabindex keyboard navigation, full touch and reduced-motion parity, in five style presets from a dark cinematic strip to a minimal text-only accordion.
+2. Split-Flap Reveal Board — a mechanical departure-board tile grid that clatters per-character through a glyph sequence to reveal headlines, stats or rotating feature callouts, with category tabs, prev/next arrows, idle auto-rotate, viewport-gated GSAP timelines and full reduced-motion/keyboard/touch parity, in five style presets from a classic analog board to an oversized sans-serif headline.
+* Removed three premium sections that are no longer maintained: Swipeable 3D Card Deck, Ripple Cascade Reveal Grid, and Interactive Product Configurator.
+
+= 2.0.4 - 25 July, 2026 =
 * Added a new premium section:
 1. Interactive Product Configurator — a visual "build your own" configurator where swatch/chip groups crossfade a live stacked product image and drive a running price total in a sticky summary panel with removable selection tags, in five style presets.
 
@@ -381,6 +387,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 2.0.5 - 12 September, 2026 =
+* Two new Pro sections: Cinematic Expanding Panels (hover/tap expand-and-squeeze panel row with autoplay, keyboard nav and five style presets) and Split-Flap Reveal Board (mechanical departure-board character-flip tiles with category tabs, arrows, auto-rotate and five style presets).
+* Removed three Pro sections: Swipeable 3D Card Deck, Ripple Cascade Reveal Grid and Interactive Product Configurator.
 
 = 2.0.4 - 03 August, 2026 =
 * One new Pro section: Interactive Product Configurator (swatch-driven build-your-own configurator with live image crossfade and a running price total).
