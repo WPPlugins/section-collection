@@ -4,7 +4,7 @@
   "name": "bpsc/image-comparison-section",
   "version": "1.0.0",
   "title": "Image Comparison Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Image Comparison Section is a simple WordPress plugin that adds an interactive before-and-after image slider to compare two images side by side.",
   "keywords": [
     "Image Comparison Section"

@@ -4,7 +4,7 @@
   "name": "b-blocks/about-us",
   "version": "1.0.2",
   "title": "About Us Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Create a customizable About Us section with images, headings, buttons, and feature lists. Easily style backgrounds, typography, and layouts for a professional look on all devices.",
   "keywords": [
     "about",

@@ -4,7 +4,7 @@
   "name": "bpsc/resource-download-section",
   "version": "1.0.0",
   "title": "Resource Download Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A dynamic Gutenberg block that lets users browse, search, filter, and download categorized resources through a clean, interactive interface.",
   "keywords": [
     "Resource Download Section"

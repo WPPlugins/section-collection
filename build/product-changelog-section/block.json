@@ -4,7 +4,7 @@
   "name": "bpsc/product-changelog-section",
   "version": "1.0.0",
   "title": "Product Changelog Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A static product changelog / release-notes section with five layouts, version badges, dates, and tag chips.",
   "keywords": [
     "changelog",

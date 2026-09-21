@@ -4,7 +4,7 @@
   "name": "bpsc/open-positions-section",
   "version": "1.0.0",
   "title": "Open Positions Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A static careers / open-positions section with role cards, department chips, and five layout styles.",
   "keywords": [
     "careers",

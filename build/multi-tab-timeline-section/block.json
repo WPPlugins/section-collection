@@ -4,7 +4,7 @@
   "name": "bpsc/multi-tab-timeline-section",
   "version": "1.0.0",
   "title": "Multi Tab Timeline Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "SA Multi Tab Timeline Section lets you display timelines across multiple tabs, making it easy to organize and explore events, milestones, or processes in an interactive way.",
   "keywords": [
     "Multi Tab Timeline Section"

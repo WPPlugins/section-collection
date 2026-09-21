@@ -4,7 +4,7 @@
   "name": "bpsc/pricing-toggle-section",
   "version": "1.0.0",
   "title": "Pricing Toggle Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A monthly/annual pricing section with plan cards, feature lists, comparison table, and five styles.",
   "keywords": [
     "pricing",

@@ -4,7 +4,7 @@
   "name": "bpptst/pricing-table-section",
   "version": "1.0.0",
   "title": "Pricing Table Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "The pricing table block helps users select the right package for your website.",
   "keywords": [
     "pricing table section",

@@ -4,7 +4,7 @@
   "name": "bpsc/orbiting-team-section",
   "version": "1.0.0",
   "title": "Orbiting Team Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Orbit team is a block that will display your team members in a beautiful grid layout.",
   "keywords": [
     "Orbit Team"

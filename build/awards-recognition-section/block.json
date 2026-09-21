@@ -4,7 +4,7 @@
   "name": "bpsc/awards-recognition-section",
   "version": "1.0.0",
   "title": "Awards & Recognition Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Five layouts for displaying awards, certifications, and industry recognitions with badges and chips.",
   "keywords": [
     "awards",

@@ -4,7 +4,7 @@
   "name": "bpsc/schedule-section",
   "version": "1.0.0",
   "title": "Schedule Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A modern schedule / events block with date sorting, past-event handling, and full customization.",
   "keywords": [
     "schedule",

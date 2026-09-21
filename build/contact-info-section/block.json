@@ -4,7 +4,7 @@
   "name": "bpsc/contact-info-section",
   "version": "1.0.0",
   "title": "Contact Info Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A contact info section with multiple layouts, contact cards, business hours, map, and social links.",
   "keywords": [
     "contact",

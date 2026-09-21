@@ -1,19 +1,19 @@
 === Section Collection – Add Ready-made Sections to Design Modern Websites ===
 Contributors: bplugins, abuhayat, sojibislam9878
 Donate link:  https://www.buymeacoffee.com/abuhayat
-Tags: block, section, collection, call to action, Gutenberg block
+Tags: gutenberg blocks, block patterns, templates, section, page builder
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Section Collection helps you create websites quickly with prebuilt design sections and responsive layouts for Gutenberg.
+50+ ready-made Gutenberg section templates and block patterns. Build landing pages fast with hero, pricing, FAQ and testimonial sections — no coding.
 
 == Description ==
 
-Section Collection helps you build pages quickly using a growing library of Gutenberg sections, prebuilt sections, and ready-made sections for the WordPress block editor. Each section is professionally designed, easy to customize, and fully responsive. Whether you're creating landing pages, business sites, portfolios, or service pages, you can insert complete page sections in one click and adjust them to fit your design.
+Section Collection helps you build pages quickly using a growing library of Gutenberg sections, prebuilt sections, and ready-made sections for the WordPress block editor. Each section is professionally designed, easy to customize, and fully responsive. Whether you're creating landing pages, business sites, portfolios or service pages, you can insert complete page sections in one click and adjust them to fit your design.
 
 **[Support](https://bplugins.com/support) | [Demo](https://sectionswp.com)**
 
@@ -186,6 +186,11 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 2.0.6 - 16 September, 2026 =
+* Added a new premium section:
+1. Interactive Page-Flip Lookbook — a realistic 3D page-turn book for catalogs, lookbooks and portfolios, with a hand-rolled spine-anchored drag turn, hinge shading, click-edge and thumbnail-rail navigation, an optional zoom-and-pan overlay, full keyboard and touch parity, and a native swipe/cross-fade fallback on reduced motion, in five style presets from a classic hardcover book to a dark cinematic case.
+* Fixed: the block inserter category now uses its own identifier, so Section Collection blocks are no longer merged into another plugin's category. Existing pages are unaffected — only where the blocks appear in the inserter changes.
 
 = 2.0.5 - 12 September, 2026 =
 * Added two new premium sections:
@@ -387,6 +392,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 2.0.6 - 16 September, 2026 =
+* One new Pro section: Interactive Page-Flip Lookbook (hand-rolled 3D drag-to-turn book with hinge shading, edge/thumbnail navigation, a zoom-and-pan overlay, full keyboard/touch/reduced-motion parity, five style presets).
+* Section Collection blocks now sit in their own inserter category instead of sharing one with another plugin. Existing content is unaffected.
 
 = 2.0.5 - 12 September, 2026 =
 * Two new Pro sections: Cinematic Expanding Panels (hover/tap expand-and-squeeze panel row with autoplay, keyboard nav and five style presets) and Split-Flap Reveal Board (mechanical departure-board character-flip tiles with category tabs, arrows, auto-rotate and five style presets).

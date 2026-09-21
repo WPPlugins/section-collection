@@ -4,7 +4,7 @@
   "name": "bpsc/app-showcase-section",
   "version": "1.0.0",
   "title": "App Showcase Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Display product screenshots in realistic device frames with feature lists and multiple layouts.",
   "keywords": [
     "app",

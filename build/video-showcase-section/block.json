@@ -4,7 +4,7 @@
   "name": "bpsc/video-showcase-section",
   "version": "1.0.0",
   "title": "Video Showcase Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Video Showcase Section is a WordPress plugin for displaying videos in responsive galleries with title and description.",
   "keywords": [
     "Video Showcase Section"

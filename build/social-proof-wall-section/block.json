@@ -4,7 +4,7 @@
   "name": "bpsc/social-proof-wall-section",
   "version": "1.0.0",
   "title": "Social Proof Wall Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A social proof wall with five layouts supporting quotes, star ratings, and platform badge aggregates.",
   "keywords": [
     "testimonial wall",

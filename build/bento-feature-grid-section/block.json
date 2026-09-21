@@ -4,7 +4,7 @@
   "name": "bpsc/bento-feature-grid-section",
   "version": "1.0.0",
   "title": "Bento Feature Grid Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "An asymmetric bento-grid feature showcase with five layouts, configurable cards, icons, and stat badges.",
   "keywords": [
     "bento",

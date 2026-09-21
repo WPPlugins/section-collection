@@ -4,7 +4,7 @@
   "name": "b-blocks/faq-blocks",
   "version": "1.0.2",
   "title": "FAQ Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Address common questions to enhance user understanding.",
   "keywords": [
     "Faq",

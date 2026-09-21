@@ -4,7 +4,7 @@
   "name": "feature-details/feature-details",
   "version": "1.0.0",
   "title": "Feature Details",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A clean, customizable block to showcase a heading, description, image, and call-to-action button—perfect for highlighting key features or offers. Fully responsive and easy to use.",
   "keywords": [
     "feature-details"

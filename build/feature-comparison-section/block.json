@@ -4,7 +4,7 @@
   "name": "bpsc/feature-comparison-section",
   "version": "1.0.0",
   "title": "Feature Comparison Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A feature comparison table with tick/cross/text cells, a highlighted column, and five layout styles.",
   "keywords": [
     "comparison",

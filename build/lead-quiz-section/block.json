@@ -4,7 +4,7 @@
   "name": "bpsc/lead-quiz-section",
   "version": "1.0.0",
   "title": "Lead Quiz Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "An interactive multi-step quiz section that qualifies leads and recommends products — five layout styles.",
   "keywords": [
     "quiz",

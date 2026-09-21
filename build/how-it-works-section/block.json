@@ -4,7 +4,7 @@
   "name": "bpsc/how-it-works-section",
   "version": "1.0.0",
   "title": "How It Works Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A process walkthrough that explains how something works in 3–6 numbered steps, with five layouts.",
   "keywords": [
     "how it works",

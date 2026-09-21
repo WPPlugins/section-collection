@@ -4,7 +4,7 @@
   "name": "bpsc/storytelling-section",
   "version": "1.0.0",
   "title": "Story Telling Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Scroll-driven storytelling reveals content as you scroll, creating an interactive and engaging experience.",
   "keywords": [
     "Story Telling Section"

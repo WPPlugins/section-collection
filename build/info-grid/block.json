@@ -4,7 +4,7 @@
   "name": "info-grid/info-grid",
   "version": "1.0.0",
   "title": "Info Grid",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Info Grid displays your content beautifully in responsive, customizable, and professional grid layouts.",
   "keywords": [
     "Info Grid"

@@ -4,7 +4,7 @@
   "name": "b-blocks/team-section",
   "version": "1.0.2",
   "title": "Team Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "The Team Section highlights your team with images, titles, and brief descriptions in a compact design.",
   "keywords": [
     "team section block",

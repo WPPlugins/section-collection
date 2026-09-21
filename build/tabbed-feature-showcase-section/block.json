@@ -4,7 +4,7 @@
   "name": "bpsc/tabbed-feature-showcase-section",
   "version": "1.0.0",
   "title": "Tabbed Feature Showcase Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Five interactive tabbed layouts for showcasing product features with large screenshots or mockups.",
   "keywords": [
     "tabs",

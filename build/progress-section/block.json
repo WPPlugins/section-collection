@@ -4,7 +4,7 @@
   "name": "bpsc/progress-section",
   "version": "1.0.0",
   "title": "Progress Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A modern, responsive progress tracking section that lets users easily manage tasks, visualize completion status, and monitor overall progress with interactive controls.",
   "keywords": [
     "Progress Section"

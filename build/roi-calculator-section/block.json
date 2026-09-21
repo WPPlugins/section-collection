@@ -4,7 +4,7 @@
   "name": "bpsc/roi-calculator-section",
   "version": "1.0.0",
   "title": "ROI / Savings Calculator Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "An interactive ROI and savings calculator with configurable inputs, safe formulas, and live results.",
   "keywords": [
     "calculator",

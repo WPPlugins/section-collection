@@ -4,7 +4,7 @@
   "name": "bpsc/map-section",
   "version": "1.0.0",
   "title": "Map Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A free map section block (OpenStreetMap / Leaflet — no API key) with content overlay, markers, contact info, and a button.",
   "keywords": [
     "map",

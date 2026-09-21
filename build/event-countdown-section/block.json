@@ -4,7 +4,7 @@
   "name": "bpsc/event-countdown-section",
   "version": "1.0.0",
   "title": "Event Countdown Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A countdown-to-event section with live timer, event metadata, heading, subtitle, and CTA.",
   "keywords": [
     "countdown",

@@ -4,7 +4,7 @@
   "name": "bpsc/filterable-showcase-section",
   "version": "1.0.0",
   "title": "Filterable Showcase Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A WordPress plugin that lets you create a dynamic, filterable showcase section to display and sort content like portfolios, products, or posts by category or tags.",
   "keywords": [
     "Filterable Showcase Section"

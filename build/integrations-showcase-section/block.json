@@ -4,7 +4,7 @@
   "name": "bpsc/integrations-showcase-section",
   "version": "1.0.0",
   "title": "Integrations Showcase Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A visual directory of third-party integrations with five layouts, category filters, and hover cards.",
   "keywords": [
     "integrations",

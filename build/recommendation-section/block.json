@@ -4,7 +4,7 @@
   "name": "bpsc/recommendation-section",
   "version": "1.0.0",
   "title": "Recommendation Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A lightweight WordPress plugin that lets you easily showcase personalized recommendations to engage visitors and boost conversions.",
   "keywords": [
     "Recommendation Section"

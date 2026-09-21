@@ -4,7 +4,7 @@
   "name": "bpsc/snippet-copy-section",
   "version": "0.1.0",
   "title": "Snippet Copy section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "icon": "editor-code",
   "description": "Display code and text snippets with one-click copy to clipboard. Features multiple snippets, dark/light themes, line numbers, and polished UX.",
   "example": {

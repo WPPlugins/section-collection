@@ -4,7 +4,7 @@
   "name": "bpsc/service-section",
   "version": "1.0.0",
   "title": "Service Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Service section plugins for WordPress help you easily create, customize, and display professional service listings on your website without needing any coding.",
   "keywords": [
     "Service Section"

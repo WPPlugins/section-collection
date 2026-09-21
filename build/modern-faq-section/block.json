@@ -4,7 +4,7 @@
   "name": "scmfaqs/modern-faq-section",
   "version": "1.0.0",
   "title": "FAQ with search & filter",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Clean and responsive FAQ layout featuring expandable questions, category tabs, and a smart search function",
   "keywords": [
     "Modern FAQ Section",

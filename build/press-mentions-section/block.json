@@ -4,7 +4,7 @@
   "name": "bpsc/press-mentions-section",
   "version": "1.0.0",
   "title": "Press / Media Mentions Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Five \"As Featured In\" layouts pairing publication logos with pull-quotes and article links.",
   "keywords": [
     "press",

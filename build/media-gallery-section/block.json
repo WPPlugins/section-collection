@@ -4,7 +4,7 @@
   "name": "bpsc/media-gallery-section",
   "version": "1.0.0",
   "title": "Media Gallery Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A lightbox-enabled image gallery with five layouts, category filter pills, and responsive columns.",
   "keywords": [
     "gallery",

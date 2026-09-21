@@ -4,7 +4,7 @@
   "name": "b-blocks/ticker-plugins",
   "version": "1.0.2",
   "title": "Ticker Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Display dynamic updates or brand slogans with a scrolling ticker.",
   "keywords": [
     "Ticker Text",

@@ -4,7 +4,7 @@
   "name": "bpsc/masonry-image-carousel",
   "version": "1.2.0",
   "title": "Masonry Image Carousel",
-  "category": "bPlugins",
+  "category": "section-collection",
   "icon": "images-alt2",
   "description": "A beautiful masonry grid image carousel with auto-scrolling and customizable speed.",
   "example": {

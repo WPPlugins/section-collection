@@ -4,7 +4,7 @@
   "name": "bpsc/chart-section",
   "version": "1.0.0",
   "title": "Chart Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Chart WP is a WordPress plugin for creating and displaying charts and graphs from data.",
   "keywords": [
     "Chart Section"

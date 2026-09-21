@@ -4,7 +4,7 @@
   "name": "bpsc/counter-section",
   "version": "1.0.0",
   "title": "Counter Sectoin",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A counter section plugin for WordPress lets you easily display animated number counters that highlight key stats or achievements on your site.",
   "keywords": [
     "Counter Sectoin"

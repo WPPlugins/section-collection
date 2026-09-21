@@ -4,7 +4,7 @@
   "name": "feature-overview/feature-overview-section",
   "version": "1.0.0",
   "title": "Feature Overview Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A detailed summary showcasing the main features, functionalities, and advantages of the WordPress plugin, helping users understand how it enhances their website's performance and usability.",
   "keywords": [
     "Feature Overview Section"

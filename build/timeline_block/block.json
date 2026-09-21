@@ -4,7 +4,7 @@
   "name": "b-blocks/timeline-wpblock",
   "version": "1.0.2",
   "title": "Timeline Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "The Timeline Block is a visual component that displays a sequence of events or milestones in chronological order.",
   "keywords": [
     "Timeline Block",

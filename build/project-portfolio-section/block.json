@@ -4,7 +4,7 @@
   "name": "bpsc/project-portfolio-section",
   "version": "1.0.0",
   "title": "Project Portfolio Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Showcase agency or freelance work with five portfolio layouts, category filters, and hover overlays.",
   "keywords": [
     "portfolio",

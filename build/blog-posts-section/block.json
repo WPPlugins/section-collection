@@ -4,7 +4,7 @@
   "name": "bpsc/blog-posts-section",
   "version": "1.0.0",
   "title": "Blog Posts Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A static blog posts preview section with five layouts, category pills, post meta, and a View All CTA.",
   "keywords": [
     "blog",

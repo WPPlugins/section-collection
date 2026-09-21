@@ -4,7 +4,7 @@
   "name": "bpsc/slider-section",
   "version": "1.0.1",
   "title": "Slider Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A lightweight WordPress slider section plugin that lets you easily create and customize responsive sliders to showcase content, images, or promotions anywhere on your site.",
   "keywords": [
     "Slider Section"

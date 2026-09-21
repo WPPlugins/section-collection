@@ -4,7 +4,7 @@
   "name": "scfbs/flip-box-section",
   "version": "1.0.0",
   "title": "Flip Box Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A clean flip-box card plugin for showcasing info with stylish flip animations.",
   "keywords": [
     "Flip Box Section"

@@ -4,7 +4,7 @@
   "name": "bpsc/food-menu-section",
   "version": "1.0.0",
   "title": "Food & Restaurant Menu Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "Five restaurant and cafe menu layouts with item photos, prices, dietary badges, and category filters.",
   "keywords": [
     "menu",

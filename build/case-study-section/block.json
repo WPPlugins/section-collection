@@ -4,7 +4,7 @@
   "name": "bpsc/case-study-section",
   "version": "1.0.0",
   "title": "Case Study Section",
-  "category": "bPlugins",
+  "category": "section-collection",
   "description": "A client case-study section with logo, stats, challenge/solution/outcome narrative, quote, and CTA.",
   "keywords": [
     "case study",
