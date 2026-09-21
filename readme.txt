@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: gutenberg blocks, block patterns, templates, section, page builder
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 2.0.6
+Stable tag: 2.0.7
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -13,7 +13,7 @@ License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Section Collection helps you build pages quickly using a growing library of Gutenberg sections, prebuilt sections, and ready-made sections for the WordPress block editor. Each section is professionally designed, easy to customize, and fully responsive. Whether you're creating landing pages, business sites, portfolios or service pages, you can insert complete page sections in one click and adjust them to fit your design.
+Section Collection helps you build pages quickly using a growing library of Gutenberg sections, prebuilt sections, and ready-made sections for the WordPress block editor. Each section is professionally designed, easy to customize, and fully responsive. Whether you're creating landing pages, business sites, portfolios, or service pages, you can insert complete page sections in one click and adjust them to fit your design.
 
 **[Support](https://bplugins.com/support) | [Demo](https://sectionswp.com)**
 
@@ -186,6 +186,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 2.0.7 - 20 September, 2026 =
+* Added a new premium section:
+1. Zoom Explorer — a collection grid that morphs a clicked tile in place into a full detail pane with a GSAP Flip shared-element transition, while every other tile simultaneously compresses into a jump-between breadcrumb filmstrip, with full keyboard (roving-tabindex filmstrip, Escape-to-close), touch, and reduced-motion parity, in five style presets from a modern bento grid to a radial category wheel.
 
 = 2.0.6 - 16 September, 2026 =
 * Added a new premium section:
@@ -392,6 +396,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 2.0.7 - 20 September, 2026 =
+* One new Pro section: Zoom Explorer (GSAP Flip shared-element zoom from a collection grid into a full detail pane with a jump-between filmstrip, five style presets).
 
 = 2.0.6 - 16 September, 2026 =
 * One new Pro section: Interactive Page-Flip Lookbook (hand-rolled 3D drag-to-turn book with hinge shading, edge/thumbnail navigation, a zoom-and-pan overlay, full keyboard/touch/reduced-motion parity, five style presets).
