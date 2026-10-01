@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: gutenberg blocks, block patterns, templates, section, page builder
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 2.0.7
+Stable tag: 2.0.8
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -86,6 +86,7 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Project Portfolio Section - [Live Demo](https://sectionswp.com/demo/project-portfolio-section)| [Demo Video](https://youtu.be/J06KsalgPuw)
 - Lead Quiz Section - [Live Demo](https://sectionswp.com/demo/lead-quiz-section)| [Demo Video](https://youtu.be/-GDGPSTlCb4)
 - Announcement Bar Section - [Live Demo](https://sectionswp.com/demo/announcement-bar-section)| [Demo Video](https://youtu.be/WjLB7iGYTyQ)
+- Footer Section - a modular site footer with a brand block, nested link columns, social icons, an auto-updating copyright bar, and an optional back-to-top button, in five style presets.
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
@@ -186,6 +187,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 2.0.8 - 1 October, 2026 =
+* Added a new free section:
+1. Footer Section — a modular site footer with a brand block, nested link columns (with a sortable list of links inside each column), social icons, an auto-updating copyright bar, and an optional back-to-top button, in five style presets from a classic 4-column layout to a boxed card footer.
 
 = 2.0.7 - 20 September, 2026 =
 * Added a new premium section:
@@ -396,6 +401,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 2.0.8 - 1 October, 2026 =
+* One new free section: Footer Section (brand block, nested link columns, social icons, auto-updating copyright bar, optional back-to-top button, five style presets).
 
 = 2.0.7 - 20 September, 2026 =
 * One new Pro section: Zoom Explorer (GSAP Flip shared-element zoom from a collection grid into a full detail pane with a jump-between filmstrip, five style presets).

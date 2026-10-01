@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Section Collection
  * Description: A versatile section collection plugin featuring essential UI blocks to craft impactful, engaging, and user-centric web pages.
- * Version: 2.0.7
+ * Version: 2.0.8
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -59,7 +59,7 @@ $bpsc_host     = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslas
 $bpsc_is_local = $bpsc_host && ( preg_match( '/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', $bpsc_host ) || preg_match( '/\.(local|test)(:\d+)?$/', $bpsc_host ) );
 // Real plugin version (for display). BPSC_VERSION is the asset cache-bust
 // token — it becomes time() locally so dev builds always reload.
-define( 'BPSC_PLUGIN_VERSION', '2.0.7' );
+define( 'BPSC_PLUGIN_VERSION', '2.0.8' );
 define( 'BPSC_VERSION', $bpsc_is_local ? (string) time() : BPSC_PLUGIN_VERSION );
 define( 'BPSC_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPSC_DIR_PATH', plugin_dir_path( __FILE__ ) );
@@ -215,7 +215,7 @@ if( !class_exists( 'BPSCPlugin' ) ){
 		}
 
 		function onInit(){
-			$blocks =['testimonial_block', 'timeline_block', 'ticker', 'about-us', 'team-section', 'faq', 'call-to-actions', 'info-list-block', 'hero-section', 'pricing-table-section', 'feature-details', 'info-grid', 'feature-overview-section', 'modern-faq-section', "money-back-guarantee-card", "flip-box-section", "service-section", "counter-section", "fancy-image-box-section", "floating-image-section", "brand-sponsor-section", "slider-section", "mission-and-vision-section", "masonry-image-carousel", "multi-tab-timeline-section", "image-comparison-section", "video-showcase-section", "chart-section", "progress-section", "storytelling-section", "recommendation-section", "filterable-showcase-section", "carousel-testimonial-section", "resource-download-section","snippet-copy-section", "floating-cta-section", "orbiting-team-section", "map-section", "schedule-section", "how-it-works-section", "open-positions-section", "pricing-toggle-section", "social-proof-wall-section", "awards-recognition-section", "tabbed-feature-showcase-section", "food-menu-section", "roi-calculator-section", "press-mentions-section", "project-portfolio-section", "lead-quiz-section", "announcement-bar-section"];
+			$blocks =['testimonial_block', 'timeline_block', 'ticker', 'about-us', 'team-section', 'faq', 'call-to-actions', 'info-list-block', 'hero-section', 'pricing-table-section', 'feature-details', 'info-grid', 'feature-overview-section', 'modern-faq-section', "money-back-guarantee-card", "flip-box-section", "service-section", "counter-section", "fancy-image-box-section", "floating-image-section", "brand-sponsor-section", "slider-section", "mission-and-vision-section", "masonry-image-carousel", "multi-tab-timeline-section", "image-comparison-section", "video-showcase-section", "chart-section", "progress-section", "storytelling-section", "recommendation-section", "filterable-showcase-section", "carousel-testimonial-section", "resource-download-section","snippet-copy-section", "floating-cta-section", "orbiting-team-section", "map-section", "schedule-section", "how-it-works-section", "open-positions-section", "pricing-toggle-section", "social-proof-wall-section", "awards-recognition-section", "tabbed-feature-showcase-section", "food-menu-section", "roi-calculator-section", "press-mentions-section", "project-portfolio-section", "lead-quiz-section", "announcement-bar-section", "footer-section"];
 			// Sections turned off from the dashboard Blocks page are skipped.
 			$disabled = (array) get_option( 'bpscDisabledBlocks', [] );
 
