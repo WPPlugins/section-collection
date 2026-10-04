@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: gutenberg blocks, block patterns, templates, section, page builder
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 2.0.8
+Stable tag: 2.0.9
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -187,6 +187,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 2.0.9 - 4 October, 2026 =
+* Added a new premium section:
+1. Hover Reveal Index — an oversized editorial index where hovering or focusing a row dims the rest and a preview image chases the cursor with spring lag, velocity skew and a clip-path reveal, with a tap-to-expand touch fallback, full keyboard and reduced-motion support, in five style presets from a cursor-follow portfolio list to a marquee image-burst.
 
 = 2.0.8 - 1 October, 2026 =
 * Added a new free section:
@@ -401,6 +405,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 2.0.9 - 4 October, 2026 =
+* One new Pro section: Hover Reveal Index (oversized hover list with a cursor-chasing image preview, tap-to-expand on touch, five style presets).
 
 = 2.0.8 - 1 October, 2026 =
 * One new free section: Footer Section (brand block, nested link columns, social icons, auto-updating copyright bar, optional back-to-top button, five style presets).
