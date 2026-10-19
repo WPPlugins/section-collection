@@ -82,7 +82,7 @@
           "title": "Uptime",
           "description": "Guaranteed SLA across all regions.",
           "stat": "99.9%",
-          "statLabel": "uptime SLA",
+          "statLabel": "UPTIME SLA",
           "accentColor": "#10b981",
           "url": "",
           "newTab": false
@@ -112,7 +112,7 @@
           "title": "Teams",
           "description": "",
           "stat": "50K+",
-          "statLabel": "active teams",
+          "statLabel": "ACTIVE TEAMS",
           "accentColor": "#8b5cf6",
           "url": "",
           "newTab": false

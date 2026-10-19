@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: gutenberg blocks, block patterns, templates, section, page builder
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 2.0.9
+Stable tag: 2.0.10
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -86,6 +86,7 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Project Portfolio Section - [Live Demo](https://sectionswp.com/demo/project-portfolio-section)| [Demo Video](https://youtu.be/J06KsalgPuw)
 - Lead Quiz Section - [Live Demo](https://sectionswp.com/demo/lead-quiz-section)| [Demo Video](https://youtu.be/-GDGPSTlCb4)
 - Announcement Bar Section - [Live Demo](https://sectionswp.com/demo/announcement-bar-section)| [Demo Video](https://youtu.be/WjLB7iGYTyQ)
+- Newsletter Section - an email signup form that saves subscribers to your site (or posts to Mailchimp, ConvertKit, Brevo or MailerLite), with optional name and consent fields, benefits list, social proof and five style presets.
 - Footer Section - a modular site footer with a brand block, nested link columns, social icons, an auto-updating copyright bar, and an optional back-to-top button, in five style presets.
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
@@ -186,7 +187,17 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 5. Style 4
 
 
+== Privacy ==
+
+Section Collection only stores personal data when a visitor submits a form built with one of its sections (for example the Newsletter section). When that happens the plugin stores the email address, an optional name, a consent flag, the page the form was on, the date, and an internal id of the form block. IP addresses are never stored (the rate limiter only keeps a short-lived hashed value). The data stays in your own site database (table `bpsc_entries`) and is never sent to any third party by the plugin. If you turn on the Newsletter section option "Email me when someone subscribes", the subscriber email, name and page are emailed to the recipient you choose (the site admin by default) through your site mail setup. If you set the Newsletter section to an external provider (Mailchimp, ConvertKit, Brevo, MailerLite and similar), the visitor submits the form directly to the provider address you configure, so the data goes to that provider under its own privacy policy and Section Collection stores nothing. Submissions can be viewed, exported and deleted under Section Collection > Newsletters (the menu appears while the Newsletter section is enabled on the Blocks page; with several form sections it is called Submissions), and they are included in WordPress Tools > Export Personal Data and Tools > Erase Personal Data. Stored submissions are kept when the plugin is deleted unless you enable "Delete all submissions when the plugin is deleted" on that page.
+
 == Changelog ==
+
+= 2.0.10 - 8 October, 2026 =
+* Added a new free section: Newsletter Section — an email signup block that saves subscribers to Section Collection > Newsletters (optional admin email notification, external provider mode for Mailchimp, ConvertKit, Brevo and MailerLite), with honeypot, rate limiting, accessible form states and five style presets from a centered classic to a slim strip.
+* Improved: Submissions only keep a source URL that belongs to your own site, and the rate limiter can use the real visitor IP behind a proxy or CDN through the `bpsc_client_ip` filter.
+* New: Newsletters page (Section Collection > Newsletters, shown while the Newsletter section is enabled) to view, search, export (CSV) and delete form submissions stored by Section Collection sections.
+* Changed: sections no longer force uppercase or capitalized text with CSS — text now always displays exactly as you type it (Text Transform defaults to none). Default labels that were designed in capitals (badges, eyebrows, tags) are now written in capitals instead. If an existing label on your site relied on the old automatic uppercase, retype it in capitals or set Text Transform in the Typography control.
 
 = 2.0.9 - 4 October, 2026 =
 * Added a new premium section:
@@ -405,6 +416,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 2.0.10 - 8 October, 2026 =
+* One new free section: Newsletter Section (email signup saved to Section Collection > Newsletters, optional admin notification, external provider mode, five style presets).
+* Text now displays exactly as typed: sections no longer force uppercase with CSS. Labels that relied on the automatic uppercase may need retyping in capitals.
 
 = 2.0.9 - 4 October, 2026 =
 * One new Pro section: Hover Reveal Index (oversized hover list with a cursor-chasing image preview, tap-to-expand on touch, five style presets).

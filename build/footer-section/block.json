@@ -68,7 +68,7 @@
       "default": [
         {
           "id": "col-1",
-          "heading": "Product",
+          "heading": "PRODUCT",
           "links": [
             {
               "id": "l1",
@@ -92,7 +92,7 @@
         },
         {
           "id": "col-2",
-          "heading": "Company",
+          "heading": "COMPANY",
           "links": [
             {
               "id": "l4",
@@ -116,7 +116,7 @@
         },
         {
           "id": "col-3",
-          "heading": "Resources",
+          "heading": "RESOURCES",
           "links": [
             {
               "id": "l7",
@@ -425,7 +425,7 @@
             "mobile": 14
           },
           "lineHeight": "1.4",
-          "textTransform": "uppercase",
+          "textTransform": "none",
           "letterSpace": "0.04em"
         }
       }

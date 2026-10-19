@@ -48,7 +48,7 @@
     "clientInfo": {
       "type": "object",
       "default": {
-        "name": "Acme Corporation",
+        "name": "ACME CORPORATION",
         "industry": "SaaS · Series B",
         "logo": {
           "url": "",

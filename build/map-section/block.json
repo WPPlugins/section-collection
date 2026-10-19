@@ -76,7 +76,7 @@
       "type": "object",
       "default": {
         "show": true,
-        "badge": "Visit Us",
+        "badge": "VISIT US",
         "showBadge": true,
         "title": "Get in Touch",
         "titleTag": "h2",

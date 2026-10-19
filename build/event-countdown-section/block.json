@@ -32,7 +32,7 @@
         "subtitle": "We're working hard on something amazing. Be the first to know when we launch.",
         "targetDate": "2027-01-01T00:00:00",
         "timezone": "UTC",
-        "eventLabel": "Event starts in",
+        "eventLabel": "EVENT STARTS IN",
         "eventName": "Product Launch 2027",
         "eventLocation": "Online — Worldwide",
         "btnOneText": "Get Early Access",
@@ -64,10 +64,10 @@
         "showHours": true,
         "showMinutes": true,
         "showSeconds": true,
-        "daysLabel": "Days",
-        "hoursLabel": "Hours",
-        "minutesLabel": "Minutes",
-        "secondsLabel": "Seconds",
+        "daysLabel": "DAYS",
+        "hoursLabel": "HOURS",
+        "minutesLabel": "MINUTES",
+        "secondsLabel": "SECONDS",
         "separator": ":"
       }
     },

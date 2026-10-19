@@ -146,21 +146,21 @@
         },
         {
           "id": "rb2",
-          "platform": "Capterra",
+          "platform": "CAPTERRA",
           "score": "4.8",
           "reviewCount": "930",
           "outOf": "5"
         },
         {
           "id": "rb3",
-          "platform": "Trustpilot",
+          "platform": "TRUSTPILOT",
           "score": "4.7",
           "reviewCount": "3,100",
           "outOf": "5"
         },
         {
           "id": "rb4",
-          "platform": "Product Hunt",
+          "platform": "PRODUCT HUNT",
           "score": "#1",
           "reviewCount": "680 upvotes",
           "outOf": ""

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Section Collection
  * Description: A versatile section collection plugin featuring essential UI blocks to craft impactful, engaging, and user-centric web pages.
- * Version: 2.0.9
+ * Version: 2.0.10
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -59,7 +59,7 @@ $bpsc_host     = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslas
 $bpsc_is_local = $bpsc_host && ( preg_match( '/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', $bpsc_host ) || preg_match( '/\.(local|test)(:\d+)?$/', $bpsc_host ) );
 // Real plugin version (for display). BPSC_VERSION is the asset cache-bust
 // token — it becomes time() locally so dev builds always reload.
-define( 'BPSC_PLUGIN_VERSION', '2.0.9' );
+define( 'BPSC_PLUGIN_VERSION', '2.0.10' );
 define( 'BPSC_VERSION', $bpsc_is_local ? (string) time() : BPSC_PLUGIN_VERSION );
 define( 'BPSC_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPSC_DIR_PATH', plugin_dir_path( __FILE__ ) );
@@ -187,11 +187,42 @@ function sc_can_use_section( $addon_id = 0 ) {
 // Admin dashboard (top-level menu + React SPA).
 require_once BPSC_DIR_PATH . 'includes/Dashboard.php';
 
+// Data foundation: shared entries table, module registry, REST API, privacy
+// tools and the Submissions admin page.
+require_once BPSC_DIR_PATH . 'includes/Data/Entries.php';
+// Opt-in data cleanup on plugin deletion (no uninstall.php — see BPSCEntries::uninstall()).
+add_action( 'uninstall_' . plugin_basename( __FILE__ ), [ 'BPSCEntries', 'uninstall' ] );
+// WordPress only fires `uninstall_{plugin}` when the plugin has an uninstall
+// callback on record. Register ours once, and ONLY if none exists, so a
+// callback registered by the Freemius SDK is never overwritten.
+add_action(
+	'admin_init',
+	function () {
+		$bpsc_basename  = plugin_basename( BPSC_DIR_PATH . 'section-collection.php' );
+		$bpsc_callbacks = (array) get_option( 'uninstall_plugins', [] );
+		if ( empty( $bpsc_callbacks[ $bpsc_basename ] ) ) {
+			register_uninstall_hook( BPSC_DIR_PATH . 'section-collection.php', [ 'BPSCEntries', 'uninstall' ] );
+		}
+	}
+);
+require_once BPSC_DIR_PATH . 'includes/Data/Module.php';
+require_once BPSC_DIR_PATH . 'includes/Data/Modules/Newsletter.php';
+require_once BPSC_DIR_PATH . 'includes/Data/Registry.php';
+require_once BPSC_DIR_PATH . 'includes/Data/RestController.php';
+require_once BPSC_DIR_PATH . 'includes/Data/Privacy.php';
+require_once BPSC_DIR_PATH . 'includes/Data/NewsletterNotify.php';
+require_once BPSC_DIR_PATH . 'includes/Submissions.php';
+new BPSCRestController();
+new BPSCPrivacy();
+new BPSCNewsletterNotify();
+register_activation_hook( __FILE__, [ 'BPSCEntries', 'install' ] );
+
 // Template Library (editor toolbar browser + bBlocks dependency manager).
 require_once BPSC_DIR_PATH . 'includes/Templates/Templates.php';
 
 // Premium-only files. These are stripped from the free wordpress.org build
-// (see // so the free build never fatals on a missing file.
+// (see @fs_premium_only in the header), so guard each require with file_exists
+// so the free build never fatals on a missing file.
 if ( file_exists( BPSC_DIR_PATH . 'includes/pro/pro-blocks.php' ) ) {
 	require_once BPSC_DIR_PATH . 'includes/pro/pro-blocks.php';
 }
@@ -215,7 +246,7 @@ if( !class_exists( 'BPSCPlugin' ) ){
 		}
 
 		function onInit(){
-			$blocks =['testimonial_block', 'timeline_block', 'ticker', 'about-us', 'team-section', 'faq', 'call-to-actions', 'info-list-block', 'hero-section', 'pricing-table-section', 'feature-details', 'info-grid', 'feature-overview-section', 'modern-faq-section', "money-back-guarantee-card", "flip-box-section", "service-section", "counter-section", "fancy-image-box-section", "floating-image-section", "brand-sponsor-section", "slider-section", "mission-and-vision-section", "masonry-image-carousel", "multi-tab-timeline-section", "image-comparison-section", "video-showcase-section", "chart-section", "progress-section", "storytelling-section", "recommendation-section", "filterable-showcase-section", "carousel-testimonial-section", "resource-download-section","snippet-copy-section", "floating-cta-section", "orbiting-team-section", "map-section", "schedule-section", "how-it-works-section", "open-positions-section", "pricing-toggle-section", "social-proof-wall-section", "awards-recognition-section", "tabbed-feature-showcase-section", "food-menu-section", "roi-calculator-section", "press-mentions-section", "project-portfolio-section", "lead-quiz-section", "announcement-bar-section", "footer-section"];
+			$blocks =['testimonial_block', 'timeline_block', 'ticker', 'about-us', 'team-section', 'faq', 'call-to-actions', 'info-list-block', 'hero-section', 'pricing-table-section', 'feature-details', 'info-grid', 'feature-overview-section', 'modern-faq-section', "money-back-guarantee-card", "flip-box-section", "service-section", "counter-section", "fancy-image-box-section", "floating-image-section", "brand-sponsor-section", "slider-section", "mission-and-vision-section", "masonry-image-carousel", "multi-tab-timeline-section", "image-comparison-section", "video-showcase-section", "chart-section", "progress-section", "storytelling-section", "recommendation-section", "filterable-showcase-section", "carousel-testimonial-section", "resource-download-section","snippet-copy-section", "floating-cta-section", "orbiting-team-section", "map-section", "schedule-section", "how-it-works-section", "open-positions-section", "pricing-toggle-section", "social-proof-wall-section", "awards-recognition-section", "tabbed-feature-showcase-section", "food-menu-section", "roi-calculator-section", "press-mentions-section", "project-portfolio-section", "lead-quiz-section", "announcement-bar-section", "footer-section", "newsletter-section"];
 			// Sections turned off from the dashboard Blocks page are skipped.
 			$disabled = (array) get_option( 'bpscDisabledBlocks', [] );
 

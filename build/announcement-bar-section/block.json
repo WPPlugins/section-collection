@@ -103,7 +103,7 @@
             "tablet": 11,
             "mobile": 10
           },
-          "textTransform": "uppercase",
+          "textTransform": "none",
           "lineHeight": "1"
         }
       }

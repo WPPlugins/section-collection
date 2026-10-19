@@ -68,7 +68,8 @@ if ( ! class_exists( 'BPSCDashboard' ) ) {
 		}
 
 		public function adminEnqueueScripts( $hook ) {
-			if ( ! is_string( $hook ) || false === strpos( $hook, 'section-collection' ) ) {
+			// Dashboard page only — the Submissions submenu has its own bundle.
+			if ( 'toplevel_page_section-collection' !== $hook ) {
 				return;
 			}
 

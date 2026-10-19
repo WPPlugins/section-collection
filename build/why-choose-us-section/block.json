@@ -101,8 +101,8 @@
     "comparisonConfig": {
       "type": "object",
       "default": {
-        "usLabel": "Us",
-        "themLabel": "Others",
+        "usLabel": "US",
+        "themLabel": "OTHERS",
         "heading": "How We Stack Up"
       }
     },

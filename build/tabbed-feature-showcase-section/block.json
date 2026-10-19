@@ -55,7 +55,7 @@
           "tabIcon": "dashboard",
           "badge": "",
           "panelTitle": "Get a bird's-eye view of everything",
-          "panelSubtitle": "Real-time metrics at a glance",
+          "panelSubtitle": "REAL-TIME METRICS AT A GLANCE",
           "panelDescription": "Your entire workspace at a glance. Customise widgets, pin key metrics, and act without leaving the overview.",
           "panelBullets": [
             {
@@ -86,7 +86,7 @@
           "tabIcon": "analytics",
           "badge": "New",
           "panelTitle": "Data that actually helps you decide",
-          "panelSubtitle": "Insights without the complexity",
+          "panelSubtitle": "INSIGHTS WITHOUT THE COMPLEXITY",
           "panelDescription": "Deep-dive into trends, cohorts, and funnels without a data science degree.",
           "panelBullets": [
             {
@@ -117,7 +117,7 @@
           "tabIcon": "automation",
           "badge": "",
           "panelTitle": "Let the product do the work",
-          "panelSubtitle": "No-code workflow builder",
+          "panelSubtitle": "NO-CODE WORKFLOW BUILDER",
           "panelDescription": "Build no-code workflows that trigger on any event — no engineering ticket required.",
           "panelBullets": [
             {

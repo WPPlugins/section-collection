@@ -26,7 +26,7 @@
     "content": {
       "type": "object",
       "default": {
-        "badgeText": "What's New",
+        "badgeText": "WHAT'S NEW",
         "title": "Product Updates",
         "subtitle": "Follow along as we ship new features, fix bugs, and improve performance."
       }
@@ -57,13 +57,13 @@
           "tags": [
             {
               "id": "t1",
-              "label": "New",
+              "label": "NEW",
               "type": "new",
               "customColor": ""
             },
             {
               "id": "t2",
-              "label": "Improved",
+              "label": "IMPROVED",
               "type": "improved",
               "customColor": ""
             }
@@ -85,7 +85,7 @@
           "tags": [
             {
               "id": "t3",
-              "label": "Fixed",
+              "label": "FIXED",
               "type": "fixed",
               "customColor": ""
             }
@@ -107,13 +107,13 @@
           "tags": [
             {
               "id": "t4",
-              "label": "New",
+              "label": "NEW",
               "type": "new",
               "customColor": ""
             },
             {
               "id": "t5",
-              "label": "Security",
+              "label": "SECURITY",
               "type": "security",
               "customColor": ""
             }
@@ -135,13 +135,13 @@
           "tags": [
             {
               "id": "t6",
-              "label": "Improved",
+              "label": "IMPROVED",
               "type": "improved",
               "customColor": ""
             },
             {
               "id": "t7",
-              "label": "Deprecated",
+              "label": "DEPRECATED",
               "type": "deprecated",
               "customColor": ""
             }

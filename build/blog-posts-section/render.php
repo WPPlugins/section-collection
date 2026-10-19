@@ -48,7 +48,9 @@ while ( $bpsc_query->have_posts() ) {
 	foreach ( $bpsc_taxonomies as $bpsc_tax ) {
 		$bpsc_terms = get_the_terms( $bpsc_post_id, $bpsc_tax );
 		if ( ! empty( $bpsc_terms ) && ! is_wp_error( $bpsc_terms ) ) {
-			$bpsc_category_name = $bpsc_terms[0]->name;
+			// Uppercase the term name for the category-pill look (decode entities first so they survive).
+			$bpsc_category_name = wp_specialchars_decode( $bpsc_terms[0]->name, ENT_QUOTES );
+			$bpsc_category_name = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $bpsc_category_name, 'UTF-8' ) : strtoupper( $bpsc_category_name );
 			break;
 		}
 	}
