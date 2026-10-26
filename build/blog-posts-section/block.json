@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "title": "Blog Posts Section",
   "category": "section-collection",
-  "description": "A static blog posts preview section with five layouts, category pills, post meta, and a View All CTA.",
+  "description": "Show your latest blog posts in five polished layouts — card grid, featured + list, dark rows, bento overlay and minimal editorial.",
   "keywords": [
     "blog",
     "posts",
@@ -37,9 +37,9 @@
     "content": {
       "type": "object",
       "default": {
-        "badgeText": "FROM THE BLOG",
-        "title": "Latest Articles",
-        "subtitle": "Insights, updates and stories from our team."
+        "badgeText": "From the blog",
+        "title": "Latest articles",
+        "subtitle": "Ideas, product updates and practical guides from our team."
       }
     },
     "elements": {
@@ -75,10 +75,14 @@
         "gap": {
           "desktop": "32px",
           "tablet": "24px",
-          "mobile": "20px"
+          "mobile": "24px"
         },
         "contentAlign": "center",
-        "maxWidth": "1200px"
+        "maxWidth": {
+          "desktop": "1200px",
+          "tablet": "",
+          "mobile": ""
+        }
       }
     },
     "titleStyle": {
@@ -88,14 +92,14 @@
         "typo": {
           "fontCategory": "sans-serif",
           "fontFamily": "Default",
-          "fontWeight": 800,
+          "fontWeight": 700,
           "isUploadFont": true,
           "fontSize": {
-            "desktop": 42,
-            "tablet": 34,
-            "mobile": 28
+            "desktop": 44,
+            "tablet": 36,
+            "mobile": 30
           },
-          "lineHeight": "1.2"
+          "lineHeight": "1.15"
         }
       }
     },
@@ -110,32 +114,32 @@
           "isUploadFont": true,
           "fontSize": {
             "desktop": 18,
-            "tablet": 16,
-            "mobile": 15
+            "tablet": 17,
+            "mobile": 16
           },
-          "lineHeight": "1.65"
+          "lineHeight": "1.6"
         }
       }
     },
     "badgeStyle": {
       "type": "object",
       "default": {
-        "backgroundColor": "#ede9fe",
-        "textColor": "#6366f1",
+        "backgroundColor": "#eef2ff",
+        "textColor": "#4338ca",
         "borderRadius": {
-          "top": "20px",
-          "right": "20px",
-          "bottom": "20px",
-          "left": "20px"
+          "top": "999px",
+          "right": "999px",
+          "bottom": "999px",
+          "left": "999px"
         },
         "typo": {
           "fontCategory": "sans-serif",
           "fontFamily": "Default",
-          "fontWeight": 700,
+          "fontWeight": 600,
           "isUploadFont": true,
           "fontSize": {
-            "desktop": 12,
-            "tablet": 12,
+            "desktop": 13,
+            "tablet": 13,
             "mobile": 12
           }
         }
@@ -146,22 +150,21 @@
       "default": {
         "bg": "#ffffff",
         "borderColor": "#e2e8f0",
-        "borderRadius": "12px",
-        "shadow": "0 2px 12px rgba(0,0,0,0.06)",
-        "categoryBg": "#ede9fe",
-        "categoryColor": "#6366f1",
+        "borderRadius": "16px",
+        "categoryBg": "#eef2ff",
+        "categoryColor": "#4338ca",
         "titleColor": "#0f172a",
         "excerptColor": "#475569",
-        "metaColor": "#94a3b8",
+        "metaColor": "#64748b",
         "titleTypo": {
           "fontCategory": "sans-serif",
           "fontFamily": "Default",
-          "fontWeight": 700,
+          "fontWeight": 600,
           "isUploadFont": true,
           "fontSize": {
-            "desktop": 18,
-            "tablet": 17,
-            "mobile": 16
+            "desktop": 20,
+            "tablet": 19,
+            "mobile": 18
           },
           "lineHeight": "1.35"
         },
@@ -171,16 +174,27 @@
           "fontWeight": 400,
           "isUploadFont": true,
           "fontSize": {
-            "desktop": 14,
-            "tablet": 14,
-            "mobile": 14
+            "desktop": 15,
+            "tablet": 15,
+            "mobile": 15
           },
-          "lineHeight": "1.6"
+          "lineHeight": "1.65"
         },
         "metaTypo": {
           "fontCategory": "sans-serif",
           "fontFamily": "Default",
-          "fontWeight": 400,
+          "fontWeight": 500,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 13,
+            "tablet": 13,
+            "mobile": 13
+          }
+        },
+        "categoryTypo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
           "isUploadFont": true,
           "fontSize": {
             "desktop": 12,
@@ -188,27 +202,43 @@
             "mobile": 12
           }
         },
-        "categoryTypo": {
-          "fontCategory": "sans-serif",
-          "fontFamily": "Default",
-          "fontWeight": 700,
-          "isUploadFont": true,
-          "fontSize": {
-            "desktop": 11,
-            "tablet": 11,
-            "mobile": 11
-          }
-        }
+        "overlayColor": "#020617"
       }
+    },
+    "cardShadow": {
+      "type": "array",
+      "default": [
+        {
+          "hOffset": "0px",
+          "vOffset": "1px",
+          "blur": "2px",
+          "spreed": "0px",
+          "color": "rgba(15,23,42,0.04)",
+          "isInset": false
+        },
+        {
+          "hOffset": "0px",
+          "vOffset": "4px",
+          "blur": "16px",
+          "spreed": "-4px",
+          "color": "rgba(15,23,42,0.08)",
+          "isInset": false
+        }
+      ]
     },
     "viewAllBtnStyle": {
       "type": "object",
       "default": {
-        "color": "#6366f1",
-        "bg": "transparent",
-        "borderColor": "#6366f1",
+        "color": "#ffffff",
+        "bg": "#0f172a",
+        "borderColor": "#0f172a",
         "hoverColor": "#ffffff",
-        "hoverBg": "#6366f1",
+        "hoverBg": "#4338ca",
+        "bgType": "solid",
+        "gradient": "linear-gradient(135deg,#4338ca 0%,#7c3aed 100%)",
+        "hoverBgType": "solid",
+        "hoverGradient": "linear-gradient(135deg,#4338ca 0%,#7c3aed 100%)",
+        "hoverBorderColor": "#4338ca",
         "typo": {
           "fontCategory": "sans-serif",
           "fontFamily": "Default",
@@ -217,7 +247,7 @@
           "fontSize": {
             "desktop": 15,
             "tablet": 15,
-            "mobile": 14
+            "mobile": 15
           }
         }
       }
@@ -239,22 +269,42 @@
         },
         "padding": {
           "desktop": {
-            "top": "80px",
+            "top": "96px",
             "right": "24px",
-            "bottom": "80px",
+            "bottom": "96px",
             "left": "24px"
           },
           "tablet": {
-            "top": "60px",
-            "right": "20px",
-            "bottom": "60px",
-            "left": "20px"
+            "top": "72px",
+            "right": "24px",
+            "bottom": "72px",
+            "left": "24px"
           },
           "mobile": {
-            "top": "48px",
+            "top": "56px",
             "right": "16px",
-            "bottom": "48px",
+            "bottom": "56px",
             "left": "16px"
+          }
+        },
+        "margin": {
+          "desktop": {
+            "top": "0px",
+            "right": "0px",
+            "bottom": "0px",
+            "left": "0px"
+          },
+          "tablet": {
+            "top": "0px",
+            "right": "0px",
+            "bottom": "0px",
+            "left": "0px"
+          },
+          "mobile": {
+            "top": "0px",
+            "right": "0px",
+            "bottom": "0px",
+            "left": "0px"
           }
         }
       }

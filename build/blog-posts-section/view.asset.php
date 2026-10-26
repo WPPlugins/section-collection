@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('react', 'react-dom', 'wp-element', 'wp-i18n'), 'version' => '30d5bff28f7d7d1443cb');
+<?php return array('dependencies' => array('react', 'react-dom', 'wp-html-entities', 'wp-i18n'), 'version' => '68b4e0eae61f9f33ab63');

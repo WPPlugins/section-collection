@@ -51,54 +51,54 @@
         {
           "id": "img-1",
           "mediaId": 0,
-          "url": "",
-          "alt": "Gallery image 1",
-          "caption": "Creative workspace",
+          "url": "https://images.pexels.com/photos/1310522/pexels-photo-1310522.jpeg",
+          "alt": "Product design mockups on a desk",
+          "caption": "Product design",
           "category": "Design",
           "imageLink": ""
         },
         {
           "id": "img-2",
           "mediaId": 0,
-          "url": "",
-          "alt": "Gallery image 2",
-          "caption": "Team meeting",
+          "url": "https://images.pexels.com/photos/1287145/pexels-photo-1287145.jpeg",
+          "alt": "Behind the scenes of a film shoot",
+          "caption": "Motion and film",
           "category": "Photography",
           "imageLink": ""
         },
         {
           "id": "img-3",
           "mediaId": 0,
-          "url": "",
-          "alt": "Gallery image 3",
-          "caption": "App interface",
+          "url": "https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg",
+          "alt": "Brand identity stationery set",
+          "caption": "Brand identity",
           "category": "Development",
           "imageLink": ""
         },
         {
           "id": "img-4",
           "mediaId": 0,
-          "url": "",
-          "alt": "Gallery image 4",
-          "caption": "Brand shoot",
+          "url": "https://images.pexels.com/photos/1114897/pexels-photo-1114897.jpeg",
+          "alt": "Website design shown on screens",
+          "caption": "Web experiences",
           "category": "Design",
           "imageLink": ""
         },
         {
           "id": "img-5",
           "mediaId": 0,
-          "url": "",
-          "alt": "Gallery image 5",
-          "caption": "Product launch event",
+          "url": "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg",
+          "alt": "Interface design in progress",
+          "caption": "Interface study",
           "category": "Photography",
           "imageLink": ""
         },
         {
           "id": "img-6",
           "mediaId": 0,
-          "url": "",
-          "alt": "Gallery image 6",
-          "caption": "Code review session",
+          "url": "https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg",
+          "alt": "Creative studio session",
+          "caption": "Studio session",
           "category": "Development",
           "imageLink": ""
         }
