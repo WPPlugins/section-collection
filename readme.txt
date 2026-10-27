@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: gutenberg blocks, block patterns, templates, section, page builder
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 2.0.11
+Stable tag: 2.0.12
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -193,6 +193,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 Section Collection only stores personal data when a visitor submits a form built with one of its sections (for example the Newsletter section). When that happens the plugin stores the email address, an optional name, a consent flag, the page the form was on, the date, and an internal id of the form block. IP addresses are never stored (the rate limiter only keeps a short-lived hashed value). The data stays in your own site database (table `bpsc_entries`) and is never sent to any third party by the plugin. If you turn on the Newsletter section option "Email me when someone subscribes", the subscriber email, name and page are emailed to the recipient you choose (the site admin by default) through your site mail setup. If you set the Newsletter section to an external provider (Mailchimp, ConvertKit, Brevo, MailerLite and similar), the visitor submits the form directly to the provider address you configure, so the data goes to that provider under its own privacy policy and Section Collection stores nothing. Submissions can be viewed, exported and deleted under Section Collection > Newsletters (the menu appears while the Newsletter section is enabled on the Blocks page; with several form sections it is called Submissions), and they are included in WordPress Tools > Export Personal Data and Tools > Erase Personal Data. Stored submissions are kept when the plugin is deleted unless you enable "Delete all submissions when the plugin is deleted" on that page.
 
 == Changelog ==
+
+= 2.0.12 - 27 October, 2026 =
+* Added a new premium section:
+1. Stacking Cards Scroll Deck — full-width cards that pin and stack over each other as visitors scroll, with scale, dim, blur and fan-out depth effects on the covered cards, a clickable progress rail with a live counter, native scroll (no scroll hijacking), a plain-list fallback for reduced motion and an optional one on phones, in five style presets from a classic overlap to frosted glass.
 
 = 2.0.11 - 26 October, 2026 =
 * Added a new free section:
@@ -421,6 +425,9 @@ Section Collection only stores personal data when a visitor submits a form built
 
 
 == Upgrade Notice ==
+
+= 2.0.12 - 27 October, 2026 =
+* One new Pro section: Stacking Cards Scroll Deck (full-width cards that pin and stack as you scroll with depth effects and a progress rail, five style presets).
 
 = 2.0.11 - 26 October, 2026 =
 * One new free section: Donation Campaign Section (goal meter, preset amounts and a Donate button linking to your payment page, four style presets; no payments handled or data stored).
