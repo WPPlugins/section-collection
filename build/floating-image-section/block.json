@@ -43,16 +43,16 @@
               "left": "0px"
             },
             "tablet": {
-              "top": "0px",
-              "right": "0px",
-              "bottom": "0px",
-              "left": "0px"
+              "top": "40px",
+              "right": "24px",
+              "bottom": "40px",
+              "left": "24px"
             },
             "mobile": {
-              "top": "0px",
-              "right": "0px",
-              "bottom": "0px",
-              "left": "0px"
+              "top": "32px",
+              "right": "16px",
+              "bottom": "32px",
+              "left": "16px"
             }
           },
           "minHeight": {
@@ -73,11 +73,23 @@
     },
     "image": {
       "type": "string",
-      "default": "https://templates.bplugins.com/wp-content/uploads/2025/12/japay_bg.jpg"
+      "default": "bpsc-asset:images/defaults/japay-bg.webp"
     },
     "align": {
       "type": "string",
       "default": "full"
+    },
+    "bgColor": {
+      "type": "string",
+      "default": ""
+    },
+    "overlay": {
+      "type": "string",
+      "default": ""
+    },
+    "motion": {
+      "type": "number",
+      "default": 20
     }
   },
   "supports": {

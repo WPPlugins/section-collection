@@ -260,7 +260,7 @@
       "type": "object",
       "default": {
         "backgroundColor": "#fef3c7",
-        "textColor": "#d97706",
+        "textColor": "#92400e",
         "borderRadius": {
           "top": "20px",
           "right": "20px",

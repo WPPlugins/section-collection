@@ -236,7 +236,7 @@
         "nameColor": "#111827",
         "descriptionColor": "#6b7280",
         "priceColor": "#111827",
-        "oldPriceColor": "#9ca3af",
+        "oldPriceColor": "#6b7280",
         "unavailableOpacity": "0.5"
       }
     },
@@ -303,7 +303,7 @@
         "titleColor": "#111827",
         "subtitleColor": "#6b7280",
         "badgeBg": "#fef3c7",
-        "badgeColor": "#d97706",
+        "badgeColor": "#92400e",
         "titleTypo": {
           "fontCategory": "sans-serif",
           "fontFamily": "Default",
@@ -336,11 +336,11 @@
       "type": "object",
       "default": {
         "activeBg": "#f59e0b",
-        "activeColor": "#ffffff",
+        "activeColor": "#1c1917",
         "inactiveBg": "#f3f4f6",
         "inactiveColor": "#374151",
         "hoverBg": "#fef3c7",
-        "hoverColor": "#d97706",
+        "hoverColor": "#92400e",
         "borderRadius": {
           "top": "20px",
           "right": "20px",
@@ -366,9 +366,9 @@
       "type": "object",
       "default": {
         "btnOneBg": "#f59e0b",
-        "btnOneColor": "#ffffff",
+        "btnOneColor": "#1c1917",
         "btnOneHoverBg": "#d97706",
-        "btnOneHoverColor": "#ffffff",
+        "btnOneHoverColor": "#1c1917",
         "btnTwoBg": "transparent",
         "btnTwoColor": "#374151",
         "btnTwoHoverBg": "#f3f4f6",

@@ -130,7 +130,8 @@ if ( ! class_exists( 'BPSCRestController' ) ) {
 				$items[] = [
 					'id'     => (int) $row['id'],
 					'status' => $row['status'],
-					'cells'  => $cells,
+					'cells'   => $cells,
+					'details' => $module->details( $row ),
 				];
 			}
 
@@ -183,7 +184,7 @@ if ( ! class_exists( 'BPSCRestController' ) ) {
 			foreach ( $rows as $row ) {
 				$line = [];
 				foreach ( array_keys( $columns ) as $col ) {
-					$line[] = self::csvSafe( $module->cell( $col, $row ) );
+					$line[] = self::csvSafe( $module->exportCell( $col, $row ) );
 				}
 				fputcsv( $fh, $line ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
 			}

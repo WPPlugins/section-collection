@@ -69,7 +69,7 @@
         "bodyBg": {
           "type": "image",
           "image": {
-            "url": "https://templates.bplugins.com/wp-content/uploads/2025/04/timeline-block-13-04-25.png"
+            "url": "bpsc-asset:images/defaults/timeline-block-13-04-25.webp"
           },
           "size": "cover",
           "repeat": "no-repeat"

@@ -33,7 +33,7 @@
           "color": "#2b303600",
           "gradient": "linear-gradient(45deg, #FF0000, #00FF00)",
           "image": {
-            "url": "https://templates.bplugins.com/wp-content/uploads/2025/02/section-collection-plugin-bg-1.png"
+            "url": "bpsc-asset:images/defaults/section-collection-plugin-bg-1.webp"
           },
           "position": "center center",
           "attachment": "initial",
@@ -532,7 +532,10 @@
     "attributes": {}
   },
   "editorScript": "file:../index.js",
-  "style": "file:./view.css",
+  "style": [
+    "file:./view.css",
+    "bpsc-local-fonts"
+  ],
   "render": "file:./render.php",
   "viewScript": "file:./view.js"
 }

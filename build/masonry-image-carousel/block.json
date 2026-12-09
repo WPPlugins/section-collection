@@ -12,17 +12,17 @@
       "images": [
         {
           "id": 1,
-          "url": "https://picsum.photos/400/300",
+          "url": "bpsc-asset:images/defaults/picsum-400-300.webp",
           "alt": "Example image 1"
         },
         {
           "id": 2,
-          "url": "https://picsum.photos/400/250",
+          "url": "bpsc-asset:images/defaults/picsum-400-250.webp",
           "alt": "Example image 2"
         },
         {
           "id": 3,
-          "url": "https://picsum.photos/400/350",
+          "url": "bpsc-asset:images/defaults/picsum-400-350.webp",
           "alt": "Example image 3"
         }
       ],
@@ -76,7 +76,8 @@
   "supports": {
     "html": false,
     "align": [
-      "wide"
+      "wide",
+      "full"
     ]
   },
   "textdomain": "section-collection",

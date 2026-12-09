@@ -459,7 +459,10 @@
     "attributes": {}
   },
   "editorScript": "file:../index.js",
-  "style": "file:./view.css",
+  "style": [
+    "file:./view.css",
+    "bpsc-local-fonts"
+  ],
   "render": "file:./render.php",
   "viewScript": "file:./view.js"
 }

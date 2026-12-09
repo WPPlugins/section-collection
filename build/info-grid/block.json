@@ -20,7 +20,7 @@
       "default": [
         {
           "title": "Human-sounding voiceovers to bring your",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/08/feature-img-46.png",
+          "image": "bpsc-asset:images/defaults/feature-img-46.webp",
           "lightShape": false,
           "blurGlowEllipse": false,
           "link": {
@@ -30,7 +30,7 @@
         },
         {
           "title": "Online AI video generator",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/08/feature-img-47.png",
+          "image": "bpsc-asset:images/defaults/feature-img-47.webp",
           "lightShape": false,
           "blurGlowEllipse": false,
           "link": {
@@ -40,7 +40,7 @@
         },
         {
           "title": "16 million+ stock photos and videos available",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/08/feature-img-48.png",
+          "image": "bpsc-asset:images/defaults/feature-img-48.webp",
           "lightShape": true,
           "blurGlowEllipse": false,
           "link": {
@@ -50,7 +50,7 @@
         },
         {
           "title": "Collaborate in real-time with multiplayer editing",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/08/feature-img-49.png",
+          "image": "bpsc-asset:images/defaults/feature-img-49.webp",
           "lightShape": false,
           "blurGlowEllipse": true,
           "link": {
@@ -60,7 +60,7 @@
         },
         {
           "title": "Publish your video just 1 min length",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/08/feature-img-50.png",
+          "image": "bpsc-asset:images/defaults/feature-img-50.webp",
           "lightShape": false,
           "blurGlowEllipse": false,
           "link": {
@@ -70,7 +70,7 @@
         },
         {
           "title": "Collaborated in project real-time",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/08/feature-img-51.png",
+          "image": "bpsc-asset:images/defaults/feature-img-51.webp",
           "lightShape": false,
           "blurGlowEllipse": false,
           "link": {
@@ -180,6 +180,7 @@
               "letterSpace": "0px"
             }
           },
+          "glowColor": "#F65C34",
           "image": {
             "height": "230px",
             "radius": {

@@ -13,9 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-static $bpsc_nl_position = 0;
-++$bpsc_nl_position;
-
 $bpsc_nl_id      = wp_unique_id( 'bpscNewsletterSection-' );
 $bpsc_nl_attrs   = is_array( $attributes ) ? $attributes : [];
 $bpsc_nl_notify  = isset( $bpsc_nl_attrs['notify'] ) && is_array( $bpsc_nl_attrs['notify'] ) ? $bpsc_nl_attrs['notify'] : [];
@@ -23,6 +20,15 @@ $bpsc_nl_form    = isset( $bpsc_nl_attrs['form'] ) && is_array( $bpsc_nl_attrs['
 $bpsc_nl_mode    = isset( $bpsc_nl_form['mode'] ) && 'external' === $bpsc_nl_form['mode'] ? 'external' : 'store';
 $bpsc_nl_post_id = isset( $block->context['postId'] ) ? (int) $block->context['postId'] : (int) get_the_ID();
 $bpsc_nl_form_id = '';
+
+// Position among the newsletter blocks of the same post in this request. A request-wide global,
+// not a `static`: a static inside this render file was not shared between blocks, so every block
+// on a page got position 1 (one shared id, and the last block's notification settings won).
+if ( ! isset( $GLOBALS['bpsc_nl_positions'] ) || ! is_array( $GLOBALS['bpsc_nl_positions'] ) ) {
+	$GLOBALS['bpsc_nl_positions'] = [];
+}
+$GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ] = ( isset( $GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ] ) ? (int) $GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ] : 0 ) + 1;
+$bpsc_nl_position = $GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ];
 
 if ( 'store' === $bpsc_nl_mode && class_exists( 'BPSCNewsletterNotify' ) ) {
 	$bpsc_nl_form_id = BPSCNewsletterNotify::formId( $bpsc_nl_post_id, $bpsc_nl_position );

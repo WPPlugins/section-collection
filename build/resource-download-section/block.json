@@ -206,7 +206,7 @@
           "searchFild": {
             "colors": {
               "color": "#fff",
-              "bg": "#1e293b;"
+              "bg": "#1e293b"
             },
             "placeholderColor": "#edededcc",
             "typo": {
@@ -341,7 +341,7 @@
           },
           "tag": {
             "color": "white",
-            "bg": "#f59e0b"
+            "bg": "#b45309"
           }
         }
       }

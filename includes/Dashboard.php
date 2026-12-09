@@ -41,9 +41,9 @@ if ( ! class_exists( 'BPSCDashboard' ) ) {
 			$menuIcon = "data:image/svg+xml;base64," . base64_encode(
 				"<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='#fff'>
 					<rect x='3' y='3' width='18' height='5' rx='1.5'/>
-					<rect x='3' y='10' width='11' height='11' rx='1.5' opacity='0.6'/>
-					<rect x='16' y='10' width='5' height='5' rx='1.5' opacity='0.8'/>
-					<rect x='16' y='17' width='5' height='4' rx='1.5' opacity='0.8'/>
+					<rect x='3' y='9.5' width='11.5' height='11.5' rx='1.5' opacity='0.9'/>
+					<rect x='16' y='9.5' width='5' height='5' rx='1.5' opacity='0.6'/>
+					<rect x='16' y='16' width='5' height='5' rx='1.5' opacity='0.6'/>
 				</svg>"
 			);
 
@@ -54,7 +54,9 @@ if ( ! class_exists( 'BPSCDashboard' ) ) {
 				'section-collection',
 				'',
 				$menuIcon,
-				20
+				// Not 20 (core's "Pages"): a decimal string in the free space above
+				// Appearance, so no core or other plugin menu is pushed aside.
+				'58.7'
 			);
 
 			add_submenu_page(
@@ -68,7 +70,7 @@ if ( ! class_exists( 'BPSCDashboard' ) ) {
 		}
 
 		public function adminEnqueueScripts( $hook ) {
-			// Dashboard page only — the Submissions submenu has its own bundle.
+			// Dashboard only — the Submissions submenu has its own bundle.
 			if ( 'toplevel_page_section-collection' !== $hook ) {
 				return;
 			}
@@ -90,66 +92,21 @@ if ( ! class_exists( 'BPSCDashboard' ) ) {
 				true
 			);
 
+			wp_set_script_translations( 'bpsc-dashboard-script', 'section-collection', BPSC_DIR_PATH . 'languages' );
+
 			wp_localize_script( 'bpsc-dashboard-script', 'pluginAction', [
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			] );
 		}
 
-		public function dashboardPage() { ?>
+		public function dashboardPage() {
+			?>
 			<div id='sectionCollectionDashboard' data-info='<?php echo esc_attr( wp_json_encode( [
 				'version'            => BPSC_PLUGIN_VERSION,
 				'nonce'              => wp_create_nonce( 'wp_ajax' ),
 				'dirUrl'             => BPSC_DIR_URL,
-				// isPremium = a valid license is active (unlocks pro). hasPro =
-				// the Pro build is installed (gates the Activation page so users
-				// can activate a license even before it's active).
-				'isPremium'          => function_exists( 'sc_fs' ) && sc_fs()->can_use_premium_code(),
-				// canUsePro = Pro sections are actually registered/usable on this
-				// site — the same gate used to register them (all-access license,
-				// à-la-carte add-on, or the sc_can_use_pro test filter). The dashboard
-				// counts/lists the Pro Blocks category off this so it matches reality.
-				'canUsePro'          => function_exists( 'sc_can_use_pro' ) ? sc_can_use_pro() : false,
-				'hasPro'             => function_exists( 'sc_fs' ) && sc_fs()->is_premium(),
-				'licenseActiveNonce' => wp_create_nonce( 'bPlLicenseActivation' ),
-				'proAccess'          => $this->getProAccess(),
 			] ) ); ?>'></div>
 		<?php }
-
-		/**
-		 * Pro access for the current site, consumed by the "Pro Blocks" page.
-		 *
-		 * Returns whether the user holds the all-access Premium membership and
-		 * the list of individually-owned pro add-ons. Wired to Freemius when the
-		 * SDK is present; until then it safely reports no purchases.
-		 *
-		 * @return array{isPremiumMember:bool, owned:string[]}
-		 */
-		public function getProAccess() {
-			$access = [ 'isPremiumMember' => false, 'owned' => [] ];
-
-			if ( function_exists( 'sc_fs' ) ) {
-				$fs = sc_fs();
-
-				// All-access Premium plan unlocks every pro section.
-				$access['isPremiumMember'] = $fs->can_use_premium_code();
-
-				// Individually-purchased add-ons (à-la-carte) — used to show
-				// "Active" on each owned pro section in the Pro Blocks page.
-				// `is_registered()` only exists on the full Freemius SDK, not the
-				// Lite SDK used in the free wordpress.org build — guard it first so
-				// the free build doesn't fatal here.
-				if ( method_exists( $fs, 'is_registered' ) && $fs->is_registered() && method_exists( $fs, 'get_account_addons' ) ) {
-					$owned = $fs->get_account_addons();
-					if ( is_array( $owned ) ) {
-						foreach ( $owned as $addon_id ) {
-							$access['owned'][] = (string) $addon_id;
-						}
-					}
-				}
-			}
-
-			return apply_filters( 'bpsc_pro_access', $access );
-		}
 
 		/** Persist the set of disabled section blocks (array of block names). */
 		public function bpscDisabledBlocks() {

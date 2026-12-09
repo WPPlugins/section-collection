@@ -15,12 +15,14 @@ if ( ! function_exists( 'sc_fs' ) ) {
 			// Include Freemius SDK (lite — ships in the free wordpress.org build).
 			require_once BPSC_DIR_PATH . 'vendor/freemius-lite/start.php';
 
-			$sc_fs = fs_lite_dynamic_init( array(
+			$sc_fs = bpsc_fs_lite_dynamic_init( array(
 				'id'                  => '32173',
 				'slug'                => 'section-collection',
 				'__FILE__'            => BPSC_DIR_PATH . 'section-collection.php',
 				'type'                => 'plugin',
 				'public_key'          => 'pk_face61a1423f9128eaeb000f0b809',
+				// The opt-in screen shows this bundled icon (no image from ps.w.org).
+				'icon'                => BPSC_DIR_URL . 'assets/logo.svg',
 				'is_premium'          => false,
 				'premium_suffix'      => 'Pro',
 				'has_premium_version' => true,

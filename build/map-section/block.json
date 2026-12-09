@@ -27,7 +27,7 @@
     "map": {
       "type": "object",
       "default": {
-        "tileProvider": "carto-voyager",
+        "tileProvider": "osm",
         "zoom": 14,
         "scrollWheelZoom": false,
         "dragging": true,

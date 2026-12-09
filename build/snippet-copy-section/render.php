@@ -33,25 +33,31 @@ $bpsc_copy_icon_allowed_svg = array(
 	'path' => array( 'd' => true ),
 );
 
-$bpsc_wrapper_attributes = get_block_wrapper_attributes(
-	array(
-		'class' => $bpsc_extra_classes,
-	)
-);
+// Each block gets its own id: the width / gap rules were page-wide, so the last block's settings
+// applied to every Snippet Copy block on the page.
+$bpsc_block_id = wp_unique_id( 'bpscSnippetCopy-' );
+
+// The WordPress wrapper gets no plugin classes or styles (WordPress adds its own spacing/alignment there);
+// everything is on the inner box below, which acts as the section.
+$bpsc_wrapper_attributes = get_block_wrapper_attributes();
 ?>
 <div <?php echo wp_kses_post( $bpsc_wrapper_attributes ); ?>>
 	<?php
 	$bpsc_inline_styles = array();
 	if ( $bpsc_snippet_max_width ) {
-		$bpsc_inline_styles[] = '.wp-block-bpsc-snippet-copy-section .snippet-copy-block__card { max-width: ' . esc_attr( $bpsc_snippet_max_width ) . '; }';
+		$bpsc_inline_styles[] = '#' . $bpsc_block_id . ' .snippet-copy-block__card { max-width: ' . esc_attr( $bpsc_snippet_max_width ) . '; }';
+		// phones: a narrow card cut the code off, so cards use the full width there
+		$bpsc_inline_styles[] = '@media (max-width: 768px) { #' . $bpsc_block_id . ' .snippet-copy-block__card { max-width: 100%; } }';
 	}
 	if ( $bpsc_snippet_gap ) {
-		$bpsc_inline_styles[] = '.wp-block-bpsc-snippet-copy-section .snippet-copy-block__cards { gap: ' . esc_attr( $bpsc_snippet_gap ) . '; }';
+		$bpsc_inline_styles[] = '#' . $bpsc_block_id . ' .snippet-copy-block__cards { gap: ' . esc_attr( $bpsc_snippet_gap ) . '; }';
 	}
 	if ( ! empty( $bpsc_inline_styles ) ) :
 	?>
 		<style><?php echo esc_html( implode( ' ', $bpsc_inline_styles ) ); ?></style>
 	<?php endif; ?>
+	<?php // Section look (background, padding, colours) lives on this inner box, not on the block root, so the theme's spacing and the block's own spacing controls on the root don't clash with it. ?>
+	<div id="<?php echo esc_attr( $bpsc_block_id ); ?>" class="snippet-copy-block snippet-copy-block__inner <?php echo esc_attr( $bpsc_extra_classes ); ?>">
 	<?php if ( $bpsc_section_title || $bpsc_section_description ) : ?>
 		<div class="snippet-copy-block__header snippet-copy-block__header--align-<?php echo esc_attr( $bpsc_section_alignment ); ?>">
 			<?php if ( $bpsc_section_title ) : ?>
@@ -64,7 +70,7 @@ $bpsc_wrapper_attributes = get_block_wrapper_attributes(
 	<?php endif; ?>
 
 	<?php if ( ! empty( $bpsc_snippets ) ) : ?>
-		<div class="snippet-copy-block__cards">
+		<div class="snippet-copy-block__cards snippet-copy-block__cards--align-<?php echo esc_attr( $bpsc_section_alignment ); ?>">
 			<?php foreach ( $bpsc_snippets as $bpsc_index => $bpsc_snippet ) :
 				$bpsc_snippet_title   = $bpsc_snippet['title'] ?? '';
 				$bpsc_snippet_lang    = $bpsc_snippet['language'] ?? '';
@@ -120,14 +126,18 @@ $bpsc_wrapper_attributes = get_block_wrapper_attributes(
 								<?php endfor; ?>
 							</div>
 						<?php endif; ?>
-						<pre class="snippet-copy-block__code-content" data-snippet-index="<?php echo esc_attr( (string) $bpsc_index ); ?>" style="font-size: <?php echo esc_attr( $bpsc_font_size . 'px' ); ?>"><code><?php echo esc_html( $bpsc_snippet_content ); ?></code></pre>
+						<?php
+						// plain text without line numbers wraps like prose (long lines ran off the card)
+						$bpsc_wrap = ! $bpsc_show_line_numbers && in_array( $bpsc_snippet_lang, array( '', 'text', 'md' ), true );
+						?>
+						<pre class="snippet-copy-block__code-content<?php echo $bpsc_wrap ? ' is-wrapped' : ''; ?>" data-snippet-index="<?php echo esc_attr( (string) $bpsc_index ); ?>" style="font-size: <?php echo esc_attr( $bpsc_font_size . 'px' ); ?>"><code><?php echo esc_html( $bpsc_snippet_content ); ?></code></pre>
 					</div>
 				</div>
 			<?php endforeach; ?>
 		</div>
 
 		<?php if ( count( $bpsc_snippets ) > 1 ) : ?>
-			<div class="snippet-copy-block__copy-all">
+			<div class="snippet-copy-block__copy-all snippet-copy-block__copy-all--align-<?php echo esc_attr( $bpsc_section_alignment ); ?>">
 				<button
 					class="snippet-copy-block__copy-all-button"
 					type="button"
@@ -139,4 +149,5 @@ $bpsc_wrapper_attributes = get_block_wrapper_attributes(
 			</div>
 		<?php endif; ?>
 	<?php endif; ?>
+	</div>
 </div>

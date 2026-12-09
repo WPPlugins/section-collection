@@ -29,9 +29,9 @@
       "default": {
         "heading": {
           "image": {
-            "desktop": "https://templates.bplugins.com/wp-content/uploads/2025/05/about-2-img-mobile.40704995-4.png",
-            "mobile": "https://templates.bplugins.com/wp-content/uploads/2025/05/about-2-img-mobile.40704995-4.png",
-            "tablet": "https://templates.bplugins.com/wp-content/uploads/2025/05/about-2-img-mobile.40704995-4.png"
+            "desktop": "bpsc-asset:images/defaults/about-2-img-mobile-40704995-4.webp",
+            "mobile": "bpsc-asset:images/defaults/about-2-img-mobile-40704995-4.webp",
+            "tablet": "bpsc-asset:images/defaults/about-2-img-mobile-40704995-4.webp"
           },
           "title": "Our Mission is to Make Work Meaningful",
           "button": {
@@ -44,7 +44,7 @@
           {
             "id": 1,
             "image": {
-              "url": "https://i.ibb.co.com/zpG6rMx/about-2-icon-1.png"
+              "url": "bpsc-asset:images/defaults/about-2-icon-1.webp"
             },
             "title": "Business Plans Auth for all",
             "description": "Progressively onboard every potential user with just one library."
@@ -52,7 +52,7 @@
           {
             "id": 2,
             "image": {
-              "url": "https://i.ibb.co.com/jPYQrB0M/about-2-icon-2.png"
+              "url": "bpsc-asset:images/defaults/about-2-icon-2.webp"
             },
             "title": "Business Plans Auth for all",
             "description": "Progressively onboard every potential user with just one library."
@@ -60,7 +60,7 @@
           {
             "id": 3,
             "image": {
-              "url": "https://i.ibb.co.com/h1ZQj8KN/about-2-icon-3.png"
+              "url": "bpsc-asset:images/defaults/about-2-icon-3.webp"
             },
             "title": "Business Plans Auth for all",
             "description": "Progressively onboard every potential user with just one library."
@@ -68,7 +68,7 @@
           {
             "id": 4,
             "image": {
-              "url": "https://i.ibb.co.com/mVGkYYF8/about-2-icon-4.png"
+              "url": "bpsc-asset:images/defaults/about-2-icon-4.webp"
             },
             "title": "Business Plans Auth for all",
             "description": "Progressively onboard every potential user with just one library."
@@ -81,7 +81,7 @@
             "color": "#ff0000",
             "gradient": "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
             "image": {
-              "url": "https://i.ibb.co.com/cSZwRzPC/Screenshot-2025-05-05-153010-Photoroom-min.png"
+              "url": "bpsc-asset:images/defaults/screenshot-2025-05-05-153010-photoroom-min.webp"
             },
             "position": "center center",
             "repeat": "no-repeat",
@@ -93,7 +93,7 @@
             "color": "#ff0000",
             "gradient": "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
             "image": {
-              "url": "https://i.ibb.co.com/cSZwRzPC/Screenshot-2025-05-05-153010-Photoroom-min.png"
+              "url": "bpsc-asset:images/defaults/screenshot-2025-05-05-153010-photoroom-min.webp"
             },
             "position": "center center",
             "repeat": "no-repeat",
@@ -105,7 +105,7 @@
             "color": "#ff0000",
             "gradient": "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
             "image": {
-              "url": "https://i.ibb.co.com/cSZwRzPC/Screenshot-2025-05-05-153010-Photoroom-min.png"
+              "url": "bpsc-asset:images/defaults/screenshot-2025-05-05-153010-photoroom-min.webp"
             },
             "position": "center center",
             "repeat": "no-repeat",
@@ -499,7 +499,10 @@
     "attributes": {}
   },
   "editorScript": "file:../index.js",
-  "style": "file:./view.css",
+  "style": [
+    "file:./view.css",
+    "bpsc-local-fonts"
+  ],
   "render": "file:./render.php",
   "viewScript": "file:./view.js"
 }

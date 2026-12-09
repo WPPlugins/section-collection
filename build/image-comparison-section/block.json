@@ -15,22 +15,23 @@
       "type": "array",
       "default": [
         {
-          "beforeSrc": "https://templates.bplugins.com/wp-content/uploads/2026/02/colorful_flower_bw.jpg",
-          "afterSrc": "https://templates.bplugins.com/wp-content/uploads/2026/02/colorful_flower.jpg",
-          "title": "Detail Cleanup",
-          "text": "Multiple sliders on one page are supported.",
+          "beforeSrc": "bpsc-asset:images/defaults/colorful-flower-bw.webp",
+          "afterSrc": "bpsc-asset:images/defaults/colorful-flower.webp",
+          "title": "Colour comes back",
+          "text": "Drag the handle to see the original colours.",
           "initialValue": 50,
           "leftLabel": "Before",
           "rightLabel": "After"
         },
         {
-          "beforeSrc": "https://templates.bplugins.com/wp-content/uploads/2026/02/berries_in_baske_bw.jpg",
-          "afterSrc": "https://templates.bplugins.com/wp-content/uploads/2026/02/berries_in_baske.jpg",
-          "title": "Detail Cleanup",
-          "text": "Multiple sliders on one page are supported.",
+          "beforeSrc": "",
+          "afterSrc": "bpsc-asset:images/defaults/berries-in-baske.webp",
+          "title": "One photo, two looks",
+          "text": "The before image is made from the after photo with the Black & white effect.",
           "initialValue": 50,
           "leftLabel": "Before",
-          "rightLabel": "After"
+          "rightLabel": "After",
+          "beforeEffect": "grayscale"
         }
       ]
     },
@@ -67,15 +68,15 @@
             },
             "tablet": {
               "top": "56px",
-              "right": "6px",
+              "right": "20px",
               "bottom": "56px",
-              "left": "6px"
+              "left": "20px"
             },
             "mobile": {
               "top": "56px",
-              "right": "6px",
+              "right": "16px",
               "bottom": "56px",
-              "left": "6px"
+              "left": "16px"
             }
           },
           "minHeight": {

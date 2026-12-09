@@ -319,7 +319,7 @@
           "task": {
             "bg": "#fff",
             "color": "#1e2a3e",
-            "doneColor": "#8d9bb0",
+            "doneColor": "#64748b",
             "mark": "#3b82f6"
           }
         }
@@ -330,7 +330,9 @@
       "default": {
         "statTitle": "Progress Hub",
         "statSub": "Track milestones & achievements",
-        "taskTitle": "Active tasks"
+        "taskTitle": "Active tasks",
+        "inputPlaceholder": "e.g., Design review, workout...",
+        "addButton": "+ Add Task"
       }
     },
     "options": {
@@ -358,6 +360,23 @@
         "color": "black",
         "bg": "#B1C5A4"
       }
+    },
+    "tasks": {
+      "type": "array",
+      "default": [
+        {
+          "text": "Complete project proposal",
+          "completed": true
+        },
+        {
+          "text": "Review UI design draft",
+          "completed": false
+        },
+        {
+          "text": "Weekly sync with team",
+          "completed": false
+        }
+      ]
     }
   },
   "supports": {

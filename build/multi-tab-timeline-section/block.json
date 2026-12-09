@@ -205,8 +205,8 @@
               "fontFamily": "Default",
               "fontSize": {
                 "desktop": 38,
-                "tablet": 38,
-                "mobile": 34
+                "tablet": 34,
+                "mobile": 28
               },
               "fontVariant": 400,
               "fontWeight": 800,
@@ -266,9 +266,9 @@
               "fontCategory": "sans-serif",
               "fontFamily": "Default",
               "fontSize": {
-                "desktop": 16,
+                "desktop": 15,
                 "tablet": 14,
-                "mobile": 12
+                "mobile": 13
               },
               "fontVariant": 400,
               "fontWeight": 700,
@@ -287,8 +287,8 @@
               "fontCategory": "sans-serif",
               "fontFamily": "Default",
               "fontSize": {
-                "desktop": 16,
-                "tablet": 14,
+                "desktop": 13,
+                "tablet": 13,
                 "mobile": 12
               },
               "fontVariant": 400,
@@ -323,12 +323,12 @@
               "fontCategory": "sans-serif",
               "fontFamily": "Default",
               "fontSize": {
-                "desktop": 14,
-                "tablet": 14,
-                "mobile": 12
+                "desktop": 15,
+                "tablet": 15,
+                "mobile": 14
               },
               "fontVariant": 400,
-              "fontWeight": 700,
+              "fontWeight": 400,
               "isUploadFont": true,
               "lineHeight": 0,
               "textDecoration": "",

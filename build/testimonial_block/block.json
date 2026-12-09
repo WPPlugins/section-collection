@@ -22,7 +22,7 @@
         {
           "name": "Kiss Dorka",
           "designation": "Product Design &amp; UX Lead",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/02/p-32.png",
+          "image": "bpsc-asset:images/defaults/p-32.webp",
           "content": "Started using @flowmapp to create some App and Website Sitempas. Really liking it. Easy to use. Good to see that user flows appear to be in the Product Roadmap as well.",
           "tags": [
             "uxdesign",
@@ -34,28 +34,28 @@
         {
           "name": "Outline2Design",
           "designation": "Product Design &amp; UX Lead",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/02/p-31.png",
+          "image": "bpsc-asset:images/defaults/p-31.webp",
           "content": "The desing process of the site has been delay again? Absolutely not enough time? Burn down deadlines? We recommend an excellent service that facilitates the whole process of spliting",
           "tags": []
         },
         {
           "name": "Tóth Kamilla",
           "designation": "Infogenix",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/02/p-3.jpg",
+          "image": "bpsc-asset:images/defaults/p-3.webp",
           "content": "This a great tool to create architecture of the website this is one of the most important and the first steps before launching any product/website. Thanks, guys, for awesome app",
           "tags": []
         },
         {
           "name": "Soós Annamária",
           "designation": "AI Hope",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/02/p-18.png",
+          "image": "bpsc-asset:images/defaults/p-18.webp",
           "content": "@flowmapp ist mein absolutes Lieblingstool zur website und Blog-Planung. Gesnders gut - kostenfreie Nutzung bei einem Projekt.",
           "tags": []
         },
         {
           "name": "Veres Panna",
           "designation": "Trello",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/02/p-25.png",
+          "image": "bpsc-asset:images/defaults/p-25.webp",
           "content": "@flowmapp ist mein absolutes Lieblingstool zur website und Blog-Planung. Gesnders gut - kostenfreie Nutzung bei einem Projekt.",
           "tags": [
             "uxdesign",
@@ -67,7 +67,7 @@
         {
           "name": "Kiss Dorka",
           "designation": "Product Design &amp; UX Lead",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png",
+          "image": "bpsc-asset:images/defaults/p-29.webp",
           "content": "Started using @flowmapp to create some App and Website Sitempas. Really liking it. Easy to use. Good to see that user flows appear to be in the Product Roadmap as well.",
           "tags": [
             "uxdesign",
@@ -79,28 +79,28 @@
         {
           "name": "Outline2Design",
           "designation": "Product Design &amp; UX Lead",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/02/p-28.png",
+          "image": "bpsc-asset:images/defaults/p-28.webp",
           "content": "The desing process of the site has been delay again? Absolutely not enough time? Burn down deadlines? We recommend an excellent service that facilitates the whole process of spliting",
           "tags": []
         },
         {
           "name": "Tóth Kamilla",
           "designation": "Infogenix",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/02/p-33.png",
+          "image": "bpsc-asset:images/defaults/p-33.webp",
           "content": "This a great tool to create architecture of the website this is one of the most important and the first steps before launching any product/website. Thanks, guys, for awesome app",
           "tags": []
         },
         {
           "name": "Soós Annamária",
           "designation": "AI Hope",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/02/p.jpg",
+          "image": "bpsc-asset:images/defaults/p.webp",
           "content": "@flowmapp ist mein absolutes Lieblingstool zur website und Blog-Planung. Gesnders gut - kostenfreie Nutzung bei einem Projekt.",
           "tags": []
         },
         {
           "name": "Veres Panna",
           "designation": "Trello",
-          "image": "https://templates.bplugins.com/wp-content/uploads/2025/02/p-2.jpg",
+          "image": "bpsc-asset:images/defaults/p-2.webp",
           "content": "@flowmapp ist mein absolutes Lieblingstool zur website und Blog-Planung. Gesnders gut - kostenfreie Nutzung bei einem Projekt.",
           "tags": [
             "uxdesign",
@@ -163,7 +163,7 @@
           "bg": {
             "color": "#212529",
             "image": {
-              "url": "https://i.ibb.co/SXDhwKyN/Screenshot-2025-03-03-154800.png"
+              "url": "bpsc-asset:images/testimonials/card-glow.png"
             },
             "position": "bottom center",
             "overlayColor": "#00000000",

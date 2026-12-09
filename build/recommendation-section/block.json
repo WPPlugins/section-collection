@@ -19,7 +19,7 @@
           "description": "Advanced prototyping & interactions.",
           "category": "design",
           "rating": 4.6,
-          "image": "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=500",
+          "image": "bpsc-asset:images/defaults/unsplash-photo-1581291518633-83b4ebd1d8.webp",
           "btn": {
             "text": "click",
             "link": "#"
@@ -30,7 +30,7 @@
           "description": "Optimize rendering & performance.",
           "category": "development",
           "rating": 4.4,
-          "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500",
+          "image": "bpsc-asset:images/defaults/unsplash-photo-1555066931-4365d14bab8c.webp",
           "btn": {
             "text": "click",
             "link": "#"
@@ -41,7 +41,7 @@
           "description": "Understand user behavior deeply.",
           "category": "business",
           "rating": 5,
-          "image": "https://images.unsplash.com/photo-1557838923-2985c318be48?w=500",
+          "image": "bpsc-asset:images/defaults/unsplash-photo-1557838923-2985c318be48.webp",
           "btn": {
             "text": "click",
             "link": "#"
@@ -52,7 +52,7 @@
           "description": "Build scalable design systems.",
           "category": "design",
           "rating": 4.4,
-          "image": "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=500",
+          "image": "bpsc-asset:images/defaults/unsplash-photo-1559027615-cd4628902d4a.webp",
           "btn": {
             "text": "click",
             "link": "#"
@@ -63,7 +63,7 @@
           "description": "Build scalable backend APIs.",
           "category": "development",
           "rating": 4.5,
-          "image": "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=500",
+          "image": "bpsc-asset:images/defaults/unsplash-photo-1518779578993-ec3579fee3.webp",
           "btn": {
             "text": "click",
             "link": "#"
@@ -74,7 +74,7 @@
           "description": "Learn how startups scale fast.",
           "category": "business",
           "rating": 4.7,
-          "image": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=500",
+          "image": "bpsc-asset:images/defaults/unsplash-photo-1521737604893-d14cc237f1.webp",
           "btn": {
             "text": "click",
             "link": "#"
@@ -351,7 +351,8 @@
     "options": {
       "type": "object",
       "default": {
-        "isNewTab": false
+        "isNewTab": false,
+        "autoScroll": true
       }
     },
     "sectionHeading": {

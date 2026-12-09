@@ -41,11 +41,11 @@
     },
     "sectionTitle": {
       "type": "string",
-      "default": ""
+      "default": "Get started in three commands"
     },
     "sectionDescription": {
       "type": "string",
-      "default": ""
+      "default": "Copy each step, or copy them all at once."
     },
     "sectionAlignment": {
       "type": "string",
@@ -99,9 +99,21 @@
       "default": [
         {
           "id": "snippet-1",
-          "title": "",
-          "language": "",
-          "content": ""
+          "title": "Install",
+          "language": "bash",
+          "content": "npm install my-project"
+        },
+        {
+          "id": "snippet-2",
+          "title": "Configure",
+          "language": "bash",
+          "content": "cp .env.example .env"
+        },
+        {
+          "id": "snippet-3",
+          "title": "Run",
+          "language": "bash",
+          "content": "npm run dev"
         }
       ]
     }

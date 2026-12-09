@@ -14,7 +14,7 @@
     "featureItem": {
       "type": "object",
       "default": {
-        "image": "https://templates.bplugins.com/wp-content/uploads/2025/10/Screenshot-2025-10-13-213258.png",
+        "image": "bpsc-asset:images/defaults/screenshot-2025-10-13-213258.webp",
         "middleConts": {
           "title": "3D Viewer",
           "description": "Display interactive 3D models in posts, pages, or WooCommerce with full control over lighting, rotation, and layout. Supports major 3D formats, popular page builders, and Gutenberg blocks.",
@@ -27,7 +27,7 @@
         "rightConts": {
           "title": "Plugin Overview",
           "btn": {
-            "url": "https://bplugins.com/products/3d-viewer/",
+            "url": "#",
             "title": "Explore Plugin"
           },
           "features": [
@@ -145,7 +145,7 @@
           "overlayColor": "rgba(0, 0, 0, 0.70)",
           "position": "center center",
           "image": {
-            "url": "https://i.imgur.com/n8bbzIE.jpeg"
+            "url": "bpsc-asset:images/defaults/n8bbzie.webp"
           },
           "color": "#00000000",
           "gradient": "linear-gradient(to bottom, #0f172a, #1e293b)",
@@ -157,7 +157,7 @@
           "overlayColor": "rgba(0, 0, 0, 0.70)",
           "position": "center center",
           "image": {
-            "url": "https://i.imgur.com/n8bbzIE.jpeg"
+            "url": "bpsc-asset:images/defaults/n8bbzie.webp"
           },
           "color": "#fff",
           "gradient": "linear-gradient(to bottom, #0f172a, #1e293b)",

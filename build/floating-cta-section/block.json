@@ -150,6 +150,10 @@
         }
       }
     },
+    "displayMode": {
+      "type": "string",
+      "default": "floating"
+    },
     "initialPosition": {
       "type": "string",
       "default": "bottom-right"

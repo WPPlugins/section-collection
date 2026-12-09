@@ -1,5 +1,6 @@
 <?php
-class FS_Lite
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+class BPSC_FS_Lite
 {
     protected const FS_VERSION = '2.12.0';
     protected const ACCOUNTS_KEY = 'fs_lite_accounts';
@@ -31,7 +32,7 @@ class FS_Lite
 
     protected function loadDependencies(): void
     {
-        if (!class_exists('Freemius_Lite') && file_exists($this->dir . '/Freemius_Lite.php')) {
+        if (!class_exists('BPSC_Freemius_Lite') && file_exists($this->dir . '/Freemius_Lite.php')) {
             require_once($this->dir . '/Freemius_Lite.php');
         }
 

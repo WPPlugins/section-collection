@@ -15,7 +15,7 @@ if ( ! class_exists( 'BPSCDataRegistry' ) ) {
 		/** @return BPSCDataModule[] keyed by module key. */
 		public static function all() {
 			if ( null === self::$modules ) {
-				$list          = apply_filters( 'bpsc_data_modules', [ new BPSCNewsletterModule() ] );
+				$list          = apply_filters( 'bpsc_data_modules', [ new BPSCNewsletterModule(), new BPSCContactModule() ] );
 				self::$modules = [];
 				foreach ( (array) $list as $module ) {
 					if ( $module instanceof BPSCDataModule ) {

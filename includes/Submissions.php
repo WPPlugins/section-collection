@@ -67,7 +67,7 @@ if ( ! class_exists( 'BPSCSubmissions' ) ) {
 			if ( ! current_user_can( 'manage_options' ) ) {
 				return;
 			}
-			echo '<div id="bpscSubmissions" data-title="' . esc_attr( $this->title ) . '"></div>';
+			echo '<div id="bpscSubmissions" data-title="' . esc_attr( $this->title ) . '" data-logo="' . esc_url( BPSC_DIR_URL . 'assets/logo.svg' ) . '"></div>';
 		}
 	}
 

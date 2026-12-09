@@ -19,15 +19,16 @@
       "type": "object",
       "default": {
         "heading": "Prompt to Generate AI Text With Video",
-        "description": "Convert text to video fast! Scratch any topic from blogs, PDFs, URLs, etc., and refine it with special instructions. Vidnoz text to video AI free generator will accurately create any type of video from text, within minutes.",
-        "img": "https://templates.bplugins.com/wp-content/uploads/2025/08/stack-img-1.webp",
+        "description": "Turn any topic into a short video in minutes. Start from a blog post, a PDF or a link, add a few instructions, and get a first cut you can edit and share.",
+        "img": "bpsc-asset:images/defaults/stack-img-1.webp",
         "button": {
           "text": "Generate Video",
           "link": "",
           "isOpenNewTab": true,
           "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'><path d='M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z'/></svg>"
         },
-        "isButtonExist": true
+        "isButtonExist": true,
+        "imageFit": "contain"
       }
     },
     "styles": {

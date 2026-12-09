@@ -2,32 +2,21 @@
 /**
  * Plugin Name: Section Collection
  * Description: A versatile section collection plugin featuring essential UI blocks to craft impactful, engaging, and user-centric web pages.
- * Version: 2.0.12
+ * Version: 2.1.0
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: section-collection
- *
- * Premium-only code. Freemius strips these paths when generating the free
- * wordpress.org build, so no Pro section code ships to free users. The full
- * Freemius SDK is premium-only too; the free build ships the lite SDK instead.
-   */
+ */
 
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 /*
- * Free + Pro both active → bail to avoid a fatal, and keep Pro.
- *
- * The free (wordpress.org) and Pro (Freemius) builds ship the same constants,
- * functions and classes. If both are active, the second one to load throws a
- * fatal "cannot redeclare" error before Freemius can swap them — which is what
- * happens when someone activates Pro while the free version is still active.
- *
- * Here, if another Section Collection copy already loaded this request, we bail
- * before redeclaring anything (no fatal) and then deactivate the free copy so
- * the Pro build takes over. If THIS copy is the free one, it deactivates itself.
+ * Two copies of Section Collection active (for example this one and another
+ * build in a second folder) → bail before redeclaring anything, so there is no
+ * "cannot redeclare" fatal, and deactivate this copy so the other one stays.
  */
 if ( defined( 'BPSC_PLUGIN_VERSION' ) ) {
 	$bpsc_dup_file = __FILE__;
@@ -35,21 +24,7 @@ if ( defined( 'BPSC_PLUGIN_VERSION' ) ) {
 		if ( ! function_exists( 'deactivate_plugins' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
-		$self       = plugin_basename( $bpsc_dup_file );
-		$is_premium = file_exists( plugin_dir_path( $bpsc_dup_file ) . 'vendor/freemius/start.php' );
-		$main_file  = '/section-collection.php';
-
-		if ( $is_premium ) {
-			// Pro wins — deactivate every OTHER (free) Section Collection copy.
-			foreach ( (array) get_option( 'active_plugins', array() ) as $plugin ) {
-				if ( $plugin !== $self && substr( $plugin, - strlen( $main_file ) ) === $main_file ) {
-					deactivate_plugins( $plugin );
-				}
-			}
-		} else {
-			// This free copy is the duplicate — deactivate itself so Pro stays.
-			deactivate_plugins( $self );
-		}
+		deactivate_plugins( plugin_basename( $bpsc_dup_file ) );
 	} );
 	return;
 }
@@ -59,128 +34,58 @@ $bpsc_host     = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslas
 $bpsc_is_local = $bpsc_host && ( preg_match( '/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', $bpsc_host ) || preg_match( '/\.(local|test)(:\d+)?$/', $bpsc_host ) );
 // Real plugin version (for display). BPSC_VERSION is the asset cache-bust
 // token — it becomes time() locally so dev builds always reload.
-define( 'BPSC_PLUGIN_VERSION', '2.0.12' );
+define( 'BPSC_PLUGIN_VERSION', '2.1.0' );
 define( 'BPSC_VERSION', $bpsc_is_local ? (string) time() : BPSC_PLUGIN_VERSION );
 define( 'BPSC_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPSC_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
-// True only when the premium build is installed. Freemius strips the full SDK
-// (vendor/freemius) from the free wordpress.org build and ships vendor/freemius-lite
-// instead, so the full SDK's presence is what distinguishes the two builds.
-define( 'BPSC_HAS_PRO', file_exists( BPSC_DIR_PATH . 'vendor/freemius/start.php' ) );
-
-// Freemius SDK. The init lives in includes/fs.php (full SDK, premium build) and
-// includes/fs-lite.php (lite SDK, free wordpress.org build). Both define sc_fs().
-if ( function_exists( 'sc_fs' ) ) {
-	sc_fs()->set_basename( BPSC_HAS_PRO, __FILE__ );
-} else {
-	if ( BPSC_HAS_PRO ) {
-		require_once BPSC_DIR_PATH . 'includes/fs.php';
-	} else {
-		require_once BPSC_DIR_PATH . 'includes/fs-lite.php';
-	}
+// Freemius lite SDK (opt-in usage data only, no licensing). Defines sc_fs().
+if ( ! function_exists( 'sc_fs' ) ) {
+	require_once BPSC_DIR_PATH . 'includes/fs-lite.php';
 
 	// Remove the Freemius "Add-Ons" item (admin.php?page=section-collection-addons)
 	// from the Section Collection sidebar. Freemius still registers the page even
 	// when its visibility filter returns false (and re-shows it whenever you're on
 	// that page), so we drop the menu link after Freemius builds the menu — it hooks
 	// admin_menu at WP_FS__LOWEST_PRIORITY (999999999) — and redirect direct hits.
+	// The redirect must happen here, not on admin_init: WordPress checks page access
+	// (wp-admin/includes/menu.php) right after admin_menu and before admin_init, so a
+	// removed page would die with "Sorry, you are not allowed to access this page."
 	add_action( 'admin_menu', function () {
 		remove_submenu_page( 'section-collection', 'section-collection-addons' );
-	}, PHP_INT_MAX );
-
-	add_action( 'admin_init', function () {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only menu gate, no state change.
 		if ( isset( $_GET['page'] ) && 'section-collection-addons' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) ) {
 			wp_safe_redirect( admin_url( 'admin.php?page=section-collection' ) );
 			exit;
 		}
-	} );
+	}, PHP_INT_MAX );
 }
 
-/**
- * Whether the current site can use Pro sections.
- *
- * True when the user holds a valid premium license (the all-access Premium
- * plan). Safe to call even if the SDK failed to load.
- *
- * @return bool
- */
-// sc_can_use_pro / sc_can_use_section (and their matching filters) are the
-// plugin's documented public API — users hook `add_filter( 'sc_can_use_pro', … )`
-// — and `sc_` is the plugin prefix. Renaming would break existing user code.
+// sc_can_use_pro / sc_can_use_section (and their filters) were public API in
+// earlier versions; site code may call them or hook `add_filter( 'sc_can_use_pro', … )`,
+// so they stay defined. This plugin has no paid features: the answer is false.
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
 if ( ! function_exists( 'sc_can_use_pro' ) ) {
-function sc_can_use_pro() {
-	$can = function_exists( 'sc_fs' ) && sc_fs()->can_use_premium_code();
-
 	/**
-	 * Filter whether the site can use Pro sections.
+	 * Kept for backward compatibility. False unless a filter says otherwise.
 	 *
-	 * Handy for testing the unlocked (paid) state without a live license, e.g.
-	 * drop this in a snippet / wp-config:
-	 *   add_filter( 'sc_can_use_pro', '__return_true' );
-	 *
-	 * @param bool $can Whether Pro sections are unlocked.
+	 * @return bool
 	 */
-	return (bool) apply_filters( 'sc_can_use_pro', $can );
-}
-}
-
-/**
- * Whether the current site can use a specific Pro section.
- *
- * Unlocked when the site holds the all-access Premium license, OR has bought
- * the section's individual Freemius add-on (à-la-carte).
- *
- * @param int|string $addon_id Freemius add-on product id for the section.
- * @return bool
- */
-if ( ! function_exists( 'sc_can_use_section' ) ) {
-function sc_can_use_section( $addon_id = 0 ) {
-	$can = false;
-
-	if ( function_exists( 'sc_fs' ) ) {
-		$fs = sc_fs();
-
-		// All-access Premium unlocks every section.
-		if ( $fs->can_use_premium_code() ) {
-			$can = true;
-		}
-
-		// Per-add-on (à-la-carte). Only meaningful once the site is connected.
-		// `is_registered()` exists only on the full Freemius SDK, not the Lite SDK
-		// in the free build — guard it so the free build never fatals here.
-		if ( ! $can && $addon_id && method_exists( $fs, 'is_registered' ) && $fs->is_registered() ) {
-			// If the add-on is installed as its own plugin, use its license.
-			if ( method_exists( $fs, 'get_addon_instance' ) ) {
-				$inst = $fs->get_addon_instance( $addon_id );
-				if ( $inst && $inst->can_use_premium_code() ) {
-					$can = true;
-				}
-			}
-
-			// Otherwise, recognise an add-on purchased against this account.
-			if ( ! $can && method_exists( $fs, 'get_account_addons' ) ) {
-				$owned = $fs->get_account_addons();
-				if ( is_array( $owned ) && in_array( (string) $addon_id, array_map( 'strval', $owned ), true ) ) {
-					$can = true;
-				}
-			}
-		}
+	function sc_can_use_pro() {
+		return (bool) apply_filters( 'sc_can_use_pro', false );
 	}
-
-	/**
-	 * Filter whether the current site can use a given Pro section.
-	 *
-	 * Handy for testing the unlock without a live purchase, e.g.:
-	 *   add_filter( 'sc_can_use_section', '__return_true' );
-	 *
-	 * @param bool       $can      Whether the section is unlocked.
-	 * @param int|string $addon_id The section's Freemius add-on id.
-	 */
-	return (bool) apply_filters( 'sc_can_use_section', $can, $addon_id );
 }
+
+if ( ! function_exists( 'sc_can_use_section' ) ) {
+	/**
+	 * Kept for backward compatibility. False unless a filter says otherwise.
+	 *
+	 * @param int|string $addon_id Passed to the filter.
+	 * @return bool
+	 */
+	function sc_can_use_section( $addon_id = 0 ) {
+		return (bool) apply_filters( 'sc_can_use_section', false, $addon_id );
+	}
 }
 // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals
 
@@ -207,36 +112,30 @@ add_action(
 );
 require_once BPSC_DIR_PATH . 'includes/Data/Module.php';
 require_once BPSC_DIR_PATH . 'includes/Data/Modules/Newsletter.php';
+require_once BPSC_DIR_PATH . 'includes/Data/Modules/Contact.php';
 require_once BPSC_DIR_PATH . 'includes/Data/Registry.php';
 require_once BPSC_DIR_PATH . 'includes/Data/RestController.php';
 require_once BPSC_DIR_PATH . 'includes/Data/Privacy.php';
 require_once BPSC_DIR_PATH . 'includes/Data/NewsletterNotify.php';
+require_once BPSC_DIR_PATH . 'includes/Data/ContactNotify.php';
+require_once BPSC_DIR_PATH . 'includes/Data/Breadcrumbs.php';
+require_once BPSC_DIR_PATH . 'includes/Data/SiteBanner.php';
 require_once BPSC_DIR_PATH . 'includes/Submissions.php';
 new BPSCRestController();
 new BPSCPrivacy();
 new BPSCNewsletterNotify();
+new BPSCContactNotify();
+new BPSCSiteBanner();
 register_activation_hook( __FILE__, [ 'BPSCEntries', 'install' ] );
 
 // Template Library (editor toolbar browser + bBlocks dependency manager).
 require_once BPSC_DIR_PATH . 'includes/Templates/Templates.php';
 
-// Premium-only files. These are stripped from the free wordpress.org build
-// (see @fs_premium_only in the header), so guard each require with file_exists
-// so the free build never fatals on a missing file.
-if ( file_exists( BPSC_DIR_PATH . 'includes/pro/pro-blocks.php' ) ) {
-	require_once BPSC_DIR_PATH . 'includes/pro/pro-blocks.php';
-}
-// License activation (dashboard "Activation" page AJAX) — Pro only.
-if ( file_exists( BPSC_DIR_PATH . 'includes/LicenseActivation.php' ) ) {
-	require_once BPSC_DIR_PATH . 'includes/LicenseActivation.php';
-}
-
-
-
 if( !class_exists( 'BPSCPlugin' ) ){
 	class BPSCPlugin{
 		function __construct(){
 			add_action( 'init', [ $this, 'onInit' ] );
+			add_filter( 'block_type_metadata', [ $this, 'versionBlockAssets' ] );
 			add_filter( 'block_editor_settings_all', [ $this, 'addLeafletEditorIframeStyle' ] );
 			add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueAssets' ] );
 			add_action( 'wp_enqueue_scripts', [ $this, 'enqueueScripts' ] );
@@ -246,7 +145,12 @@ if( !class_exists( 'BPSCPlugin' ) ){
 		}
 
 		function onInit(){
-			$blocks =['testimonial_block', 'timeline_block', 'ticker', 'about-us', 'team-section', 'faq', 'call-to-actions', 'info-list-block', 'hero-section', 'pricing-table-section', 'feature-details', 'info-grid', 'feature-overview-section', 'modern-faq-section', "money-back-guarantee-card", "flip-box-section", "service-section", "counter-section", "fancy-image-box-section", "floating-image-section", "brand-sponsor-section", "slider-section", "mission-and-vision-section", "masonry-image-carousel", "multi-tab-timeline-section", "image-comparison-section", "video-showcase-section", "chart-section", "progress-section", "storytelling-section", "recommendation-section", "filterable-showcase-section", "carousel-testimonial-section", "resource-download-section","snippet-copy-section", "floating-cta-section", "orbiting-team-section", "map-section", "schedule-section", "how-it-works-section", "open-positions-section", "pricing-toggle-section", "social-proof-wall-section", "awards-recognition-section", "tabbed-feature-showcase-section", "food-menu-section", "roi-calculator-section", "press-mentions-section", "project-portfolio-section", "lead-quiz-section", "announcement-bar-section", "footer-section", "newsletter-section", "donation-campaign-section"];
+			// Local copies of the default fonts used by About Us, Team, FAQ, Call to Action, Info List and
+			// Pricing Table (no Google Fonts request for a font nobody chose). Those blocks list this handle
+			// in their block.json "style", so it only loads where they are used. WPORG-AUDIT item 20.
+			wp_register_style( 'bpsc-local-fonts', BPSC_DIR_URL . 'assets/fonts/local-fonts.css', [], BPSC_VERSION );
+
+			$blocks =['testimonial_block', 'timeline_block', 'ticker', 'about-us', 'team-section', 'faq', 'call-to-actions', 'info-list-block', 'hero-section', 'pricing-table-section', 'feature-details', 'info-grid', 'feature-overview-section', 'modern-faq-section', "money-back-guarantee-card", "flip-box-section", "service-section", "counter-section", "fancy-image-box-section", "floating-image-section", "brand-sponsor-section", "slider-section", "mission-and-vision-section", "masonry-image-carousel", "multi-tab-timeline-section", "image-comparison-section", "video-showcase-section", "chart-section", "progress-section", "storytelling-section", "recommendation-section", "filterable-showcase-section", "carousel-testimonial-section", "resource-download-section","snippet-copy-section", "floating-cta-section", "orbiting-team-section", "map-section", "schedule-section", "how-it-works-section", "open-positions-section", "pricing-toggle-section", "social-proof-wall-section", "awards-recognition-section", "tabbed-feature-showcase-section", "food-menu-section", "roi-calculator-section", "press-mentions-section", "project-portfolio-section", "lead-quiz-section", "announcement-bar-section", "footer-section", "header-section", "newsletter-section", "donation-campaign-section", "contact-form-section", "inner-page-banner-section", "latest-posts-section", "gallery-section", "product-grid-section"];
 			// Sections turned off from the dashboard Blocks page are skipped.
 			$disabled = (array) get_option( 'bpscDisabledBlocks', [] );
 
@@ -263,20 +167,91 @@ if( !class_exists( 'BPSCPlugin' ) ){
 				register_block_type( __DIR__ . "/build/".$block );
 			}
 		}
+		/**
+		 * Block CSS is enqueued as view.css?ver=<block.json "version">, and that version never changed
+		 * between releases (1.0.0), so browsers and CDNs (Cloudflare caches for a year) kept serving the
+		 * old file after an update and CSS fixes stayed hidden. Give every block of THIS plugin (recognised by where its block.json lives) the plugin version instead, so each release gets
+		 * new asset URLs. Block scripts already carry a content hash from their .asset.php files.
+		 *
+		 * @param array $metadata Block metadata from block.json.
+		 * @return array
+		 */
+		function versionBlockAssets( $metadata ) {
+			if ( ! empty( $metadata['file'] ) && 0 === strpos( wp_normalize_path( $metadata['file'] ), wp_normalize_path( BPSC_DIR_PATH ) ) ) {
+				$metadata['version'] = BPSC_VERSION;
+
+				// Default and example pictures ship in assets/ and are written in block.json as
+				// "bpsc-asset:<path>" (see src/utils/assets.js); turn them into real URLs.
+				foreach ( [ 'attributes', 'example' ] as $key ) {
+					if ( ! empty( $metadata[ $key ] ) && is_array( $metadata[ $key ] ) ) {
+						array_walk_recursive( $metadata[ $key ], [ $this, 'resolveAssetToken' ] );
+					}
+				}
+
+				// Product Grid needs WooCommerce: while it is inactive the block stays registered
+				// (so pages that use it keep their settings) but is hidden from the inserter.
+				if ( isset( $metadata['name'] ) && 'bpsc/product-grid-section' === $metadata['name'] && ! $this->isWooActive() ) {
+					$metadata['supports']             = isset( $metadata['supports'] ) && is_array( $metadata['supports'] ) ? $metadata['supports'] : [];
+					$metadata['supports']['inserter'] = false;
+				}
+			}
+			return $metadata;
+		}
+
+		/**
+		 * Replace the "bpsc-asset:" token in a string with the plugin's assets/ URL.
+		 *
+		 * @param mixed $value Value to update (by reference).
+		 */
+		public function resolveAssetToken( &$value ) {
+			if ( is_string( $value ) && false !== strpos( $value, 'bpsc-asset:' ) ) {
+				$value = str_replace( 'bpsc-asset:', BPSC_DIR_URL . 'assets/', $value );
+			}
+		}
+
+		/**
+		 * Whether WooCommerce is loaded. Only valid from `init` on: plugins load alphabetically, so
+		 * Section Collection is included BEFORE WooCommerce and checking at include time would be false.
+		 * Filterable (`bpsc_woocommerce_active`) so tests can simulate an inactive store.
+		 *
+		 * @return bool
+		 */
+		function isWooActive() {
+			return (bool) apply_filters( 'bpsc_woocommerce_active', class_exists( 'WooCommerce' ) && function_exists( 'wc_get_products' ) );
+		}
+
 		function enqueueAssets(){
 			wp_enqueue_style( 'bndl-style', BPSC_DIR_URL . 'build/index.css', [], BPSC_VERSION );
-			wp_enqueue_script( 'bndl-script', BPSC_DIR_URL . 'build/index.js', ['wp-blocks'], BPSC_VERSION, true );
+			wp_enqueue_script( 'bndl-script', BPSC_DIR_URL . 'build/index.js', ['wp-blocks', 'wp-i18n'], BPSC_VERSION, true );
+			wp_set_script_translations( 'bndl-script', 'section-collection', BPSC_DIR_PATH . 'languages' );
 
 			// Expose the disabled-blocks list to the editor. Every block bundle
-			// (free build/index.js and Pro build/pro/index.js) registers all of
-			// its blocks client-side, so the server-side register_block_type skip
+			// (build/index.js) registers all of its blocks client-side, so the server-side register_block_type skip
 			// alone doesn't hide a disabled block in the editor — the bundles read
 			// this global and unregister the disabled ones. Attached to wp-blocks
-			// (a dependency of both bundles) so it's set before either runs.
+			// (a dependency of the bundle) so it's set before it runs.
 			$disabled = array_values( (array) get_option( 'bpscDisabledBlocks', [] ) );
+			// Inner Page Banner: which page currently holds the "Whole site" banner.
+			$site_banner = BPSCSiteBanner::get();
+			$site_info   = $site_banner ? [
+				'id'    => (int) $site_banner['post_id'],
+				'title' => wp_strip_all_tags( get_the_title( (int) $site_banner['post_id'] ) ),
+			] : null;
+			// Product Grid (WooCommerce): the editor bundle registers the block as a "needs WooCommerce"
+			// stub unless active is true, and the preview reads the store settings below.
+			$woo = [ 'active' => false ];
+			if ( $this->isWooActive() ) {
+				$woo = [
+					'active'         => true,
+					'hideOutOfStock' => 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ),
+					'ajaxAdd'        => 'yes' === get_option( 'woocommerce_enable_ajax_add_to_cart' ),
+					'ratings'        => function_exists( 'wc_review_ratings_enabled' ) ? (bool) wc_review_ratings_enabled() : true,
+					'shopUrl'        => function_exists( 'wc_get_page_permalink' ) ? esc_url_raw( wc_get_page_permalink( 'shop' ) ) : '',
+				];
+			}
 			wp_add_inline_script(
 				'wp-blocks',
-				'window.bpscDisabledBlocks = ' . wp_json_encode( $disabled ) . ';',
+				'window.bpscWc = ' . wp_json_encode( $woo ) . ';window.bpscDisabledBlocks = ' . wp_json_encode( $disabled ) . ';window.bpscAssetsUrl = ' . wp_json_encode( esc_url_raw( BPSC_DIR_URL . 'assets/' ) ) . ';window.bpscIpbSite = ' . wp_json_encode( [ 'banner' => $site_info, 'headerSelector' => BPSCSiteBanner::default_selector(), 'titleSelector' => BPSCSiteBanner::default_title_selector(), 'canSet' => current_user_can( 'edit_theme_options' ) ] ) . ';',
 				'after'
 			);
 
@@ -314,7 +289,6 @@ if( !class_exists( 'BPSCPlugin' ) ){
 			wp_localize_script( 'bpsc-template-library', 'scTemplateLibrary', [
 				'nonce'      => wp_create_nonce( 'wp_ajax' ),
 				'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
-				'isPremium'  => function_exists( 'sc_can_use_pro' ) ? sc_can_use_pro() : false,
 				'pricingUrl' => admin_url( 'admin.php?page=section-collection#/pricing' ),
 				'logo'       => BPSC_DIR_URL . 'assets/logo.svg',
 				'bblocks'    => $bblocks,
@@ -347,7 +321,6 @@ if( !class_exists( 'BPSCPlugin' ) ){
 			if ( $has_map ) {
 				$leaflet_js  = BPSC_DIR_PATH . 'assets/leaflet/leaflet.js';
 				$leaflet_css = BPSC_DIR_PATH . 'assets/leaflet/leaflet.css';
-				$has_local   = file_exists( $leaflet_js ) && file_exists( $leaflet_css );
 
 				if ( file_exists( $leaflet_css ) ) {
 					wp_enqueue_style(
@@ -366,39 +339,7 @@ if( !class_exists( 'BPSCPlugin' ) ){
 						true
 					);
 				}
-
-				// Safety net: if the locally bundled Leaflet is unavailable (so
-				// window.L never loaded), pull it from the public CDN at runtime so
-				// the Map block still renders. The URL lives in a JS string (not in
-				// a wp_enqueue_* call), so no asset is offloaded by the plugin.
-				if ( ! $has_local ) {
-					add_action( 'wp_footer', [ $this, 'printLeafletFallback' ], 5 );
-					add_action( 'admin_footer', [ $this, 'printLeafletFallback' ], 5 );
-				}
 			}
-		}
-
-		/**
-		 * Runtime fallback that injects Leaflet from the CDN only when the locally
-		 * bundled copy is missing. Kept out of the asset-enqueue system on purpose.
-		 */
-		function printLeafletFallback() {
-			$css = esc_url( 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' );
-			$js  = esc_url( 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js' );
-			?>
-			<script>
-			( function () {
-				if ( window.L ) { return; }
-				var c = document.createElement( 'link' );
-				c.rel = 'stylesheet';
-				c.href = <?php echo wp_json_encode( $css ); ?>;
-				document.head.appendChild( c );
-				var s = document.createElement( 'script' );
-				s.src = <?php echo wp_json_encode( $js ); ?>;
-				document.head.appendChild( s );
-			} )();
-			</script>
-			<?php
 		}
 
 		/**
@@ -418,12 +359,6 @@ if( !class_exists( 'BPSCPlugin' ) ){
 			if ( file_exists( $leaflet_css_path ) ) {
 				$settings['styles'][] = [
 					'css' => file_get_contents( $leaflet_css_path ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading a bundled local CSS file.
-				];
-			} else {
-				// Fallback when the bundled CSS is unavailable. The URL lives in a
-				// CSS @import string, not in a wp_enqueue_* call.
-				$settings['styles'][] = [
-					'css' => "@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');",
 				];
 			}
 			return $settings;

@@ -1,10 +1,11 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 $this_sdk_version = '2.12.0';
 
-if (!class_exists('BPluginsFSLite')) {
+if (!class_exists('BPSC_BPluginsFSLite')) {
     require_once(dirname(__FILE__) . '/require.php');
 
-    class BPluginsFSLite
+    class BPSC_BPluginsFSLite
     {
 
         protected $file = null;
@@ -20,7 +21,7 @@ if (!class_exists('BPluginsFSLite')) {
             $this->prefix = $this->config->prefix ?? $this->config->slug;
 
             if (\is_admin()) {
-                new FSActivate($this->config, $this->__FILE__);
+                new BPSC_FSActivate($this->config, $this->__FILE__);
             }
         }
 
@@ -68,8 +69,8 @@ if (!class_exists('BPluginsFSLite')) {
 }
 
 
-if (!function_exists('fs_lite_dynamic_init')) {
-    function fs_lite_dynamic_init($module)
+if (!function_exists('bpsc_fs_lite_dynamic_init')) {
+    function bpsc_fs_lite_dynamic_init($module)
     {
         try {
             if (function_exists('fs_dynamic_init')) {
@@ -88,7 +89,7 @@ if (!function_exists('fs_lite_dynamic_init')) {
                 }
             }
 
-            $fs = new BPluginsFSLite($module);
+            $fs = new BPSC_BPluginsFSLite($module);
             return $fs;
         } catch (\Throwable $th) {
             throw $th->getMessage();

@@ -3,7 +3,7 @@
   "apiVersion": 3,
   "name": "bpsc/mission-and-vision-section",
   "version": "1.0.0",
-  "title": "Mission And Vision section",
+  "title": "Mission and Vision Section",
   "category": "section-collection",
   "description": "A clean and responsive Mission & Vision section plugin that lets you showcase your organization’s purpose and goals with a modern, professional design.",
   "keywords": [
@@ -18,15 +18,15 @@
           "icon": "🎯",
           "title": "Our Mission",
           "description": "Our mission is to deliver high-quality, scalable, and user-focused solutions that empower businesses to grow, innovate, and succeed in the digital world.",
-          "isClickAble": true,
-          "url": "#"
+          "isClickAble": false,
+          "url": ""
         },
         {
           "icon": "🚀",
           "title": "Our Vision",
           "description": "Our vision is to become a trusted global digital partner by shaping future-ready solutions that inspire progress and long-term value.",
-          "isClickAble": true,
-          "url": "#"
+          "isClickAble": false,
+          "url": ""
         }
       ]
     },
@@ -62,16 +62,16 @@
               "left": "20px"
             },
             "tablet": {
-              "top": "30px",
-              "right": "10px",
-              "bottom": "30px",
-              "left": "10px"
+              "top": "64px",
+              "right": "20px",
+              "bottom": "64px",
+              "left": "20px"
             },
             "mobile": {
-              "top": "10px",
-              "right": "6px",
-              "bottom": "10px",
-              "left": "6px"
+              "top": "48px",
+              "right": "16px",
+              "bottom": "48px",
+              "left": "16px"
             }
           },
           "minHeight": {
@@ -88,9 +88,9 @@
             "mobile": "350px"
           },
           "width": {
-            "desktop": "480px",
-            "tablet": "480px",
-            "mobile": "480px"
+            "desktop": "544px",
+            "tablet": "544px",
+            "mobile": "544px"
           },
           "borderRadius": {
             "top": "8px",
@@ -211,7 +211,7 @@
       "default": {
         "status": true,
         "title": "Mission & Vision",
-        "description": " We are driven by clarity, commitment, and innovation to build meaningful digital experiences that create real impact."
+        "description": "We are driven by clarity, commitment, and innovation to build meaningful digital experiences that create real impact."
       }
     },
     "options": {

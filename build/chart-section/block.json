@@ -22,7 +22,7 @@
         {
           "label": "Pulsar",
           "value": 85,
-          "color": "#f05f8c"
+          "color": "#d9644a"
         },
         {
           "label": "Vega",
@@ -86,9 +86,9 @@
             }
           },
           "minHeight": {
-            "desktop": "100vh",
-            "tablet": "100vh",
-            "mobile": "100vh"
+            "desktop": "auto",
+            "tablet": "auto",
+            "mobile": "auto"
           }
         },
         "chartCont": {
@@ -141,7 +141,8 @@
           },
           "gridColor": "#303c54",
           "labelColor": "#a7b9e0",
-          "valueColor": "#d2defc"
+          "valueColor": "#d2defc",
+          "lineColor": ""
         },
         "dataPanel": {
           "bg": {
@@ -158,7 +159,8 @@
           },
           "headerColor": "#7682a0",
           "labelColor": "#f0f4ff",
-          "valueColor": "#98a9c7"
+          "valueColor": "#98a9c7",
+          "title": "Data"
         }
       }
     },

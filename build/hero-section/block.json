@@ -17,13 +17,13 @@
       "type": "object",
       "default": {
         "title": "It has never been that easy",
-        "subTitle": "Connect into Internet of Things everywhere The size of the columns is determined by the size of the container and on the size of the content of the items in the column",
+        "subTitle": "Pick a style, write your own words and publish. Everything here can be changed from the block settings, no code needed.",
         "btnOneText": "Let's Do It",
         "btnOneUrl": {},
         "btnTwoText": "Learn More",
         "btnTwoUrl": {},
         "img": {
-          "url": "https://templates.bplugins.com/wp-content/uploads/2025/02/n-30.jpg"
+          "url": "bpsc-asset:images/defaults/n-30.webp"
         }
       }
     },
@@ -51,22 +51,22 @@
         },
         "padding": {
           "desktop": {
-            "top": "30px",
-            "right": "15px",
-            "bottom": "30px",
-            "left": "40px"
+            "top": "64px",
+            "right": "56px",
+            "bottom": "64px",
+            "left": "56px"
           },
           "tablet": {
-            "top": "30px",
-            "right": "15px",
-            "bottom": "30px",
-            "left": "40px"
+            "top": "48px",
+            "right": "32px",
+            "bottom": "48px",
+            "left": "32px"
           },
           "mobile": {
-            "top": "10px",
-            "right": "10px",
-            "bottom": "10px",
-            "left": "100px"
+            "top": "40px",
+            "right": "20px",
+            "bottom": "40px",
+            "left": "20px"
           }
         },
         "border": {
@@ -90,13 +90,12 @@
       "default": {
         "typo": {
           "fontSize": {
-            "desktop": 25,
-            "tablet": 20,
-            "mobile": 15
+            "desktop": 44,
+            "tablet": 36,
+            "mobile": 28
           },
-          "fontWeight": 400,
-          "fontFamily": "Arial, sans-serif",
-          "lineHeight": "135%"
+          "fontWeight": 700,
+          "lineHeight": "115%"
         },
         "color": "#fff"
       }
@@ -111,8 +110,7 @@
             "mobile": 15
           },
           "fontWeight": 400,
-          "fontFamily": "Arial, sans-serif",
-          "lineHeight": "135%"
+          "lineHeight": "160%"
         },
         "color": "#fff"
       }
@@ -127,7 +125,6 @@
             "mobile": 15
           },
           "fontWeight": 400,
-          "fontFamily": "Arial, sans-serif",
           "lineHeight": "135%"
         },
         "colors": {

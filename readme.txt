@@ -1,15 +1,15 @@
 === Section Collection – Add Ready-made Sections to Design Modern Websites ===
 Contributors: bplugins, abuhayat, sojibislam9878
 Donate link:  https://www.buymeacoffee.com/abuhayat
-Tags: gutenberg blocks, block patterns, templates, section, page builder
+Tags: gutenberg, sections, templates, landing page, page builder
 Requires at least: 6.2
-Tested up to: 7.0
-Stable tag: 2.0.12
+Tested up to: 7.1
+Stable tag: 2.1.0
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-50+ ready-made Gutenberg section templates and block patterns. Build landing pages fast with hero, pricing, FAQ and testimonial sections — no coding.
+60+ ready-made Gutenberg section templates and block patterns. Build landing pages fast with hero, pricing, FAQ and testimonial sections, no code.
 
 == Description ==
 
@@ -18,7 +18,7 @@ Section Collection helps you build pages quickly using a growing library of Gute
 **[Support](https://bplugins.com/support) | [Demo](https://sectionswp.com)**
 
 
-https://youtu.be/6r78PcXgElE
+https://youtu.be/hYAPbj4sXxY
 
 
 The plugin works entirely inside the block editor, offering a clean and efficient workflow for users who prefer native Gutenberg blocks over heavy page builders.
@@ -67,28 +67,40 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Storytelling Section - [Live Demo](https://sectionswp.com/demo/storytelling-section) | [Demo Video](https://youtu.be/wGuDqZzML38)
 - Recommendation Section - [Live Demo](https://sectionswp.com/demo/recommendation-section) | [Demo Video](https://youtu.be/c1U16NSrjqc)
 - Filterable Showcase Section - [Live Demo](https://sectionswp.com/demo/filterable-showcase-section) | [Demo Video](https://youtu.be/GF_ZLAszZFU)
-- Carousel Testimonial Section - [Live Demo](https://sectionswp.com/demo/carousel-testimonial-section)| [Demo Video](https://youtu.be/k8nwyeFcWGE)
-- Resource Download Section - [Live Demo](https://sectionswp.com/demo/resource-download-section)| [Demo Video](https://youtu.be/aezdPhwkZRE)
-- Snippet Copy Section - [Live Demo](https://sectionswp.com/demo/snippet-copy-section)| [Demo Video](https://youtu.be/nXeijIS3TBs)
-- Floating CTA Section - [Live Demo](https://sectionswp.com/demo/floating-cta-section)| [Demo Video](https://youtu.be/Zhu6JBevGkM)
-- Orbiting Team Section - [Live Demo](https://sectionswp.com/demo/orbiting-team-section)| [Demo Video](https://youtu.be/Q_YmS8Z94aU)
-- Map Section - [Live Demo](https://sectionswp.com/demo/map-section)| [Demo Video](https://youtu.be/uUNY5uHVPAs)
-- Schedule Section - [Live Demo](https://sectionswp.com/demo/schedule-section)| [Demo Video](https://youtu.be/ifeKyNXi990)
-- How It Works Section - [Live Demo](https://sectionswp.com/demo/how-it-works-section)| [Demo Video](https://youtu.be/XrdsiC9FnEs)
-- Open Positions Section - [Live Demo](https://sectionswp.com/demo/open-positions-section)| [Demo Video](https://youtu.be/qsQ8M3m5Fso)
-- Pricing Toggle Section - [Live Demo](https://sectionswp.com/demo/pricing-toggle-section)| [Demo Video](https://youtu.be/FfPmEN9qJxg)
-- Social Proof Wall Section - [Live Demo](https://sectionswp.com/demo/social-proof-wall-section)| [Demo Video](https://youtu.be/ro4IhODAgRI)
-- Awards & Recognition Section - [Live Demo](https://sectionswp.com/demo/awards-recognition-section)| [Demo Video](https://youtu.be/34GkFkeRW7E)
-- Tabbed Feature Showcase Section - [Live Demo](https://sectionswp.com/demo/tabbed-feature-showcase-section)| [Demo Video](https://youtu.be/H8U-fsNa7iM)
-- Food & Restaurant Menu Section - [Live Demo](https://sectionswp.com/demo/food-restaurant-menu-section)| [Demo Video](https://youtu.be/x_dYSzhh4EU)
-- ROI / Savings Calculator Section - [Live Demo](https://sectionswp.com/demo/roi-savings-calculator-section)| [Demo Video](https://youtu.be/COlRnHPnIbc)
-- Press / Media Mentions Section - [Live Demo](https://sectionswp.com/demo/press-media-mentions-section/)| [Demo Video](https://youtu.be/_vz9ycvIrL0)
-- Project Portfolio Section - [Live Demo](https://sectionswp.com/demo/project-portfolio-section)| [Demo Video](https://youtu.be/J06KsalgPuw)
-- Lead Quiz Section - [Live Demo](https://sectionswp.com/demo/lead-quiz-section)| [Demo Video](https://youtu.be/-GDGPSTlCb4)
-- Announcement Bar Section - [Live Demo](https://sectionswp.com/demo/announcement-bar-section)| [Demo Video](https://youtu.be/WjLB7iGYTyQ)
-- Newsletter Section - an email signup form that saves subscribers to your site (or posts to Mailchimp, ConvertKit, Brevo or MailerLite), with optional name and consent fields, benefits list, social proof and five style presets.
-- Footer Section - a modular site footer with a brand block, nested link columns, social icons, an auto-updating copyright bar, and an optional back-to-top button, in five style presets.
-- Donation Campaign Section - a fundraising section with a goal progress bar, thermometer or ring, donors and days-left stats, preset amount chips with a one-time / monthly toggle, and a Donate button that links to your own payment page (no payments handled), in four style presets.
+- Carousel Testimonial Section - [Live Demo](https://sectionswp.com/demo/carousel-testimonial-section) | [Demo Video](https://youtu.be/k8nwyeFcWGE)
+- Resource Download Section - [Live Demo](https://sectionswp.com/demo/resource-download-section) | [Demo Video](https://youtu.be/aezdPhwkZRE)
+- Snippet Copy Section - [Live Demo](https://sectionswp.com/demo/snippet-copy-section) | [Demo Video](https://youtu.be/nXeijIS3TBs)
+- Floating CTA Section - [Live Demo](https://sectionswp.com/demo/floating-cta-section) | [Demo Video](https://youtu.be/Zhu6JBevGkM)
+- Orbiting Team Section - [Live Demo](https://sectionswp.com/demo/orbiting-team-section) | [Demo Video](https://youtu.be/Q_YmS8Z94aU)
+- Map Section - [Live Demo](https://sectionswp.com/demo/map-section) | [Demo Video](https://youtu.be/uUNY5uHVPAs)
+- Schedule Section - [Live Demo](https://sectionswp.com/demo/schedule-section) | [Demo Video](https://youtu.be/ifeKyNXi990)
+- How It Works Section - [Live Demo](https://sectionswp.com/demo/how-it-works-section) | [Demo Video](https://youtu.be/XrdsiC9FnEs)
+- Open Positions Section - [Live Demo](https://sectionswp.com/demo/open-positions-section) | [Demo Video](https://youtu.be/qsQ8M3m5Fso)
+- Pricing Toggle Section - [Live Demo](https://sectionswp.com/demo/pricing-toggle-section) | [Demo Video](https://youtu.be/FfPmEN9qJxg)
+- Social Proof Wall Section - [Live Demo](https://sectionswp.com/demo/social-proof-wall-section) | [Demo Video](https://youtu.be/ro4IhODAgRI)
+- Awards & Recognition Section - [Live Demo](https://sectionswp.com/demo/awards-recognition-section) | [Demo Video](https://youtu.be/34GkFkeRW7E)
+- Tabbed Feature Showcase Section - [Live Demo](https://sectionswp.com/demo/tabbed-feature-showcase-section) | [Demo Video](https://youtu.be/H8U-fsNa7iM)
+- Food & Restaurant Menu Section - [Live Demo](https://sectionswp.com/demo/food-restaurant-menu-section) | [Demo Video](https://youtu.be/x_dYSzhh4EU)
+- ROI / Savings Calculator Section - [Live Demo](https://sectionswp.com/demo/roi-savings-calculator-section) | [Demo Video](https://youtu.be/COlRnHPnIbc)
+- Press / Media Mentions Section - [Live Demo](https://sectionswp.com/demo/press-media-mentions-section/) | [Demo Video](https://youtu.be/_vz9ycvIrL0)
+- Project Portfolio Section - [Live Demo](https://sectionswp.com/demo/project-portfolio-section) | [Demo Video](https://youtu.be/J06KsalgPuw)
+- Lead Quiz Section - [Live Demo](https://sectionswp.com/demo/lead-quiz-section) | [Demo Video](https://youtu.be/-GDGPSTlCb4)
+- Announcement Bar Section - [Live Demo](https://sectionswp.com/demo/announcement-bar-section) | [Demo Video](https://youtu.be/WjLB7iGYTyQ)
+- Newsletter Section - [Live Demo](https://sectionswp.com/demo/newsletter-section/) | [Demo Video](https://youtu.be/63sFDr8SnhE)
+- Footer Section - [Live Demo](https://sectionswp.com/demo/footer-section/) | [Demo Video](https://youtu.be/xTN5ns1_MwQ)
+- Header Section - [Live Demo](https://sectionswp.com/demo/header-section/) | [Demo Video](https://youtu.be/ztyWexLVEBw)
+- Donation Campaign Section - [Live Demo](https://sectionswp.com/demo/donation-campaign-section/) | [Demo Video](https://youtu.be/EzwcwU7FqdQ)
+- Contact Form Section - [Live Demo](https://sectionswp.com/demo/contact-form-section/) | [Demo Video](https://youtu.be/C-lak6G2R8A)
+- Inner Page Banner Section - [Live Demo](https://sectionswp.com/demo/inner-page-banner-section/) | [Demo Video](https://youtu.be/5PHT6fCNAss)
+- Blog Posts Section - [Live Demo](https://sectionswp.com/demo/latest-posts-section/) | [Demo Video](https://youtu.be/gSk7nieJ7Kk)
+- Gallery Section - [Live Demo](https://sectionswp.com/demo/gallery-section/) | [Demo Video](https://youtu.be/NH3m_huTZrs)
+- Product Grid Section (needs WooCommerce) - [Live Demo](https://sectionswp.com/demo/product-grid-section/)
+- Stacking Cards Scroll Deck (Pro) - [Live Demo](https://sectionswp.com/demo/stacking-cards/) | [Demo Video](https://youtu.be/BiUR0Wz--PU)
+- Kinetic Text Manifesto (Pro) - [Live Demo](https://sectionswp.com/demo/kinetic-text-manifesto/) | [Demo Video](https://youtu.be/IxvdpX_idFU)
+- Hover Reveal Index (Pro) - [Live Demo](https://sectionswp.com/demo/hover-reveal-index/) | [Demo Video](https://youtu.be/WzN79T4RxcE)
+- Zoom Explorer (Pro) - [Live Demo](https://sectionswp.com/demo/zoom-explorer/) | [Demo Video](https://youtu.be/R89YgnCPMsE)
+- Interactive Page-Flip Lookbook (Pro) - [Live Demo](https://sectionswp.com/demo/page-flip-lookbook/) | [Demo Video](https://youtu.be/arFnOMZb72o)
+- Split-Flap Reveal Board (Pro) - [Live Demo](https://sectionswp.com/demo/split-flap-reveal-board/) | [Demo Video](https://youtu.be/YV5A9-u_GQ4)
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
@@ -140,10 +152,11 @@ Enjoy readymade beautiful website sections!
 
 == Installation ==
 
-= From Gutenberg Editor: =
-1. Go to the WordPress Block/Gutenberg Editor
-2. Search For **Section Collection**
-3. Click on the **Section Collection** to add the block
+= From your WordPress dashboard: =
+1. Go to **Plugins > Add New Plugin**
+2. Search for **Section Collection**
+3. Click **Install Now**, then **Activate**
+4. Open any post or page in the block editor and add a section from the **Section Collection** category
 
 = Download & Upload: =
 1. Download the **Section Collection** plugin (*.zip file*)
@@ -165,6 +178,10 @@ Yes, Section Collection is a free Gutenberg block plugin.
 = Does it work with any WordPress theme? =
 
 Yes, it will work with any standard WordPress theme.
+
+= Does the Product Grid section need WooCommerce? =
+
+Yes, the Product Grid section is only available while WooCommerce is active. All other sections work without it.
 
 = Can I change block settings? =
 
@@ -188,11 +205,162 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 5. Style 4
 
 
+== Source code ==
+
+The JavaScript and CSS in the plugin's `build` folder are compiled. The human-readable source is included in the plugin itself, in the `src` folder, together with the build files `package.json`, `webpack.config.js` and the build helpers in `bin` and `build-tools`.
+
+Some editor controls and dashboard components come from bpl-tools, our shared open-source library: https://github.com/bPlugins/bpl-tools (this release was built from commit 4f63ee38fec0034621560829b70966cdf3fb2592).
+
+To build the plugin yourself (Node.js 18 or newer):
+
+1. Put the `section-collection` folder and bpl-tools side by side in the same folder, for example `wp-content/plugins`:
+   `git clone https://github.com/bPlugins/bpl-tools.git`
+   `git -C bpl-tools checkout 4f63ee38fec0034621560829b70966cdf3fb2592`
+2. In the `section-collection` folder, run `npm install` and then `npm run build`.
+
+The build is written to the `build` folder. bpl-tools needs no install of its own; it uses the packages installed in `section-collection`.
+
+
+== External services ==
+
+Section Collection connects to the services below. Most of them are used only in the WordPress admin area, when an administrator opens a certain screen or clicks a certain button. On your site's front end, a visitor's browser contacts an outside service only for Google Fonts you choose, map tiles, a video a visitor chooses to play, or a newsletter form you point at an outside provider, as described below. All default pictures, the default video and the default fonts are included in the plugin.
+
+= Google Fonts (fonts.googleapis.com, fonts.gstatic.com) =
+
+Used to show fonts from Google's font library, only when you choose a Google font in a block's Typography settings. The font files are then loaded by the visitor's browser (and by the editor) on pages that contain the block, so Google receives the visitor's IP address and browser details.
+
+The fonts used by the default designs (Manrope, Archivo, Plus Jakarta Sans and Open Sans, SIL Open Font License 1.1) are included in the plugin and load from your own site, so blocks you have not changed never contact Google.
+
+Run by Google: [Terms of service](https://policies.google.com/terms), [Privacy policy](https://policies.google.com/privacy).
+
+= Map tiles (OpenStreetMap, Esri, OpenTopoMap) =
+
+The Map Section block shows a map made of image tiles. The visitor's browser loads the tiles from the map style you choose: OpenStreetMap (tile.openstreetmap.org, the default), Esri (server.arcgisonline.com: Light Gray, Dark Gray and World Street Map) or OpenTopoMap (tile.opentopomap.org). The tile server receives the visitor's IP address and browser details, and the map area shown. Nothing is loaded on pages without a Map Section block. The Leaflet map library itself is included in the plugin.
+
+* OpenStreetMap: [Tile usage policy](https://operations.osmfoundation.org/policies/tiles/), [Privacy policy](https://osmfoundation.org/wiki/Privacy_Policy).
+* Esri: [Terms of use](https://www.esri.com/en-us/legal/terms/full-master-agreement), [Privacy policy](https://www.esri.com/en-us/privacy/overview).
+* OpenTopoMap: [About and terms](https://opentopomap.org/about).
+
+= YouTube and Vimeo =
+
+The Video Showcase block can play a YouTube or Vimeo video whose address you enter. The video player loads from YouTube (www.youtube-nocookie.com, the privacy-enhanced mode) or Vimeo (player.vimeo.com) only when a visitor clicks play. YouTube or Vimeo then receives the visitor's IP address and browser details. The block's default video is included in the plugin.
+The dashboard's Welcome page links to a walkthrough video on YouTube; it opens in a new tab, and nothing is loaded from YouTube in the dashboard.
+
+* YouTube: [Terms of service](https://www.youtube.com/t/terms), [Google privacy policy](https://policies.google.com/privacy).
+* Vimeo: [Terms of service](https://vimeo.com/terms), [Privacy policy](https://vimeo.com/privacy).
+
+= Newsletter providers (Mailchimp, ConvertKit, Brevo, MailerLite and others) =
+
+If you set the Newsletter section to "External provider" and enter your provider's form address, the visitor's browser sends the form (email address and any other fields in the form) directly to that address when the visitor subscribes. Section Collection stores nothing in that case. The terms and privacy policy of the provider you choose apply. With the default setting, submissions stay in your own site (see Privacy below).
+
+= Template Library (templates.bplugins.com) =
+
+The Template Library button in the block editor lists ready-made templates from bPlugins. The list is requested when an administrator opens the library, pages through it, filters it or searches it. The request contains the category, search words and page number. When a template is imported, its pictures are downloaded from that server into your Media Library. WordPress adds your site address to these requests, as it does for every request made with its HTTP API. The template thumbnails are loaded by the administrator's browser from the same server.
+Run by bPlugins: [Terms of service](https://bplugins.com/terms-of-service/), [Privacy policy](https://bplugins.com/privacy-policy/).
+
+= bPlugins product API (api.bplugins.com) =
+
+Shows the current Pro plans and prices on the dashboard's Pricing page and on sale pages. The request is sent when an administrator opens one of those pages and contains only the product ID; like any web request, it also reveals the browser's IP address.
+Run by bPlugins: [Terms of service](https://bplugins.com/terms-of-service/), [Privacy policy](https://bplugins.com/privacy-policy/).
+
+= Usage data opt-in (api.bplugins.com and Freemius) =
+
+After activation the plugin asks whether you want to share usage data. Nothing is sent unless you opt in. If you do, it sends your name and email address, the site name and address, the admin address, the WordPress, PHP and plugin versions, and whether you allow marketing emails; it also sends a short notice when the plugin is activated, deactivated or deleted. The data goes to bPlugins (api.bplugins.com) and to Freemius (wp.freemius.com), the service bPlugins uses to manage licences.
+[bPlugins terms](https://bplugins.com/terms-of-service/), [bPlugins privacy policy](https://bplugins.com/privacy-policy/), [Freemius terms](https://freemius.com/terms/), [Freemius privacy policy](https://freemius.com/privacy/).
+
+= Freemius checkout (checkout.freemius.com) =
+
+Used to buy Section Collection Pro. The checkout opens only when an administrator clicks a Buy button on the Pricing page, the Pro Blocks page or a sale page. It receives the product ID, the plan and licence count chosen, and any coupon. The details you then enter (name, email, payment) go to Freemius, which processes the payment.
+[Freemius terms](https://freemius.com/terms/), [Freemius privacy policy](https://freemius.com/privacy/).
+
+= WordPress.org (api.wordpress.org) =
+
+The dashboard's Our Plugins page lists other bPlugins plugins from WordPress.org when an administrator opens it; the request asks only for plugins by the author "bplugins". When you click Install there, or when the Template Library installs the free bBlocks plugin that its templates need, the plugin is downloaded from WordPress.org the same way the Plugins screen does it.
+[WordPress.org privacy policy](https://wordpress.org/about/privacy/).
+
+= Live demos (sectionswp.com) =
+
+The dashboard's Demos page and the "Live Demo" links elsewhere in the dashboard are plain links that open our demo pages on sectionswp.com in a new tab; nothing is loaded from sectionswp.com until you click one.
+Run by bPlugins: [Terms of service](https://bplugins.com/terms-of-service/), [Privacy policy](https://bplugins.com/privacy-policy/).
+
+
 == Privacy ==
 
-Section Collection only stores personal data when a visitor submits a form built with one of its sections (for example the Newsletter section). When that happens the plugin stores the email address, an optional name, a consent flag, the page the form was on, the date, and an internal id of the form block. IP addresses are never stored (the rate limiter only keeps a short-lived hashed value). The data stays in your own site database (table `bpsc_entries`) and is never sent to any third party by the plugin. If you turn on the Newsletter section option "Email me when someone subscribes", the subscriber email, name and page are emailed to the recipient you choose (the site admin by default) through your site mail setup. If you set the Newsletter section to an external provider (Mailchimp, ConvertKit, Brevo, MailerLite and similar), the visitor submits the form directly to the provider address you configure, so the data goes to that provider under its own privacy policy and Section Collection stores nothing. Submissions can be viewed, exported and deleted under Section Collection > Newsletters (the menu appears while the Newsletter section is enabled on the Blocks page; with several form sections it is called Submissions), and they are included in WordPress Tools > Export Personal Data and Tools > Erase Personal Data. Stored submissions are kept when the plugin is deleted unless you enable "Delete all submissions when the plugin is deleted" on that page.
+Section Collection only stores personal data when a visitor submits a form built with one of its sections (for example the Newsletter or Contact Form section). When that happens the plugin stores the email address, an optional name, a consent flag, the page the form was on, the date, and an internal id of the form block. The Contact Form section additionally stores the message text and, when you turn those fields on, the phone number, subject, the choice made in the dropdown and a consent flag. If you leave "Email me when a message arrives" on in the Contact Form section (it is on by default), the visitor's name, email, phone, subject, message and page are emailed to the recipient you choose (the site admin by default) through your site mail setup, with the visitor's address set as the reply address. IP addresses are never stored (the rate limiter only keeps a short-lived hashed value). The data stays in your own site database (table `bpsc_entries`) and is never sent to any third party by the plugin. If you turn on the Newsletter section option "Email me when someone subscribes", the subscriber email, name and page are emailed to the recipient you choose (the site admin by default) through your site mail setup. If you set the Newsletter section to an external provider (Mailchimp, ConvertKit, Brevo, MailerLite and similar), the visitor submits the form directly to the provider address you configure, so the data goes to that provider under its own privacy policy and Section Collection stores nothing. Submissions can be viewed, exported and deleted under Section Collection > Newsletters or Contact Messages (the menu appears while the Newsletter or Contact Form section is enabled on the Blocks page; with several form sections it is called Submissions), and they are included in WordPress Tools > Export Personal Data and Tools > Erase Personal Data. Stored submissions are kept when the plugin is deleted unless you enable "Delete all submissions when the plugin is deleted" on that page.
+
+### Enjoying Section Collection?
+
+Your support helps us improve and bring more useful blocks to the WordPress community!
+
+👥 **[Join Our Facebook Community](https://www.facebook.com/groups/wordpress.gutenberg.block.community)**  
+Connect with other users, share ideas, and get help.
+
+🎬 **[Explore Video Tutorials](https://www.youtube.com/channel/UCef3sjSYdb8B1t4r0maMYoQ)**  
+Learn how to get the most out of Section Collection.
+
+⭐ **[Rate Section Collection on WordPress.org](https://wordpress.org/support/plugin/section-collection/reviews/#new-post)**  
+Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Changelog ==
+
+= 2.1.0 - 9 December, 2026 =
+* Improved security: style values from section settings (colours, sizes, fonts and similar) are checked before they are written into the page, so an invalid value can no longer break out of the section's CSS.
+* Improved: default and preset images now ship with the plugin instead of loading from other websites, and the map section no longer falls back to an outside CDN.
+* Improved: the default fonts of About Us, Team, FAQ, Call to Action, Info List and Pricing Table (Manrope, Archivo, Plus Jakarta Sans, Open Sans) now ship with the plugin, so these sections no longer load Google Fonts unless you choose a Google font yourself.
+* Changed: preset and default button links in Info List, Call to Action, Pricing Table and Feature Overview now point to "#" instead of other websites. Replace them with your own links.
+* Improved: every text in the editor and the Section Collection dashboard can now be translated (many of them could not be translated before).
+* Improved: the dashboard no longer hides other plugins' admin notices, no longer loads Google Fonts, and no longer embeds demo pages from other websites; demos open in a new tab instead.
+* Improved: the Section Collection menu no longer shares its position with the WordPress "Pages" menu.
+* Improved: updated the bundled opt-in library; it no longer redirects after bulk plugin activation and only loads on Section Collection pages.
+* Improved: the readme now lists every outside service the plugin can contact, and the full source code is included.
+* Removed: the Black Friday deal page, the dashboard offer card and the Plugins-page link (the sale has ended).
+* Removed: Pro code from the free plugin. Pro sections now come from the separate Section Collection Pro plugin.
+
+= 2.0.19 - 2 December, 2026 =
+* Added a new Product Grid section (free, requires WooCommerce): your store products as a card grid in five styles. Choose latest, featured, on-sale, best-selling, top-rated, category or hand-picked products; set columns per device; show or hide image (with hover image), sale and out-of-stock badges, category, title, rating, price, short description and the Add to cart button (works with AJAX add to cart; variable, grouped and external products get the right button). Out-of-stock and hidden products follow your WooCommerce settings. The section is only available while WooCommerce is active; pages that use it stay safe (nothing is shown) if WooCommerce is deactivated.
+* Added a Black Friday deal page under Section Collection (free sites only, while the sale runs): live sale prices for every plan, a countdown and a one-click checkout with the coupon applied. The dashboard offer card and the Plugins-page link now open it.
+
+= 2.0.18 - 29 November, 2026 =
+* Added a new Blog Posts section (free): shows your latest posts as a card grid with 1 to 4 columns, featured image (or a placeholder), category, title, excerpt, author, date, optional reading time and comment count, a read more link, an optional "View all posts" button and four styles. Choose how many posts to show and in which order. The posts are printed on the server, so they are in your page HTML for search engines and need no extra requests. You can also manage posts from the section in the editor: add a new post, quick-edit a post (title, excerpt, category, featured image, status) or move it to the Trash, without leaving the page.
+* Added a new Gallery section (free): a photo gallery in four layouts (grid, masonry, justified rows and featured, where the first image is twice as big) with five styles. Click an image to open it in a lightbox with arrows, keyboard keys, swiping on phones, captions and an image counter. Optional filter tabs by category, a "Load more" button, captions on hover, always on or below the image, hover effects and a photo frame. Add images from the media library or by URL, drag to reorder, and set alt text, caption and category for each. Media library images load with responsive sizes and lazy loading, so big galleries stay fast.
+* Fixed: buttons and links in 22 sections (Header, Footer, Pricing Toggle, Contact Form, Donation Campaign, Team, Ticker and more) were underlined in themes that underline every link, such as OceanWP. Links that are meant to be underlined keep their underline.
+* Fixed: after an update, sections now always load their newest styles. Their CSS files kept the same version number in every release, so browsers and caching services (such as Cloudflare) could keep showing the old styles and hide fixes.
+
+= 2.0.17 - 28 November, 2026 =
+* Added a new Inner Page Banner section (free): a page title band for inner pages with the real page title, a server-built breadcrumb trail (pages, posts, categories, archives, search and 404), image, gradient or solid background with an overlay, optional buttons, optional BreadcrumbList data, and five styles. Show it on one page or on the whole site: in "Whole site" mode it appears under your header on every page, post, archive, search and 404 page that has no banner of its own. It can also hide the theme's own page title so the title never shows twice.
+
+= 2.0.16 - 25 November, 2026 =
+* New: Contact Form Section (free): an info panel plus a contact form that saves messages to Section Collection > Contact Messages, with optional email notification (replying goes straight to the visitor), five styles, and optional phone, subject, dropdown and consent fields.
+* New: Submissions page: click "View" on a message to read all of its details, reply by email or delete it. The CSV export contains the full message text.
+* Improved: Submissions page redesigned with entry totals, tabs with unread badges, cleaner rows, and a card layout on mobile.
+* Fixed: Newsletter Section: with several newsletter blocks on one page, each block now keeps its own email notification settings.
+
+= 2.0.15 - 23 November, 2026 =
+* Improved: A full review of every section: fixes in 60+ sections for the published page, phones and tablets, and readable colours.
+* Improved: Lighter pages: 20 sections no longer load the whole block editor for visitors, and images, icons and fonts that were loaded from other websites now ship with the plugin.
+* Fixed: Two copies of the same section on one page no longer share each other's colours or settings (Service, Flip Box, Snippet Copy, Pricing Table, Progress and more).
+* Fixed: Map shows maps again (the old default map style needed an API key); saved maps switch to a free map automatically.
+* Fixed: Phone and tablet layouts in Announcement Bar, Open Positions, Orbiting Team, Image Hotspots, Sticky Feature Steps, Horizontal Scroll Story and more.
+* Fixed: Unreadable text and buttons in Lead Quiz, Food Menu, Pricing Toggle, ROI Calculator, Press Mentions and other dark styles.
+* Fixed: Video sections load lighter sample videos and play straight away in the lightbox.
+* Fixed: Section titles use h2 instead of h1, and tabs and sliders work better with the keyboard and screen readers.
+* Fixed: Carousel Testimonial blocks added before 2.0.10 no longer show "This block contains unexpected or invalid content" in the editor.
+* Fixed: The settings of 10 older sections can now be translated.
+* New: New settings in several sections, such as an inline mode for Floating CTA, flip direction for Flip Box, thousands separators for Counter and colour logos for Brand Sponsor.
+
+= 2.0.14 - 8 November, 2026 =
+* Added a new free section:
+1. Header Section — a complete site header that needs no other block or plugin: logo (image or a text logo with a small mark, or your site title and logo), a menu built from custom links or from any WordPress menu with dropdowns, fly-outs and 2 to 4 column mega panels with a featured card, primary and secondary buttons, search (overlay, inline or dropdown), an optional top bar with contact items, social links and a dismissible announcement, an accessible mobile drawer with a focus trap, sticky, shrink-on-scroll, smart-hide and transparent-over-hero modes with no layout shift, automatic current-page highlighting, full keyboard and screen reader support, reduced-motion support and a no-JavaScript menu, in five style presets from a clean corporate bar to a floating pill.
+* Fixed: Footer section links now use their own link colour; before, they always showed the hover colour.
+* Fixed: the Footer section's Boxed Card style no longer leaves an empty gap under the brand on phones and tablets.
+* Fixed: Split-Flap Reveal Board lines now wrap between words instead of breaking a word in half.
+* Fixed: the Cinematic Expanding Panels Rounded Card Panels style no longer cuts off the open card or the panel names on phones and tablets.
+
+= 2.0.13 - 27 October, 2026 =
+* Added a new premium section:
+1. Kinetic Text Manifesto — a big brand statement that reads itself into existence as visitors scroll, with word, line and character reveals, inline image, icon, label and counting-number chips on highlighted words, an optional short pin, a cursor spotlight look, a plain-text fallback for no-JavaScript and reduced motion, in five style presets from a reading fill to a 3D character flip.
+* Fixed: the Footer section's Boxed Card style no longer makes the page scroll sideways.
+* Fixed: the Hover Reveal Index Dark Side Preview Panel style no longer makes the page scroll sideways.
 
 = 2.0.12 - 27 October, 2026 =
 * Added a new premium section:
@@ -425,6 +593,30 @@ Section Collection only stores personal data when a visitor submits a form built
 
 
 == Upgrade Notice ==
+
+= 2.1.0 - 9 December, 2026 =
+* Security and privacy update: safer style values, images bundled with the plugin, full translation support. Pro sections now come from the separate Section Collection Pro plugin.
+
+= 2.0.19 - 2 December, 2026 =
+* One new free section: Product Grid Section (WooCommerce product grid, five style presets; only appears when WooCommerce is active).
+
+= 2.0.18 - 29 November, 2026 =
+* Two new free sections: Blog Posts Section (latest posts as a card grid, four style presets; add, edit and trash posts right from the editor) and Gallery Section (grid, masonry, justified or featured photo gallery with a lightbox, filter tabs and load more, five style presets). Buttons and links no longer get underlined by themes such as OceanWP.
+
+= 2.0.17 - 28 November, 2026 =
+* One new free section: Inner Page Banner Section (page title band with a breadcrumb trail, five style presets).
+
+= 2.0.16 - 25 November, 2026 =
+* One new free section: Contact Form Section (info panel and contact form saved to Section Collection > Contact Messages, optional email notification, five style presets), plus a message detail view on the Submissions page.
+
+= 2.0.15 - 23 November, 2026 =
+* Fixes and improvements across 60+ sections: phone layouts, readable colours, lighter pages, working maps and videos. Recommended for everyone.
+
+= 2.0.14 - 8 November, 2026 =
+* One new free section: Header Section (logo, dropdown and mega menus from custom links or a WordPress menu, buttons, search, top bar, mobile drawer, sticky / shrink / transparent modes, five style presets).
+
+= 2.0.13 - 27 October, 2026 =
+* One new Pro section: Kinetic Text Manifesto (a scroll-driven brand statement with word, line and character reveals and inline chips, five style presets).
 
 = 2.0.12 - 27 October, 2026 =
 * One new Pro section: Stacking Cards Scroll Deck (full-width cards that pin and stack as you scroll with depth effects and a progress rail, five style presets).

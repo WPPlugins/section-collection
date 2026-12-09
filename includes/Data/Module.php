@@ -69,6 +69,27 @@ if ( ! class_exists( 'BPSCDataModule' ) ) {
 			return is_scalar( $value ) ? (string) $value : (string) wp_json_encode( $value );
 		}
 
+		/**
+		 * Value of a column for the CSV export. Defaults to the display value;
+		 * a module can return the full, untruncated text here.
+		 *
+		 * @param string $column Column key from columns().
+		 * @param array  $row    Stored row.
+		 */
+		public function exportCell( $column, array $row ) {
+			return $this->cell( $column, $row );
+		}
+
+		/**
+		 * Ordered detail lines for the admin "View" modal. Empty = no View link.
+		 *
+		 * @param array $row Stored row.
+		 * @return array<int,array{0:string,1:string,2:string}> [ label, value, type ], type = text|email|tel|url.
+		 */
+		public function details( array $row ) {
+			return [];
+		}
+
 		/** Whether this submission already exists. Default: never a duplicate. */
 		public function isDuplicate( array $clean ) {
 			return false;

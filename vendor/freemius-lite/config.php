@@ -4,14 +4,14 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-if (! defined('FS_LITE_SLUG')) {
-    define('FS_LITE_SLUG', 'bblocksdk');
+if (! defined('BPSC_FS_LITE_SLUG')) {
+    define('BPSC_FS_LITE_SLUG', 'bblocksdk');
 }
 
-if (! defined('FS_LITE_VERSION')) {
-    define('FS_LITE_VERSION', time());
+if (! defined('BPSC_FS_LITE_VERSION')) {
+    define('BPSC_FS_LITE_VERSION', time());
 }
 
-if (! defined('FS_LITE_DIR')) {
-    define('FS_LITE_DIR', plugin_dir_path(__FILE__));
+if (! defined('BPSC_FS_LITE_DIR')) {
+    define('BPSC_FS_LITE_DIR', plugin_dir_path(__FILE__));
 }

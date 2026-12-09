@@ -55,6 +55,9 @@ if ( ! class_exists( 'BPSCEntries' ) ) {
 		 * registered, so this runs in both the free and Pro builds.
 		 */
 		public static function uninstall() {
+			// Always: the per-user "dismissed" flag left by the old BFCM 2026 campaign card (card removed in 2.1.0; plugin state, not user data).
+			delete_metadata( 'user', 0, 'bpsc_promo_banner_dismissed_permanent', '', true );
+
 			if ( ! get_option( 'bpsc_delete_data_on_uninstall' ) ) {
 				return;
 			}
@@ -65,6 +68,7 @@ if ( ! class_exists( 'BPSCEntries' ) ) {
 			delete_option( 'bpsc_db_version' );
 			delete_option( 'bpsc_delete_data_on_uninstall' );
 			delete_option( 'bpsc_newsletter_notify' );
+			delete_option( 'bpsc_contact_forms' );
 		}
 
 		public static function maybeInstall() {

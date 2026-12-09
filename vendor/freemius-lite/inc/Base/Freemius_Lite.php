@@ -1,7 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-if (!class_exists('Freemius_Lite')) {
-    class Freemius_Lite
+if (!class_exists('BPSC_Freemius_Lite')) {
+    class BPSC_Freemius_Lite
     {
         private const SDK_VERSION = '2.12.0';
         private const API_ENDPOINT = 'https://api.bplugins.com/wp-json/freemius/v1/middleware/';

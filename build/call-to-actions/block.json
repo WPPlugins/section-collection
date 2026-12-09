@@ -48,7 +48,7 @@
           "highlight": "Create More Magic",
           "description": "Dream it up, then add it to your design.",
           "buttonName": "Get a Demo",
-          "buttonLink": "https://bplugins.com/",
+          "buttonLink": "",
           "buttonNewTab": false,
           "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" id=\"arrow-right\"><path fill-rule=\"evenodd\" d=\"M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8\"></path></svg>"
         }
@@ -62,7 +62,7 @@
           "color": "#2b303600",
           "gradient": "linear-gradient(45deg, #FF0000, #00FF00)",
           "image": {
-            "url": "https://templates.bplugins.com/wp-content/uploads/2025/02/section-collection-plugin-bg-1.png"
+            "url": "bpsc-asset:images/defaults/section-collection-plugin-bg-1.webp"
           },
           "position": "center center",
           "attachment": "initial",
@@ -122,7 +122,7 @@
             "color": "#495057",
             "gradient": "linear-gradient(45deg, #FF0000, #00FF00)",
             "image": {
-              "url": "https://templates.bplugins.com/wp-content/uploads/2025/03/section-collection-bg-cta-tomor.png"
+              "url": "bpsc-asset:images/defaults/section-collection-bg-cta-tomor.webp"
             },
             "position": "center center",
             "attachment": "initial",
@@ -240,7 +240,7 @@
               "fontStyle": "normal",
               "textTransform": "none",
               "textDecoration": "auto",
-              "lineHeight": "90px",
+              "lineHeight": "115%",
               "letterSpace": "0px"
             }
           },
@@ -258,7 +258,7 @@
               "fontStyle": "normal",
               "textTransform": "none",
               "textDecoration": "auto",
-              "lineHeight": "27px",
+              "lineHeight": "160%",
               "letterSpace": "0px"
             }
           },
@@ -310,7 +310,7 @@
               "fontStyle": "normal",
               "textTransform": "none",
               "textDecoration": "auto",
-              "lineHeight": "27px",
+              "lineHeight": "130%",
               "letterSpace": "0px"
             }
           }
@@ -540,7 +540,10 @@
     "attributes": {}
   },
   "editorScript": "file:../index.js",
-  "style": "file:./view.css",
+  "style": [
+    "file:./view.css",
+    "bpsc-local-fonts"
+  ],
   "render": "file:./render.php",
   "viewScript": "file:./view.js"
 }

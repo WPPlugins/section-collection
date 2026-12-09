@@ -39,14 +39,14 @@
       "type": "array",
       "default": [
         {
-          "datetime": "2026-08-15T10:00",
+          "datetime": "2027-03-12T10:00",
           "endTime": "12:00",
           "title": "Annual Product Launch",
           "category": "CONFERENCE",
           "showCategory": true,
           "locationType": "physical",
           "location": "Convention Center, San Francisco",
-          "description": "Join us for the unveiling of our 2026 product lineup with live demos and Q&A.",
+          "description": "Join us for the unveiling of our 2027 product lineup with live demos and Q&A.",
           "featured": true,
           "buttonText": "Register",
           "buttonLink": "#",
@@ -55,7 +55,7 @@
           "icon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'><path fill='currentColor' d='M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24L104 64 64 64C28.7 64 0 92.7 0 128l0 16 0 48L0 448c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-256 0-48 0-16c0-35.3-28.7-64-64-64l-40 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40L152 64l0-40zM48 192l352 0 0 256c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256z'/></svg>"
         },
         {
-          "datetime": "2026-09-03T14:00",
+          "datetime": "2027-04-08T14:00",
           "endTime": "17:00",
           "title": "Design Systems Workshop",
           "category": "WORKSHOP",
@@ -71,9 +71,9 @@
           "icon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='currentColor' d='M64 32C28.7 32 0 60.7 0 96L0 352c0 35.3 28.7 64 64 64l176 0-10.7 32L160 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-69.3 0L272 416l176 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64L64 32z'/></svg>"
         },
         {
-          "datetime": "2026-10-20T09:30",
+          "datetime": "2027-05-20T09:30",
           "endTime": "16:00",
-          "title": "Developer Conference 2026",
+          "title": "Developer Conference 2027",
           "category": "CONFERENCE",
           "showCategory": true,
           "locationType": "physical",
@@ -93,7 +93,7 @@
       "default": {
         "show": true,
         "showBadge": true,
-        "badge": "WHATS COMING UP",
+        "badge": "WHAT’S COMING UP",
         "title": "Upcoming Events",
         "titleTag": "h2",
         "description": "Mark your calendar — here is everything we have lined up for the season.",

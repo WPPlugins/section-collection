@@ -14,8 +14,8 @@
     "data": {
       "type": "object",
       "default": {
-        "videoURL": "https://templates.bplugins.com/wp-content/uploads/2026/02/flower.mp4",
-        "thumbnail": "https://templates.bplugins.com/wp-content/uploads/2026/02/video-showcase-section-thumbnail-scaled.jpg"
+        "videoURL": "bpsc-asset:videos/flower.mp4",
+        "thumbnail": "bpsc-asset:images/defaults/pexels-10047621.webp"
       }
     },
     "layout": {

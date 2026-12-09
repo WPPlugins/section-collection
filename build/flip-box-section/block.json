@@ -19,8 +19,8 @@
           "title": "Flip Box Title 1",
           "description": "Holisticly expedite unique metrics through.",
           "images": {
-            "front": "https://templates.bplugins.com/wp-content/uploads/2025/11/vr_box.jpg",
-            "back": "https://templates.bplugins.com/wp-content/uploads/2025/11/drawing.jpg"
+            "front": "bpsc-asset:images/defaults/f-3.webp",
+            "back": "bpsc-asset:images/defaults/c-6.webp"
           },
           "button": {
             "title": "JOIN OUR TEAM",
@@ -32,8 +32,8 @@
           "title": "Flip Box Title 2",
           "description": "Holisticly expedite unique metrics through.",
           "images": {
-            "front": "https://templates.bplugins.com/wp-content/uploads/2025/11/coffee.jpg",
-            "back": "https://templates.bplugins.com/wp-content/uploads/2025/11/drawing.jpg"
+            "front": "bpsc-asset:images/defaults/coffee.webp",
+            "back": "bpsc-asset:images/defaults/c-6.webp"
           },
           "button": {
             "title": "JOIN OUR TEAM",
@@ -45,8 +45,8 @@
           "title": "Flip Box Title 3",
           "description": "Holisticly expedite unique metrics through.",
           "images": {
-            "front": "https://templates.bplugins.com/wp-content/uploads/2025/11/woman.jpg",
-            "back": "https://templates.bplugins.com/wp-content/uploads/2025/11/drawing.jpg"
+            "front": "bpsc-asset:images/defaults/woman.webp",
+            "back": "bpsc-asset:images/defaults/c-6.webp"
           },
           "button": {
             "title": "JOIN OUR TEAM",
@@ -87,16 +87,16 @@
               "left": "20px"
             },
             "tablet": {
-              "top": "30px",
-              "right": "10px",
-              "bottom": "30px",
-              "left": "10px"
+              "top": "40px",
+              "right": "20px",
+              "bottom": "40px",
+              "left": "20px"
             },
             "mobile": {
-              "top": "10px",
-              "right": "6px",
-              "bottom": "10px",
-              "left": "6px"
+              "top": "40px",
+              "right": "16px",
+              "bottom": "40px",
+              "left": "16px"
             }
           },
           "minHeight": {
@@ -202,13 +202,15 @@
             "style": "solid",
             "width": "3px"
           }
-        }
+        },
+        "overlay": "rgba(0, 0, 0, 0.35)"
       }
     },
     "options": {
       "type": "object",
       "default": {
-        "isNewTab": false
+        "isNewTab": false,
+        "flipDir": "horizontal"
       }
     },
     "alignment": {
